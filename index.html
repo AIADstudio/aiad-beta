@@ -220,7 +220,7 @@
         // The industries lockNonMusicIndustries leaves live; everything else is greyed with a
         // "Soon" badge at sign-up. It reads this list rather than its own copy, so selectable
         // has exactly one definition: unlocked, minus closed.
-        window.AIAD_UNLOCKED_INDUSTRIES = ['music', 'fashion', 'streaming'];
+        window.AIAD_UNLOCKED_INDUSTRIES = ['music'];
 
         window.aiadIndustryClosed = function (value) {
             var list = window.AIAD_CLOSED_INDUSTRIES;
@@ -1290,7 +1290,7 @@ html, body {
         </a>
         <div class="header-actions">
             <button class="header-btn" onclick="navigateTo('sign-in')">Sign in</button>
-            <button class="header-btn" onclick="handleSignOut()">Sign out</button>
+            <button class="header-btn" id="publicSignOutBtn" onclick="handleSignOut()" style="display:none;">Sign out</button>
         </div>
     </header>
 
@@ -21082,7 +21082,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <h2 style="font-size:1.4rem;font-weight:700;margin:0 0 12px 0;">Check your email</h2>
                         <p style="font-size:0.95rem;color:var(--text-secondary, #9ca3af);line-height:1.55;margin:0 0 22px 0;">
                             We sent a message to <strong id="aiadVerifyEmailAddr" style="color:var(--text-primary, #fff);"></strong>.
-                            Enter the code below, or tap the link in the email.
+                            Enter the 6-digit code from the email.
                         </p>
 
                         <div style="display:flex;gap:8px;justify-content:center;margin:0 0 12px 0;">
@@ -23737,6 +23737,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         window.aiadRerunActiveViewForSession = aiadRerunActiveViewForSession;
 
         db.auth.onAuthStateChange(async (event, session) => {
+            try { var _pso = document.getElementById('publicSignOutBtn'); if (_pso) _pso.style.display = session ? '' : 'none'; } catch (e) {}
             // A recovery link signs the user in with a session whose only job is to
             // authorize updateUser({password}). It must NOT fall through to the
             // SIGNED_IN path below, or the user lands in the dashboard with the old
@@ -32074,7 +32075,7 @@ function toggleAgeRange(btn) {
             if (window.aiadIndustryHeroMode && window.aiadIndustryHeroMode()) return;
             // Same list hero mode derives from, so "selectable" has one definition.
             const UNLOCKED = {};
-            (window.AIAD_UNLOCKED_INDUSTRIES || ['music', 'fashion']).forEach(v => { UNLOCKED[v] = 1; });
+            (window.AIAD_UNLOCKED_INDUSTRIES || ['music']).forEach(v => { UNLOCKED[v] = 1; });
             document.querySelectorAll('.card--industry[data-value]').forEach(card => {
                 if (UNLOCKED[card.dataset.value] || card.__aiadLocked) return;
                 card.__aiadLocked = true;
@@ -33711,7 +33712,8 @@ Be direct and concrete with real industry insight — never generic filler. When
                         <div style="font-size:1.15rem;font-weight:700;color:#fff;">Your trial is running</div>
                         <p id="aiadTrialCopy" style="color:#94a3b8;font-size:0.85rem;margin:8px 0 18px;"></p>
                         <button id="aiadCardNowBtn" onclick="aiadAddCardNow('${dash}')" style="width:100%;background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;border-radius:10px;padding:12px;font-size:0.92rem;font-weight:700;cursor:pointer;">Add a card now</button>
-                        <p style="color:#64748b;font-size:0.72rem;margin:12px 0 0;">A card is required to finish setup. Nothing is charged during your trial, and you can cancel any time before it ends.</p>
+                        <button onclick="aiadFinishOnboarding('${dash}', true)" style="width:100%;margin-top:8px;background:transparent;color:#94a3b8;border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:11px;font-size:0.88rem;font-weight:600;cursor:pointer;">I'll add a card later →</button>
+                        <p style="color:#64748b;font-size:0.72rem;margin:12px 0 0;">Nothing is charged during your trial, and you can cancel any time before it ends.</p>
                     </div>
                 </div>`;
             document.body.appendChild(ov);
@@ -33939,6 +33941,12 @@ Be direct and concrete with real industry insight — never generic filler. When
                                 ? AIADPricing.foundingCopy(plan)
                                 : 'After that ' + plan.name + ' is $' + plan.monthly + '/mo.')
                             : 'After that your plan renews.');
+                }
+                // Free mode: no card is required, so finish setup instead of parking the
+                // new artist on a card screen that has no way out.
+                if (window.AIADPricing && AIADPricing.windowOpen()) {
+                    window.aiadFinishOnboarding(dash, true);
+                    return;
                 }
                 document.getElementById('aiadObStep2').style.display = 'none';
                 document.getElementById('aiadObStepCard').style.display = 'block';
@@ -42299,7 +42307,7 @@ window.AIAD_PROMPTS = [
     'use strict';
     if (window.AIADPricing) return;
 
-    var FOUNDING_END = Date.parse('2026-09-30T23:59:59Z');   // same instant as claim_founding_spot
+    var FOUNDING_END = Date.parse('2027-08-08T23:59:59Z');   // matches aiad_billing_config.deadline while free mode is on
     var FOUNDING_SPOTS = 100;
     var FOUNDING_DISCOUNT_MONTH = 0.20;   // monthly rate, after the free window
     var FOUNDING_DISCOUNT_YEAR = 0.30;    // yearly rate, i.e. the first annual invoice
