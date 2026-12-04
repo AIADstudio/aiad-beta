@@ -51,7 +51,7 @@
   <div class="counter">Joined here<b id="joinCount">—</b>Art Basel</div>
 </div>
 <div class="rule"></div>
-<h1>Create your artist account</h1>
+<h1 id="pageTitle">Create your artist account</h1>
 <p class="lede">Eight quick things. Your account is live the moment you submit — confirm the email we send and you can sign in at aiad.studio.</p>
 
 <style>
@@ -96,14 +96,43 @@
 
   <div class="blk"><div class="bn">02</div><div class="bt">Who you are <span>*</span></div>
     <div class="row two">
-      <div><label for="artist_name">Artist name</label>
+      <div><label for="artist_name" id="nameLbl">Artist name</label>
         <input id="artist_name" name="artist_name" autocomplete="off" placeholder="What you release under" required></div>
-      <div><label for="signer_role">I&rsquo;m a&hellip;</label>
-        <select id="signer_role" name="signer_role">
+      <div><label for="signer_role">I&rsquo;m a&hellip; <span style="color:var(--mag)">*</span></label>
+        <select id="signer_role" name="signer_role" required>
           <option value="">Choose&hellip;</option>
-          <option>Artist</option><option>Producer</option><option>Songwriter</option>
-          <option>Engineer</option><option>Manager</option><option>Label</option>
-          <option>Music supervisor</option><option>Fan / supporter</option><option>Other</option>
+          <optgroup label="Artist" data-role="artist">
+            <option>Artist / Recording artist</option>
+            <option>Band or group</option>
+            <option>DJ</option>
+          </optgroup>
+          <optgroup label="Collaborator" data-role="collaborator">
+            <option>Producer</option>
+            <option>Songwriter</option>
+            <option>Engineer / Mixer</option>
+            <option>Mastering engineer</option>
+            <option>Session musician</option>
+            <option>Manager</option>
+            <option>Tour manager</option>
+            <option>PR / Publicist</option>
+            <option>A&amp;R</option>
+            <option>Booking agent</option>
+            <option>Label / Label rep</option>
+            <option>Creative director</option>
+            <option>Photographer / Videographer</option>
+            <option>Stylist</option>
+            <option>Marketing / Digital</option>
+            <option>Something else &mdash; tell us below</option>
+          </optgroup>
+          <optgroup label="Music supervision" data-role="supervisor">
+            <option>Music supervisor</option>
+            <option>Sync / Licensing agent</option>
+            <option>Brand or agency</option>
+            <option>Film / TV / Games production</option>
+          </optgroup>
+          <optgroup label="Supporter" data-role="fan">
+            <option>Fan / Supporter</option>
+          </optgroup>
         </select></div>
     </div>
   </div>
@@ -131,11 +160,11 @@
     </div>
   </div>
 
-  <div class="blk"><div class="bn">05</div><div class="bt">Where you are</div>
+  <div class="blk" id="blk05"><div class="bn">05</div><div class="bt">Where you are</div>
     <div class="row two">
       <div><label for="location">City</label>
         <input id="location" name="location" autocomplete="address-level2" placeholder="Miami, FL"></div>
-      <div><label for="primary_genre">Main genre</label>
+      <div><label for="primary_genre" id="genreLbl">Main genre</label>
         <select id="primary_genre" name="primary_genre">
           <option value="">Choose…</option>
           <option>Hip-Hop / Rap</option><option>R&amp;B / Soul</option><option>Pop</option>
@@ -146,7 +175,7 @@
     </div>
   </div>
 
-  <div class="blk"><div class="bn">06</div><div class="bt">Where you're at</div>
+  <div class="blk" id="blk06"><div class="bn">06</div><div class="bt">Where you're at</div>
     <div class="row">
       <div><label for="career_stage">Career stage</label>
         <select id="career_stage" name="career_stage">
@@ -172,9 +201,9 @@
     </div>
   </div>
 
-  <div class="blk"><div class="bn">07</div><div class="bt">What you want from AIAD</div>
+  <div class="blk" id="blk07"><div class="bn">07</div><div class="bt">What you want from AIAD</div>
     <div class="chips" id="goals" role="group" aria-label="Goals"></div>
-    <div style="margin-top:15px"><label for="short_bio">One line about you</label>
+    <div style="margin-top:15px"><label for="short_bio" id="bioLbl">One line about you</label>
       <textarea id="short_bio" name="short_bio" placeholder="Optional — we'll put it on your profile"></textarea></div>
   </div>
 
@@ -239,7 +268,7 @@
     <input type="checkbox" id="agree" required>
     <label for="agree">I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and to AIAD emailing me about my account.</label>
   </div>
-  <button class="go" id="go" type="submit">Create my artist account</button>
+  <button class="go" id="go" type="submit">Create my account</button>
   <div class="status" id="status"></div>
   <div class="queued" id="queued"></div>
 </form>
@@ -318,19 +347,77 @@ function signUp(email, password, meta) {
 }
 
 // ---- goals chips -------------------------------------------------------
-var GOALS = ['Grow my audience','Release music','Get sync placements','Find collaborators',
-             'Merch and store','Monetize my fans','Marketing and strategy','Distribution'];
+// Eight per role. A tour manager and a sync agent want different things from
+// AIAD, and a list that fits neither gets left blank at a booth.
+var GOALS_BY_ROLE = {
+  artist: ['Grow my audience','Release music','Get sync placements','Find collaborators',
+           'Merch and store','Monetize my fans','Marketing and strategy','Distribution'],
+  collaborator: ['Find artists to work with','Get credited properly','Manage my projects',
+                 'Get paid on time','Showcase my work','Join artist teams','Licensing and splits',
+                 'Grow my client base'],
+  supervisor: ['Search cleared music','Post briefs','Find emerging artists','Licence faster',
+               'One-stop rights','Build a roster of go-tos','Budget and quote tracking',
+               'Direct artist contact'],
+  fan: ['Support artists directly','Early access to music','Merch and drops','Live and events',
+        'Exclusive content','Discover new artists','Message the artists I back','Collect releases']
+};
 var picked = {};
-GOALS.forEach(function (g) {
-  var b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = g; b.setAttribute('aria-pressed', 'false');
-  b.addEventListener('click', function () {
-    var on = b.getAttribute('aria-pressed') === 'true';
-    b.setAttribute('aria-pressed', on ? 'false' : 'true');
-    if (on) { delete picked[g]; } else { picked[g] = true; }
+function renderGoals(role) {
+  picked = {};
+  var box = $('goals');
+  box.innerHTML = '';
+  (GOALS_BY_ROLE[role] || GOALS_BY_ROLE.artist).forEach(function (g) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = g; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      if (on) { delete picked[g]; } else { picked[g] = true; }
+    });
+    box.appendChild(b);
   });
-  $('goals').appendChild(b);
-});
+}
+
+// Which platform role the chosen title signs the person up as. Read off the
+// optgroup rather than a second list, so the two can never drift apart.
+function currentRole() {
+  var sel = $('signer_role');
+  var opt = sel.options[sel.selectedIndex];
+  var grp = opt && opt.parentElement;
+  return (grp && grp.getAttribute && grp.getAttribute('data-role')) || 'artist';
+}
+
+var LABELS = {
+  artist:       { name: 'Artist name',         ph: 'What you release under',  bio: 'One line about you',
+                  title: 'Create your artist account',       go: 'Create my artist account' },
+  collaborator: { name: 'Name you work under', ph: 'Credit name or company',  bio: 'One line about what you do',
+                  title: 'Create your collaborator account', go: 'Create my collaborator account' },
+  supervisor:   { name: 'Company',             ph: 'Where you work',          bio: 'One line about what you licence',
+                  title: 'Create your supervisor account',   go: 'Create my supervisor account' },
+  fan:          { name: 'Display name',        ph: 'What people call you',    bio: 'One line about you',
+                  title: 'Create your AIAD account',         go: 'Create my account' }
+};
+
+function applyRole() {
+  var role = currentRole();
+  var L = LABELS[role] || LABELS.artist;
+  $('nameLbl').textContent = L.name;
+  $('artist_name').placeholder = L.ph;
+  $('bioLbl').textContent = L.bio;
+  $('genreLbl').textContent = (role === 'supervisor') ? 'Genres you licence' : 'Main genre';
+  $('pageTitle').textContent = L.title;
+  $('go').textContent = L.go;
+  // Career stage, platform and audience size only mean something for people
+  // putting music out. Hidden fields still submit, so they are cleared too.
+  var showStage = (role === 'artist' || role === 'collaborator');
+  $('blk06').style.display = showStage ? '' : 'none';
+  if (!showStage) {
+    $('career_stage').value = ''; $('primary_platform').value = ''; $('follower_count').value = '';
+  }
+  renderGoals(role);
+}
+$('signer_role').addEventListener('change', applyRole);
+applyRole();
 
 // ---- password helpers --------------------------------------------------
 $('pshow').addEventListener('click', function () {
@@ -384,7 +471,8 @@ $('f').addEventListener('submit', function (ev) {
   var pw = $('password').value || '';
 
   if (!val('full_name'))   return say('Please add your name.', true);
-  if (!val('artist_name')) return say('Please add your artist name.', true);
+  if (!val('artist_name')) return say('Please add the name you go by.', true);
+  if (!val('signer_role'))  return say('Please pick what you do.', true);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('That email does not look right.', true);
   if (pw.length < 8)       return say('Password needs 8 characters or more.', true);
   if (!$('agree').checked) return say('Please accept the Terms to continue.', true);
@@ -408,6 +496,7 @@ $('f').addEventListener('submit', function (ev) {
     notes:            val('notes'),
     goals:            Object.keys(picked),
     signer_role:      val('signer_role'),
+    account_role:     currentRole(),
     staff_initials:   val('staff_initials'),
     follow_up_owner:  val('follow_up_owner'),
     demo_shown:       $('demo_shown').checked,
@@ -418,7 +507,7 @@ $('f').addEventListener('submit', function (ev) {
   // outcome: 'created' | 'already' | 'failed'. Only 'created' may tell the
   // artist to look for a confirmation email.
   var outcome = 'failed', failReason = '';
-  var meta = { full_name: payload.full_name, role: 'artist', username: payload.artist_name };
+  var meta = { full_name: payload.full_name, role: payload.account_role, username: payload.artist_name };
 
   function trySignUp(attempt) {
     return signUp(email, pw, meta).catch(function (e) {
@@ -457,7 +546,8 @@ $('f').addEventListener('submit', function (ev) {
       // email. If it could not, the id we got back was not a new account.
       if (outcome === 'created' && res && res.status !== 'account_created') outcome = 'already';
       finish(true, outcome, failReason, payload, email,
-             (res && typeof res.founding_number === 'number') ? res.founding_number : null);
+             (res && typeof res.founding_number === 'number') ? res.founding_number : null,
+             (res && res.founding_role) ? res.founding_role : null);
     })
     .catch(function () {
       var q = readQueue(); q.push(payload); writeQueue(q); showQueue();
@@ -465,15 +555,16 @@ $('f').addEventListener('submit', function (ev) {
     });
 });
 
-function finish(logged, outcome, failReason, payload, email, founding) {
+function finish(logged, outcome, failReason, payload, email, founding, foundingRole) {
   $('f').style.display = 'none';
   $('done').classList.add('on');
   var name = payload.artist_name;
   $('doneName').textContent =
     outcome === 'created' ? 'You’re in, ' + name :
     outcome === 'already' ? 'Already with us' : 'Almost there, ' + name;
+  var cohort = (foundingRole === 'collaborator') ? 'FOUNDING COLLABORATOR' : 'FOUNDING ARTIST';
   $('doneBadge').innerHTML = (outcome === 'created' && founding !== null && founding !== undefined)
-    ? '<span class="badge">FOUNDING ARTIST #' + founding + '</span>' : '';
+    ? '<span class="badge">' + cohort + ' #' + founding + '</span>' : '';
   var saved = logged ? 'Your details are saved.' : 'Your details are saved on this device and will send when there is signal.';
   var msg;
   if (outcome === 'created') {
