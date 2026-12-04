@@ -48,6 +48,10 @@
     {
       "source": "/floor",
       "destination": "/floor.html"
+    },
+    {
+      "source": "/join",
+      "destination": "/join.html"
     }
   ],
   "functions": {
