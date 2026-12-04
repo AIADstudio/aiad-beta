@@ -417,7 +417,12 @@ $('f').addEventListener('submit', function (ev) {
   var already = false;
 
   signUp(email, pw, { full_name: payload.full_name, role: 'artist', username: payload.artist_name })
-    .then(function (u) { if (u && u.id) payload.user_id = u.id; })
+    .then(function (u) {
+      // GoTrue returns the User object when confirmation is required, and a
+      // Session (user nested) when it is not. Accept either shape.
+      var id = u && (u.id || (u.user && u.user.id));
+      if (id) payload.user_id = id;
+    })
     .catch(function (e) {
       if (e && e.already) { already = true; }
       else { say('Network hiccup — saving your details and retrying.', true); }
