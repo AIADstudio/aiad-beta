@@ -261,6 +261,7 @@
   <h2 id="doneName">You're in</h2>
   <div id="doneBadge"></div>
   <p id="doneMsg"></p>
+  <p id="doneWhy" style="font-size:11px;color:var(--dim);margin-top:10px"></p>
   <button class="again" id="again" type="button">Next artist</button>
 </div>
 
@@ -414,40 +415,77 @@ $('f').addEventListener('submit', function (ev) {
     user_agent:       navigator.userAgent
   };
 
-  var already = false;
+  // outcome: 'created' | 'already' | 'failed'. Only 'created' may tell the
+  // artist to look for a confirmation email.
+  var outcome = 'failed', failReason = '';
+  var meta = { full_name: payload.full_name, role: 'artist', username: payload.artist_name };
 
-  signUp(email, pw, { full_name: payload.full_name, role: 'artist', username: payload.artist_name })
+  function trySignUp(attempt) {
+    return signUp(email, pw, meta).catch(function (e) {
+      // A TypeError is the browser saying the request never got through
+      // (venue wifi). Give it one more go before giving up.
+      if (attempt < 1 && e && e.name === 'TypeError') {
+        say('Weak signal — trying again…');
+        return new Promise(function (r) { setTimeout(r, 2500); }).then(function () { return trySignUp(attempt + 1); });
+      }
+      throw e;
+    });
+  }
+
+  trySignUp(0)
     .then(function (u) {
       // GoTrue returns the User object when confirmation is required, and a
       // Session (user nested) when it is not. Accept either shape.
-      var id = u && (u.id || (u.user && u.user.id));
-      if (id) payload.user_id = id;
+      var user = (u && u.user) ? u.user : u;
+      // With email confirmation on, GoTrue does NOT error for an email that
+      // already has an account: it answers with a stand-in user whose
+      // identities list is empty, and sends no email. Treat that as existing.
+      if (user && Array.isArray(user.identities) && user.identities.length === 0) {
+        outcome = 'already';
+      } else if (user && user.id) {
+        payload.user_id = user.id;
+        outcome = 'created';
+      }
     })
     .catch(function (e) {
-      if (e && e.already) { already = true; }
-      else { say('Network hiccup — saving your details and retrying.', true); }
+      if (e && e.already) { outcome = 'already'; }
+      else { outcome = 'failed'; failReason = (e && e.message) || ''; }
     })
     .then(function () { return rpc('submit_event_signup', { p: payload }); })
     .then(function (res) {
-      finish(true, already, payload, email, (res && typeof res.founding_number === 'number') ? res.founding_number : null);
+      // The RPC only attaches a profile to a brand-new account with this
+      // email. If it could not, the id we got back was not a new account.
+      if (outcome === 'created' && res && res.status !== 'account_created') outcome = 'already';
+      finish(true, outcome, failReason, payload, email,
+             (res && typeof res.founding_number === 'number') ? res.founding_number : null);
     })
     .catch(function () {
       var q = readQueue(); q.push(payload); writeQueue(q); showQueue();
-      finish(false, already, payload, email, null);
+      finish(false, outcome, failReason, payload, email, null);
     });
 });
 
-function finish(logged, already, payload, email, founding) {
+function finish(logged, outcome, failReason, payload, email, founding) {
   $('f').style.display = 'none';
   $('done').classList.add('on');
-  $('doneName').textContent = already ? 'Already with us' : 'You’re in, ' + payload.artist_name;
-  $('doneBadge').innerHTML = (founding !== null && founding !== undefined)
+  var name = payload.artist_name;
+  $('doneName').textContent =
+    outcome === 'created' ? 'You’re in, ' + name :
+    outcome === 'already' ? 'Already with us' : 'Almost there, ' + name;
+  $('doneBadge').innerHTML = (outcome === 'created' && founding !== null && founding !== undefined)
     ? '<span class="badge">FOUNDING ARTIST #' + founding + '</span>' : '';
-  $('doneMsg').textContent = already
-    ? 'That email already has an AIAD account. Your details are saved — sign in at aiad.studio, or reset your password there.'
-    : (logged
-        ? 'Check ' + email + ' and tap the confirmation link, then sign in at aiad.studio with the password you just set.'
-        : 'Saved on this device and sending as soon as there is signal. Check ' + email + ' for the confirmation link.');
+  var saved = logged ? 'Your details are saved.' : 'Your details are saved on this device and will send when there is signal.';
+  var msg;
+  if (outcome === 'created') {
+    msg = 'Check ' + email + ' and tap the confirmation link, then sign in at aiad.studio with the password you just set.';
+  } else if (outcome === 'already') {
+    msg = 'That email already has an AIAD account. ' + saved + ' Sign in at aiad.studio, or reset your password there.';
+  } else {
+    msg = saved + ' We could not finish creating the account just now, so sign up at aiad.studio with ' + email + ' and the same password.';
+  }
+  $('doneMsg').textContent = msg;
+  // Booth staff see why the account step failed; it is small and quiet.
+  $('doneWhy').textContent = (outcome === 'failed' && failReason) ? 'For booth staff: ' + failReason : '';
   refreshCount();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
