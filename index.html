@@ -35034,7 +35034,7 @@ Be direct and concrete with real industry insight — never generic filler. When
     var ov=document.createElement('div'); ov.id='aiadUpModal';
     ov.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px';
     var inp='width:100%;background:#0f0f0f;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:#fff;margin-bottom:10px;font-size:.9rem';
-    ov.innerHTML='<div style="background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:16px;max-width:440px;width:100%;padding:22px;color:#fff;font-family:Inter,-apple-system,sans-serif">'
+    ov.innerHTML='<div style="background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:16px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px;color:#fff;font-family:Inter,-apple-system,sans-serif">'
       +'<div style="font-weight:700;font-size:1.1rem;margin-bottom:14px">Upload a track</div>'
       +'<input id="aiadUpFile" type="file" accept="audio/*" style="width:100%;margin-bottom:12px;color:#ccc;font-size:.82rem"/>'
       +'<input id="aiadUpTitle" placeholder="Track title" style="'+inp+'"/>'
@@ -35059,21 +35059,18 @@ Be direct and concrete with real industry insight — never generic filler. When
           +'<span style="display:block;font-size:.74rem;color:#8a8a8a;line-height:1.45;margin-top:1px">'+o.help+'</span></span></label>'; }).join('')
       +'<div style="font-size:.74rem;color:#cfcfcf;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 11px;line-height:1.5;margin-bottom:14px">'
       +'Only human-created masters are eligible for the Sync Library. You can\'t change this after saving — contact support if you need it corrected.</div></div>'
+      +'<div id="aiadUpMsg" style="font-size:.82rem;color:#9aa;margin-bottom:8px;min-height:1.1em"></div>'
+      +'<div id="aiadUpBarWrap" style="display:none;height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:12px"><div id="aiadUpBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00D4FF,#0077B6);transition:width .2s"></div></div>'
       +'<div style="display:flex;gap:10px;justify-content:flex-end"><button id="aiadUpCancel" type="button" style="background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer">Cancel</button>'
-      +'<button id="aiadUpGo" type="button" style="background:linear-gradient(135deg,#00D4FF,#0077B6);color:#001018;font-weight:700;border:none;border-radius:999px;padding:8px 18px;cursor:pointer">Upload</button></div>'
-      +'<div id="aiadUpMsg" style="font-size:.8rem;color:#9aa;margin-top:10px"></div></div>';
+      +'<button id="aiadUpGo" type="button" style="background:linear-gradient(135deg,#00D4FF,#0077B6);color:#001018;font-weight:700;border:none;border-radius:999px;padding:8px 18px;cursor:pointer">Upload</button></div></div>';
     document.body.appendChild(ov);
     ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove(); });
     document.getElementById('aiadUpCancel').onclick=function(){ ov.remove(); };
     var goBtn=document.getElementById('aiadUpGo');
     goBtn.onclick=doUpload;
-    // Origin is required, so the button starts disabled rather than failing on submit.
-    goBtn.disabled=true; goBtn.style.opacity='.5'; goBtn.style.cursor='not-allowed';
-    Array.prototype.forEach.call(ov.querySelectorAll('input[name="aiadUpOrigin"]'),function(r){
-      r.addEventListener('change',function(){
-        goBtn.disabled=false; goBtn.style.opacity='1'; goBtn.style.cursor='pointer';
-      });
-    });
+    // The guard lives outside the modal, so a fresh modal must start unlocked —
+    // otherwise a successful upload leaves it true and blocks the next track.
+    _aiadUpBusy=false;
     document.getElementById('aiadUpCover').onchange=function(){
       var f=this.files[0], img=document.getElementById('aiadUpCoverPrev'), info=document.getElementById('aiadUpCoverInfo');
       if(!f){ img.style.display='none'; if(info)info.textContent=''; return; }
@@ -35081,15 +35078,73 @@ Be direct and concrete with real industry insight — never generic filler. When
       if(info){ var mb=(f.size/1048576).toFixed(1); info.textContent = f.size>2*1024*1024 ? (mb+'MB — will be optimised on upload') : (mb+'MB'); }
     };
   }
+  // Storage upload with real progress. fetch() cannot report upload progress, and a
+  // 20MB master on a phone is ~30 seconds of nothing without it.
+  function aiadPutWithProgress(url, body, headers, onPct){
+    return new Promise(function(resolve){
+      try{
+        var x=new XMLHttpRequest();
+        x.open('POST', url, true);
+        Object.keys(headers).forEach(function(k){ x.setRequestHeader(k, headers[k]); });
+        if(x.upload && onPct){
+          x.upload.onprogress=function(e){ if(e.lengthComputable) onPct(Math.round(e.loaded/e.total*100)); };
+        }
+        x.onload=function(){ resolve({ ok: x.status>=200 && x.status<300, status: x.status }); };
+        x.onerror=function(){ resolve({ ok:false, status:0 }); };
+        x.ontimeout=function(){ resolve({ ok:false, status:0 }); };
+        x.send(body);
+      }catch(e){ resolve({ ok:false, status:0 }); }
+    });
+  }
+  var _aiadUpBusy=false;
   async function doUpload(){
     var msg=document.getElementById('aiadUpMsg');
+    var goBtn=document.getElementById('aiadUpGo');
+    var barWrap=document.getElementById('aiadUpBarWrap');
+    var bar=document.getElementById('aiadUpBar');
+    function setBtn(label, busy){
+      if(!goBtn) return;
+      goBtn.textContent=label;
+      goBtn.disabled=!!busy;
+      goBtn.style.opacity=busy?'.6':'1';
+      goBtn.style.cursor=busy?'progress':'pointer';
+    }
+    function pct(n){
+      if(barWrap) barWrap.style.display='block';
+      if(bar) bar.style.width=Math.max(2,Math.min(100,n))+'%';
+      setBtn('Uploading '+Math.max(0,Math.min(100,n))+'%', true);
+    }
+    function release(text){
+      _aiadUpBusy=false;
+      if(barWrap) barWrap.style.display='none';
+      if(bar) bar.style.width='0%';
+      setBtn('Upload', false);
+      if(text!=null && msg) msg.textContent=text;
+    }
+    // A second tap while the first upload is in flight is what produced duplicate tracks.
+    if(_aiadUpBusy){ msg.textContent='Still uploading — hang on.'; return; }
     try{
       var s=sess(); if(!s){ msg.textContent='Sign in first.'; return; }
       var originEl=document.querySelector('input[name="aiadUpOrigin"]:checked');
       var origin=originEl?originEl.value:'';
-      if(!origin){ msg.textContent='Tell us how the track was made.'; return; }
+      if(!origin){
+        msg.textContent='Pick how the track was made, then tap Upload.';
+        var ob=document.querySelector('input[name="aiadUpOrigin"]');
+        if(ob && ob.closest){
+          var box=ob.closest('div');
+          if(box){
+            try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e2){ box.scrollIntoView(); }
+            box.style.transition='box-shadow .3s';
+            box.style.boxShadow='0 0 0 2px rgba(0,212,255,.65)';
+            setTimeout(function(){ box.style.boxShadow='none'; }, 1600);
+          }
+        }
+        return;
+      }
       var f=document.getElementById('aiadUpFile').files[0];
       if(!f){ msg.textContent='Choose an audio file.'; return; }
+      _aiadUpBusy=true; setBtn('Uploading 0%', true);
+      var fileLabel=f.name+' — '+(f.size/1048576).toFixed(1)+'MB';
       var title=(document.getElementById('aiadUpTitle').value||f.name.replace(/\.[^.]+$/,'')||'Untitled').trim();
       var genre=(document.getElementById('aiadUpGenre').value||'').trim();
       var isPublic=document.getElementById('aiadUpPublic').checked;
@@ -35105,7 +35160,7 @@ Be direct and concrete with real industry insight — never generic filler. When
           msg.textContent='Preparing image…';
           cf = await window.compressImage(cf, { maxBytes: 2*1024*1024, maxDim: 1600 });
         } catch(e) {
-          msg.textContent = e.message;
+          release(e.message);
           window.__aiadReportError && window.__aiadReportError('image.compress','cover',e,{size:cf.size,type:cf.type});
           return;
         }
@@ -35118,10 +35173,10 @@ Be direct and concrete with real industry insight — never generic filler. When
       }
       if(toSync){
         // Licensable master -> PRIVATE bucket. Supervisors hear a WATERMARKED preview; full master is license-gated.
-        msg.textContent='Uploading master (protected)…';
+        msg.textContent='Uploading master (protected) — '+fileLabel;
         var mpath=s.user.id+'/'+stamp+'.'+ext;
-        var upm=await fetch(SU+'/storage/v1/object/sync-masters/'+mpath,{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+s.access_token,'Content-Type':(f.type||'audio/mpeg'),'x-upsert':'false'},body:f});
-        if(!upm.ok){ msg.textContent='Upload failed ('+upm.status+').'; return; }
+        var upm=await aiadPutWithProgress(SU+'/storage/v1/object/sync-masters/'+mpath,f,{apikey:ANON,Authorization:'Bearer '+s.access_token,'Content-Type':(f.type||'audio/mpeg'),'x-upsert':'false'},pct);
+        if(!upm.ok){ release('Upload failed ('+upm.status+'). Check your connection and try again.'); return; }
         var ppath=null;
         try{
           msg.textContent='Creating watermarked preview…';
@@ -35145,18 +35200,18 @@ Be direct and concrete with real industry insight — never generic filler. When
         var slBody={artist_id:s.user.id,artist_name:name,title:title,genre:(genre||null),master_path:mpath,preview_path:ppath,cover_url:coverUrl};
         if(trackId) slBody.track_id=trackId;
         var sl=await fetch(SU+'/rest/v1/sync_listings',{method:'POST',headers:Object.assign(jh(s.access_token),{Prefer:'return=minimal'}),body:JSON.stringify(slBody)});
-        if(!sl.ok){ msg.textContent='Could not list ('+sl.status+').'; return; }
+        if(!sl.ok){ release('Could not list ('+sl.status+').'); return; }
         msg.textContent='Done! '+(ppath?'Watermarked preview is live':'Listed')+' in the Sync Library — full master stays private and license-gated.';
       } else {
         // Social/library track -> public bucket (shareable). Visibility controlled by is_public.
-        msg.textContent='Uploading…';
+        msg.textContent='Uploading '+fileLabel;
         var path='tracks/'+s.user.id+'/'+Date.now()+'.'+ext;
-        var up=await fetch(SU+'/storage/v1/object/artist-media/'+path,{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+s.access_token,'Content-Type':(f.type||'audio/mpeg'),'x-upsert':'false'},body:f});
-        if(!up.ok){ msg.textContent='Upload failed ('+up.status+').'; return; }
+        var up=await aiadPutWithProgress(SU+'/storage/v1/object/artist-media/'+path,f,{apikey:ANON,Authorization:'Bearer '+s.access_token,'Content-Type':(f.type||'audio/mpeg'),'x-upsert':'false'},pct);
+        if(!up.ok){ release('Upload failed ('+up.status+'). Check your connection and try again.'); return; }
         var url=SU+'/storage/v1/object/public/artist-media/'+path;
         msg.textContent='Saving to your library…';
         var tr=await fetch(SU+'/rest/v1/tracks',{method:'POST',headers:Object.assign(jh(s.access_token),{Prefer:'return=minimal'}),body:JSON.stringify({user_id:s.user.id,title:title,url:url,genre:(genre||null),is_public:isPublic,source:'uploaded',origin:origin,bucket:'artist-media',storage_path:path,cover_url:coverUrl})});
-        if(!tr.ok){ msg.textContent='Could not save track ('+tr.status+').'; return; }
+        if(!tr.ok){ release('Could not save track ('+tr.status+').'); return; }
         msg.textContent='Done! Added to your library.';
       }
       setTimeout(function(){
@@ -35167,7 +35222,8 @@ Be direct and concrete with real industry insight — never generic filler. When
           else { location.reload(); }
         }catch(e){ location.reload(); }
       }, 800);
-    }catch(e){ msg.textContent='Error: '+e.message; }
+      setBtn('Done', true);
+    }catch(e){ release('Error: '+e.message); }
   }
   // Upload belongs to Library. This used to inject a button above #musicLibraryList on a
   // setInterval that never cleared — a timer for the life of the tab to place one control
