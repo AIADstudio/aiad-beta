@@ -50086,7 +50086,8 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   .posts-page:not(.aiad-compose-open) .new-composer{display:none !important}
   .posts-page.aiad-compose-open .new-composer{position:relative;margin-top:4px}
   .aiad-compose-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text-secondary);font-size:18px;line-height:1;cursor:pointer;z-index:2}
-  #postsFeed{gap:2px !important;margin:0 -12px !important}
+  #postsFeed{gap:2px !important;margin:0 -12px !important;width:calc(100% + 24px) !important;max-width:none !important}
+  .dash-main:has(#artistPostsView.active) > #aiadChipRow{display:none !important}
   #postsFeed .aiad-post-tile{border:0 !important;border-radius:0 !important}
   #postsFeed .aiad-post-tile > div:last-child{display:none !important}
   #postsFeed[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
