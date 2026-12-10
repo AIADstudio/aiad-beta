@@ -31034,7 +31034,7 @@ function toggleAgeRange(btn) {
                     on: !!row.spotify_id,
                     api: live.spotify.kind !== 'none' ? join([sp.name && 'as ' + sp.name,
                                              sp.followers > 0 && fmtNum(sp.followers) + ' followers',
-                                             typeof sp.popularity === 'number' && 'popularity ' + sp.popularity]) : '',
+                                             sp.popularity > 0 && 'popularity ' + sp.popularity]) : '',
                     self: join([reported(sr.monthly_listeners, 'monthly listeners'), reported(sr.spotify_followers, 'followers')]),
                 },
                 youtube: {
