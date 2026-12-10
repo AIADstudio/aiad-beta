@@ -4831,7 +4831,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             </div>
                     </div> <!-- /studio-layout --></div>
 
-                <div class="dash-view" id="artistHomeView"><div style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h1 class="view-title" style="margin:4px 4px 2px">Home</h1><p class="aiad-home-sub">Latest from artists you follow</p><button type="button" class="aiad-home-share" onclick="showArtistView('posts')"><span class="aiad-home-share-av" id="aiadHomeShareAv"></span><span class="aiad-home-share-txt">Share something with your supporters…</span><span class="aiad-home-share-plus" aria-hidden="true">+</span></button><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div></div><div class="dash-view active" id="artistPostsView">
+                <div class="dash-view" id="artistHomeView"><div class="aiad-home-grid"><div class="aiad-home-main" style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h1 class="view-title" style="margin:4px 4px 2px">Home</h1><p class="aiad-home-sub">Latest from artists you follow</p><button type="button" class="aiad-home-share" onclick="showArtistView('posts')"><span class="aiad-home-share-av" id="aiadHomeShareAv"></span><span class="aiad-home-share-txt">Share something with your supporters…</span><span class="aiad-home-share-plus" aria-hidden="true">+</span></button><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div><aside id="aiadHomeRail" class="aiad-home-rail" aria-label="Shortcuts"></aside></div></div><div class="dash-view active" id="artistPostsView">
                     <style>
                         /* ── Posts page ── */
                         .posts-page { display: block; }
@@ -17188,7 +17188,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         window.aiadVideoCover = function (post) {
             var p = window.aiadPostPoster(post);
             if (p) return ' poster="' + String(p).replace(/"/g, '&quot;') + '" preload="metadata"';
-            return ' preload="metadata" onloadeddata="if(!this.dataset.seeded){this.dataset.seeded=1;this.currentTime=0.1;}"';
+            return ' preload="metadata" onloadeddata="if(!this.dataset.seeded){this.dataset.seeded=1;this.currentTime=Math.min(1,(this.duration||10)/10);}"';
         };
 
         // Audio posts ship no artwork, so a bare <audio> bar sits on nothing. Prefer a real
@@ -29046,6 +29046,7 @@ async function loadHomeFeed() {
     if (!uid) return;
     const box = document.getElementById('homeFeedInner');
     if (!box) return;
+    try { if (window.aiadRenderHomeRail) window.aiadRenderHomeRail(); } catch (e) {}
     try {
         const av = document.getElementById('aiadHomeShareAv');
         if (av && !av.dataset.filled) {
@@ -49987,6 +49988,81 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
 <style id="aiad-wave-css">
 @media (max-width:640px){ #trackDetailWave{height:68px !important} }
 </style>
+<style id="aiad-home-rail-css">
+.aiad-home-rail{display:none}
+@media (min-width:1180px){
+  .aiad-home-grid{display:grid;grid-template-columns:minmax(0,620px) 300px;gap:28px;justify-content:center;align-items:start}
+  .aiad-home-grid>.aiad-home-main{max-width:none !important;margin:0 !important;width:100%;min-width:0}
+  .aiad-home-rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px;padding-top:72px}
+}
+.aiad-rail-card{background:var(--bg-card);border:1px solid var(--border-default);border-radius:16px;padding:16px}
+.aiad-rail-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem;margin-bottom:10px;color:var(--text-primary)}
+.aiad-rail-h button{background:none;border:0;color:var(--text-secondary);font-size:.8rem;cursor:pointer;padding:2px 4px}
+.aiad-rail-h button:hover{color:var(--text-primary)}
+.aiad-rail-person{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.aiad-rail-person:hover{background:rgba(255,255,255,.05)}
+.aiad-rail-person img,.aiad-rail-person .ini{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.aiad-rail-person .ini{background:linear-gradient(135deg,#FF00FF,#00D4FF);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+.aiad-rail-person .nm{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiad-rail-person .hd{font-size:.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiad-rail-empty{font-size:.84rem;color:var(--text-muted);line-height:1.5}
+.aiad-rail-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aiad-rail-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--border-default);background:rgba(255,255,255,.03);color:var(--text-primary);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-align:left}
+.aiad-rail-quick button:hover{border-color:rgba(255,0,255,.45);background:rgba(255,0,255,.06)}
+.aiad-rail-quick .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,0,255,.22),rgba(0,212,255,.22))}
+.aiad-rail-quick svg{width:16px;height:16px}
+</style>
+<script id="aiad-home-rail-js">
+(function () {
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var ICON = {
+        post: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        beat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'
+    };
+    function quick() {
+        var items = [['posts', 'New post', ICON.post], ['music', 'Make a beat', ICON.beat], ['agent', 'Ask AIAD', ICON.ask], ['analytics', 'Your numbers', ICON.stats]];
+        return '<div class="aiad-rail-card"><div class="aiad-rail-h"><span>Quick start</span></div><div class="aiad-rail-quick">'
+            + items.map(function (it) { return '<button type="button" onclick="showArtistView(\'' + it[0] + '\')"><span class="ic">' + it[2] + '</span>' + it[1] + '</button>'; }).join('')
+            + '</div></div>';
+    }
+    function person(p) {
+        var av = p.avatar ? '<img src="' + esc(p.avatar) + '" alt="" loading="lazy">' : '<span class="ini">' + esc((p.name || '?').trim().charAt(0).toUpperCase()) + '</span>';
+        return '<button type="button" class="aiad-rail-person" onclick="loadArtistPage(\'' + esc(p.id) + '\')">' + av
+            + '<span style="min-width:0"><div class="nm">' + esc(p.name) + '</div>' + (p.handle ? '<div class="hd">@' + esc(p.handle) + '</div>' : '') + '</span></button>';
+    }
+    var busy = false;
+    window.aiadRenderHomeRail = async function () {
+        var rail = document.getElementById('aiadHomeRail');
+        if (!rail || busy) return;
+        busy = true;
+        try {
+            if (!rail.dataset.ready) {
+                rail.innerHTML = '<div class="aiad-rail-card" id="aiadRailFollowing"><div class="aiad-rail-h"><span>Artists you follow</span></div><div class="aiad-rail-empty">Loading…</div></div>' + quick();
+                rail.dataset.ready = '1';
+            }
+            try { if (window.aiadLoadFollowingStrip) await window.aiadLoadFollowingStrip(); } catch (e) {}
+            for (var i = 0; i < 12 && !Array.isArray(window.__aiadFollowingIds); i++) await new Promise(function (r) { setTimeout(r, 500); });
+            var ids = window.__aiadFollowingIds || [];
+            var box = document.getElementById('aiadRailFollowing');
+            if (!box) return;
+            var key = ids.join(',');
+            if (box.dataset.key === key && key) return;
+            var people = ids.length && window.aiadFetchPeople ? await window.aiadFetchPeople('following') : [];
+            box.dataset.key = key;
+            var head = '<div class="aiad-rail-h"><span>Artists you follow</span>'
+                + (people.length > 8 ? '<button type="button" onclick="aiadOpenPeopleModal(\'following\', this)">See all ' + people.length + '</button>' : '') + '</div>';
+            box.innerHTML = head + (people.length
+                ? people.slice(0, 8).map(person).join('')
+                : '<div class="aiad-rail-empty">You are not following anyone yet. Search for artists at the top of the page.</div>');
+        } catch (e) {
+            var b = document.getElementById('aiadRailFollowing');
+            if (b) b.innerHTML = '<div class="aiad-rail-h"><span>Artists you follow</span></div><div class="aiad-rail-empty">Could not load the list.</div>';
+        } finally { busy = false; }
+    };
+})();
+</script>
 </body>
 
 
