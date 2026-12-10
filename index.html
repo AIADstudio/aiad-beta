@@ -1176,7 +1176,8 @@ html, body {
     flex: 1 1 auto;
 }
 .live-stats-ticker:hover { animation-play-state: paused; }
-.live-stats-ticker.is-static { animation: none !important; transform: none !important; justify-content: space-between; }
+.live-stats-ticker.is-static { animation: none !important; transform: none !important; justify-content: flex-start; }
+.live-stats-ticker.is-static .live-stat-item { flex: 1 1 auto; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .live-stats-ticker { animation: none; } }
 @keyframes tickerScroll {
     0%   { transform: translateX(0); }
@@ -50198,7 +50199,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   .aipp-head{grid-column:1;grid-row:1;gap:24px !important}
   .aipp-bio{grid-column:1;grid-row:2;margin-top:18px !important;font-size:1.02rem !important;max-width:760px !important}
   .aipp-strip{grid-column:2;grid-row:1;align-self:center;margin-top:0 !important}
-  .aipp-stat{padding:16px 4px !important;flex-direction:column;align-items:center;gap:2px !important}
+  .aipp-stat{padding:16px 4px !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:2px !important}
   .aipp-stat b{font-size:1.5rem !important}
   .aipp-stat span{font-size:.8rem !important}
   .aipp-btns{grid-column:2;grid-row:2;align-self:start;margin-top:14px !important}
