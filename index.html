@@ -4033,24 +4033,52 @@ html, body {
             </div>
         </div>
 
-        <!-- Mobile bottom nav -->
+        <!-- Mobile bottom nav: Home, Studio, Ask AIAD, Fans, You -->
         <nav class="dash-mobile-nav">
             <button class="dash-mobile-nav-item active" id="mobileNavHome" onclick="showArtistView('posts');setMobileNav(this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home
-            </button>
-            <button class="dash-mobile-nav-item" onclick="showArtistView('agent');setMobileNav(this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Agent
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                Home
             </button>
             <button class="dash-mobile-nav-item" id="mobileNavStudio" onclick="showArtistView('music');setMobileNav(this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Studio
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                Studio
+            </button>
+            <button class="dash-mobile-nav-item aiad-ask" id="mobileNavAsk" onclick="showArtistView('agent');setMobileNav(this)">
+                <span class="ask-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
+                Ask AIAD
             </button>
             <button class="dash-mobile-nav-item" id="mobileNavFans" onclick="showArtistView('supporters');setMobileNav(this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Fans
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Fans
             </button>
-            <button class="dash-mobile-nav-item" onclick="toggleMobileNav('artist');setMobileNav(this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>More
+            <button class="dash-mobile-nav-item" id="mobileNavYou" onclick="setMobileNav(this);aiadYouOpen()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/></svg>
+                You
             </button>
         </nav>
+
+        <!-- You page (phone): eight shortcuts, two settings rows, sign out -->
+        <div id="aiadYouSheet" class="aiad-you" aria-hidden="true">
+            <div class="aiad-you-eyebrow">Your account</div>
+            <h1 class="aiad-you-title">You</h1>
+            <div class="aiad-you-name" id="aiadYouName"></div>
+            <div class="aiad-you-grid">
+                <button class="aiad-you-tile" onclick="aiadYouGo('analytics')"><span class="aiad-you-dot" style="background:#FF00FF"></span>Analytics<small>Your numbers</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('money')"><span class="aiad-you-dot" style="background:#00F5A0"></span>Money<small>Earnings and payouts</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('store')"><span class="aiad-you-dot" style="background:#FF6B35"></span>Store<small>What you sell</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('inbox')"><span class="aiad-you-dot" style="background:#00B4D8"></span>Inbox<small>Messages</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('plan')"><span class="aiad-you-dot" style="background:#FFD23F"></span>Plan<small>Projects and dates</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('milestones')"><span class="aiad-you-dot" style="background:#7B2FF7"></span>Milestones<small>Your goals</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('collaborators')"><span class="aiad-you-dot" style="background:#FF3CAC"></span>Collaborators<small>Your team</small></button>
+                <button class="aiad-you-tile" onclick="aiadYouGo('all')"><span class="aiad-you-dot" style="background:#2B86C5"></span>All pages<small>The full menu</small></button>
+            </div>
+            <div class="aiad-you-h2">Settings</div>
+            <div class="aiad-you-list">
+                <button class="aiad-you-row" onclick="aiadYouGo('settings')">Profile and links<span>&rsaquo;</span></button>
+                <button class="aiad-you-row" onclick="aiadYouGo('settings')">Account and plan<span>&rsaquo;</span></button>
+            </div>
+            <button class="aiad-you-signout" onclick="aiadYouClose();handleSignOut()">Sign out</button>
+        </div>
 
         <div class="dashboard">
             <aside class="dash-sidebar-left">
@@ -4693,15 +4721,6 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         </div>
                     </div>
 
-                    <div class="aiad-insights" id="supportersAiadObservations">
-                        <div class="aiad-insights-header">
-                            <div class="aiad-insights-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                            </div>
-                            <span class="aiad-insights-title">AIAD Observations</span>
-                        </div>
-                        <div style="font-size:0.85rem;color:var(--text-muted);font-style:italic;padding:8px 0;">Observations will appear here once you have supporter activity.</div>
-                    </div>
 
                     <div class="supporter-section">
                         <div class="supporter-section-header">
@@ -6483,18 +6502,6 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <div style="padding:40px;text-align:center;color:var(--text-muted);font-size:0.875rem;">Loading messages...</div>
                     </div>
 
-                    <div class="inbox-aiad-insight">
-                        <div class="inbox-insight-header">
-                            <div class="inbox-insight-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                            </div>
-                            <span class="inbox-insight-label">AIAD Observation</span>
-                        </div>
-                        <div class="inbox-insight-text">
-                            Several supporters are asking about live performances. You could address this once with a general update rather than individual replies — if that feels right.
-                        </div>
-                        <button class="inbox-insight-action" onclick="openDraftGroupMessage()">Draft a group message</button>
-                    </div>
                 
                     </div> <!-- /main -->
             <div class="studio-agent-col" id="inboxAiadPanel" style="position:sticky;top:24px;">
@@ -29933,6 +29940,7 @@ function toggleAgeRange(btn) {
 </script>
     <script>
         function setMobileNav(el) {
+            if (el && el.id !== 'mobileNavYou' && window.aiadYouClose) window.aiadYouClose();
             document.querySelectorAll('.dash-mobile-nav-item').forEach(x => x.classList.remove('active'));
             el.classList.add('active');
         }
@@ -49502,6 +49510,104 @@ body.streaming-theme .rw-fab {
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadConfig);
     else loadConfig();
+})();
+</script>
+<style id="aiad-redesign-v1">
+/* Redesign, Dec 10 2026: soft two-color glow per page, white headings with a
+   gradient marker, tinted number panels, gradient pills, white-outline chips,
+   a white AIAD wordmark and agent, and a 5-item phone menu with a You page.
+   Scoped to the artist dashboard outside the streaming theme; nothing here
+   changes what any button does. */
+body:not(.streaming-theme) #artistDashboard .dash-main{background-repeat:no-repeat;background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,0,255,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistPostsView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistHomeView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,0,255,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMusicView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSongwritingView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMixMediaView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatMarketView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatVaultView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistReviewView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistStoreHubView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistCatalogView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,107,53,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,60,172,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMoneyView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(0,245,160,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSupportersView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistCollaboratorsView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,60,172,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,0,255,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistInboxView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(0,180,216,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(43,134,197,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistAnalyticsHubView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(43,134,197,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistPlanView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistProjectsView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMilestonesView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistScheduleView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,0,255,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistAgentsView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,0,255,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSettingsView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.14),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,0,255,0.14),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-view .view-title{color:#fff !important;-webkit-text-fill-color:#fff;background:none !important;font-size:2rem;font-weight:700;letter-spacing:-0.02em;line-height:1.15;}
+body:not(.streaming-theme) #artistDashboard .dash-view .view-subtitle{color:rgba(255,255,255,0.62) !important;}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) h2[class*="title"]{color:#fff !important;-webkit-text-fill-color:#fff;}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) h2[class*="title"]::before{content:"";display:inline-block;flex:none;width:6px;height:17px;border-radius:3px;margin-right:10px;vertical-align:-2px;background:linear-gradient(180deg,#FF00FF,#00B4D8);}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) :is(.revenue-card,.dash-stat-card,.community-stat-card,.analytics-summary-card){border:1px solid rgba(255,255,255,0.08) !important;border-radius:18px !important;background:linear-gradient(135deg,rgba(255,0,255,0.16),rgba(123,47,247,0.10)) !important;}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) :is(.revenue-card,.dash-stat-card,.community-stat-card,.analytics-summary-card):nth-child(4n+2){background:linear-gradient(135deg,rgba(0,180,216,0.16),rgba(43,134,197,0.10)) !important;}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) :is(.revenue-card,.dash-stat-card,.community-stat-card,.analytics-summary-card):nth-child(4n+3){background:linear-gradient(135deg,rgba(255,107,53,0.16),rgba(255,0,255,0.10)) !important;}
+body:not(.streaming-theme) #artistDashboard .dash-view:not(#artistAnalyticsHubView) :is(.revenue-card,.dash-stat-card,.community-stat-card,.analytics-summary-card):nth-child(4n+4){background:linear-gradient(135deg,rgba(0,245,160,0.14),rgba(0,180,216,0.10)) !important;}
+body:not(.streaming-theme) #artistDashboard :is(.primary-btn,.settings-btn.primary,.creation-btn.primary,.sv-btn-primary){background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00B4D8) !important;color:#fff !important;border:none !important;border-radius:999px !important;box-shadow:0 6px 22px rgba(255,0,255,0.28);}
+body:not(.streaming-theme) #artistDashboard .settings-btn.secondary{background:rgba(0,180,216,0.10) !important;border:1px solid rgba(0,180,216,0.6) !important;color:#7FE6FF !important;border-radius:999px !important;}
+body:not(.streaming-theme) #artistDashboard :is(.supporter-filter,.inbox-filter,.filter-btn,.time-period-btn,.merch-cat-btn){background:transparent !important;border:1px solid rgba(255,255,255,0.45) !important;color:#fff !important;border-radius:999px !important;}
+body:not(.streaming-theme) #artistDashboard :is(.supporter-filter,.inbox-filter,.filter-btn,.time-period-btn,.merch-cat-btn).active{background:linear-gradient(90deg,#FF00FF,#7B2FF7) !important;border-color:transparent !important;}
+body:not(.streaming-theme) #artistDashboard .agent-tab.active{color:#fff !important;border-bottom-color:#FF00FF !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col{background:#111 !important;border:1px solid rgba(255,255,255,0.22) !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-header{background:transparent !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-dot{background:#fff !important;box-shadow:none !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-name{color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-chip{background:transparent !important;border:1px solid rgba(255,255,255,0.5) !important;color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-chip:hover{background:#fff !important;color:#000 !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-input:focus{border-color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-send{background:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-send svg{stroke:#000 !important;}
+body:not(.streaming-theme) #artistDashboard .studio-agent-msg.agent{background:rgba(255,255,255,0.05) !important;border-color:rgba(255,255,255,0.12) !important;}
+body:not(.streaming-theme) #artistDashboard .dash-logo-text{color:#fff !important;-webkit-text-fill-color:#fff;background:none !important;}
+body:not(.streaming-theme) #artistDashboard .dash-nav-item.active{background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00B4D8) !important;color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .dash-nav-item.active .dash-nav-icon{color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7AFF !important;}
+@media (max-width: 768px) {
+  body:not(.streaming-theme) #artistDashboard .dash-view .view-title{font-size:1.75rem !important;}
+  #artistDashboard .dash-mobile-nav{background:rgba(10,10,10,0.94) !important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,0.08) !important;align-items:center;}
+  #artistDashboard .dash-mobile-nav-item{position:relative;text-transform:none;letter-spacing:0;font-size:0.66rem;font-weight:600;}
+  body:not(.streaming-theme) #artistDashboard .dash-mobile-nav-item.active{color:#fff !important;}
+  body:not(.streaming-theme) #artistDashboard .dash-mobile-nav-item.active::before{content:"";position:absolute;top:0;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#FF00FF,#00B4D8);}
+  #artistDashboard .dash-mobile-nav-item.aiad-ask{color:#fff;padding-top:5px;padding-bottom:5px;}
+  #artistDashboard .dash-mobile-nav-item.aiad-ask .ask-dot{width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+  #artistDashboard .dash-mobile-nav-item.aiad-ask .ask-dot svg{width:15px;height:15px;stroke:#000;}
+  #artistDashboard .dash-mobile-nav-item.aiad-ask.active::before{display:none;}
+  #aiadYouSheet.open{display:block;}
+}
+#aiadYouSheet{display:none;position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom, 0px));z-index:99995;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top, 0px) + 22px) 18px 28px;background-color:#0A0A0A;background-repeat:no-repeat;background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.14),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,0,255,0.14),transparent 70%);font-family:var(--font-body);color:#fff;}
+.aiad-you-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7FE6FF;}
+.aiad-you-title{font-size:2rem;font-weight:700;letter-spacing:-0.02em;margin:4px 0 2px;color:#fff;}
+.aiad-you-name{font-size:0.9rem;color:rgba(255,255,255,0.6);margin-bottom:18px;min-height:1em;}
+.aiad-you-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.aiad-you-tile{display:block;text-align:left;padding:14px;background:#151515;border:1px solid rgba(255,255,255,0.06);border-radius:16px;color:#fff;font-family:inherit;font-size:0.92rem;font-weight:600;cursor:pointer;}
+.aiad-you-tile small{display:block;margin-top:3px;font-size:0.72rem;font-weight:400;color:rgba(255,255,255,0.55);}
+.aiad-you-dot{display:block;width:9px;height:9px;border-radius:50%;margin-bottom:12px;}
+.aiad-you-h2{font-size:1.1rem;font-weight:700;margin:24px 0 10px;}
+.aiad-you-list{display:flex;flex-direction:column;gap:8px;}
+.aiad-you-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 16px;background:#151515;border:1px solid rgba(255,255,255,0.06);border-radius:14px;color:#fff;font-family:inherit;font-size:0.92rem;font-weight:500;text-align:left;cursor:pointer;}
+.aiad-you-row span{color:rgba(255,255,255,0.4);font-size:1.2rem;line-height:1;}
+.aiad-you-signout{display:block;width:100%;margin-top:14px;padding:14px;background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:rgba(255,255,255,0.7);font-family:inherit;font-size:0.9rem;cursor:pointer;}
+</style>
+<script id="aiad-redesign-v1-js">
+(function () {
+  window.aiadYouOpen = function () {
+    var s = document.getElementById('aiadYouSheet'); if (!s) return;
+    var n = document.querySelector('#artistDashboard .dash-user-name'), t = document.getElementById('aiadYouName');
+    if (t) t.textContent = (n && n.textContent || '').trim();
+    s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); s.scrollTop = 0;
+  };
+  window.aiadYouClose = function () {
+    var s = document.getElementById('aiadYouSheet'); if (!s) return;
+    s.classList.remove('open'); s.setAttribute('aria-hidden', 'true');
+  };
+  window.aiadYouGo = function (v) {
+    window.aiadYouClose();
+    document.querySelectorAll('.dash-mobile-nav-item').forEach(function (x) { x.classList.remove('active'); });
+    if (v === 'all') { if (window.toggleMobileNav) window.toggleMobileNav('artist'); return; }
+    if (window.showArtistView) window.showArtistView(v);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
+  // Any page change from elsewhere (a link, a notification) closes the You page.
+  var orig = window.showArtistView;
+  if (typeof orig === 'function' && !orig.__aiadYouWrapped) {
+    var wrapped = function () { try { window.aiadYouClose(); } catch (e) {} return orig.apply(this, arguments); };
+    wrapped.__aiadYouWrapped = true;
+    window.showArtistView = wrapped;
+  }
 })();
 </script>
 </body>
