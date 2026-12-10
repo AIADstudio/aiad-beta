@@ -31055,7 +31055,7 @@ function toggleAgeRange(btn) {
                         if (s.self) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);"><span style="color:var(--text-secondary);">You reported</span> ${escHtml(s.self)}${srDate ? ' · ' + escHtml(srDate) : ''}</div>`);
                         if (err)    lines.push(`<div style="font-size:0.74rem;color:#f59e0b;">${escHtml(p.label)} didn't respond on the last scan — ${escHtml(err)}</div>`);
                         if (!lines.length && s.on && (p.key === 'instagram' || p.key === 'tiktok')) {
-                            const handle = p.key === 'instagram' ? row.instagram_handle : row.tiktok_handle;
+                            const handle = String((p.key === 'instagram' ? row.instagram_handle : row.tiktok_handle) || '').replace(/^@+/, '');
                             lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);">@${escHtml(handle)} saved. ${escHtml(p.label)} only shares numbers after you sign in${p.key === 'instagram' ? ' with Connect Instagram' : ''}, so add your follower count under Your numbers.</div>`);
                         }
                         if (!lines.length) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);">connected — no numbers yet</div>`);
