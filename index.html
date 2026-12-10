@@ -5285,26 +5285,9 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         </div>
 
                         <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
-                            <div style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px;">Style</div>
-                            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;" id="styleSuggestions">
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">afrobeats</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">hip-hop</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">r&b</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">trap</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">pop</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">electronic</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">drill</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">soul</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">gospel</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">jazz</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">dancehall</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">amapiano</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">lo-fi</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">melodic</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">dark</span>
-                                <span class="style-tag-chip" onclick="addStyleTag(this)">cinematic</span>
-                            </div>
-                            <input type="text" id="musicStyle" placeholder="Or type custom tags..." style="background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 0.8rem; width: 100%; font-family: inherit; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
+                            <div style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px;">Genre</div>
+                            <div id="styleSuggestions" class="aiad-genre-wrap" style="position:relative;margin-bottom:10px;"><select id="musicGenre" aria-label="Genre" onchange="aiadMusicGenre(this)" style="width:100%;padding:10px 36px 10px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:8px;outline:none;color:var(--text-primary);font-size:0.875rem;font-family:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;"><option value="" style="background:#1a1a2e;">Any Genre</option><option value="afrobeats" style="background:#1a1a2e;">Afrobeats</option><option value="hip-hop" style="background:#1a1a2e;">Hip-hop</option><option value="r&amp;b" style="background:#1a1a2e;">R&amp;B</option><option value="trap" style="background:#1a1a2e;">Trap</option><option value="pop" style="background:#1a1a2e;">Pop</option><option value="electronic" style="background:#1a1a2e;">Electronic</option><option value="drill" style="background:#1a1a2e;">Drill</option><option value="soul" style="background:#1a1a2e;">Soul</option><option value="gospel" style="background:#1a1a2e;">Gospel</option><option value="jazz" style="background:#1a1a2e;">Jazz</option><option value="dancehall" style="background:#1a1a2e;">Dancehall</option><option value="amapiano" style="background:#1a1a2e;">Amapiano</option><option value="lo-fi" style="background:#1a1a2e;">Lo-fi</option><option value="melodic" style="background:#1a1a2e;">Melodic</option><option value="dark" style="background:#1a1a2e;">Dark</option><option value="cinematic" style="background:#1a1a2e;">Cinematic</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="position:absolute;right:12px;top:50%;width:14px;height:14px;transform:translateY(-50%);pointer-events:none;color:var(--text-muted);"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            <input type="text" id="musicStyle" placeholder="Add your own style words (optional)…" style="background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 0.8rem; width: 100%; font-family: inherit; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
@@ -21768,6 +21751,11 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             }
         }
 
+        // Genre dropdown: the pick is read at Create time; nothing else to keep in sync.
+        window.aiadMusicGenre = function (sel) {
+            if (sel) sel.style.color = sel.value ? 'var(--text-primary)' : 'var(--text-secondary)';
+        };
+
         function addStyleTag(el) {
             const tag = el.textContent;
             const styleInput = document.getElementById('musicStyle');
@@ -22428,7 +22416,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             const styleInput = document.getElementById('musicStyle').value.trim();
 
             const styleParts = [];
+            const genre = (document.getElementById('musicGenre') || {}).value || '';
+            if (genre) styleParts.push(genre);
             if (styleInput) styleParts.push(styleInput);
+            if (tempo) styleParts.push(tempo + ' BPM');
             if (key) styleParts.push(key);
             if (energy) styleParts.push(energy);
             if (musicIsInstrumental) styleParts.push('instrumental, no vocals, no singing, no voice');
@@ -22521,7 +22512,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                                 tempo: document.getElementById('musicTempo')?.value,
                                 key: document.getElementById('musicKey')?.value,
                                 energy: document.getElementById('musicEnergy')?.value,
-                                style: document.getElementById('musicStyle')?.value,
+                                style: [document.getElementById('musicGenre')?.value, document.getElementById('musicStyle')?.value].filter(Boolean).join(', '),
                                 lyrics: document.getElementById('musicLyrics')?.value || '',
                                 instrumental: musicIsInstrumental
                             };
@@ -26691,8 +26682,9 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             </div>
 
             <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:20px;margin-bottom:24px;">
-                <div onclick="seekGlobalTrack(event)" style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;cursor:pointer;position:relative;margin-bottom:8px;">
-                    <div id="trackDetailProgress" style="height:100%;width:0%;background:var(--teal);border-radius:2px;pointer-events:none;transition:width 0.5s linear;"></div>
+                <div id="trackDetailWave" onclick="seekGlobalTrack(event)" title="Tap anywhere on the wave to jump there" style="position:relative;height:84px;cursor:pointer;margin-bottom:10px;">
+                    <canvas id="trackDetailWaveCanvas" style="width:100%;height:100%;display:block;"></canvas>
+                    <div id="trackDetailProgress" style="display:none;"></div>
                 </div>
                 <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
                     <span id="trackDetailCurrent" style="font-size:0.7rem;color:var(--text-muted);">0:00</span>
@@ -49868,6 +49860,119 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
 .aiad-cover-btn:hover{border-color:#fff}
 .aiad-cover-reset{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:none;background:rgba(255,255,255,0.1);color:var(--text-muted);cursor:pointer;font-size:1rem;line-height:1}
 @media (max-width:420px){.aiad-cover-btn{padding:6px 10px;font-size:0.74rem}.aiad-cover-v{font-size:0.8rem}}
+</style>
+<script id="aiad-wave-js">
+(function () {
+    var N = 96, cache = {}, cur = null, raf = 0, loading = {};
+    function seedPeaks(key) {
+        var h = 0, out = [];
+        for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+        for (var j = 0; j < N; j++) {
+            h = (h * 1103515245 + 12345) | 0;
+            var r = ((h >>> 16) & 0x7fff) / 0x7fff;
+            var env = 0.45 + 0.55 * Math.sin(Math.PI * (j + 0.5) / N);
+            out.push(0.18 + 0.82 * r * env);
+        }
+        return out;
+    }
+    function player() { return document.getElementById('globalAudioPlayer'); }
+    function isOpen() { var pg = document.getElementById('trackDetailPage'); return pg && pg.style.display !== 'none'; }
+    function draw() {
+        var c = document.getElementById('trackDetailWaveCanvas');
+        if (!c || !cur) return;
+        var w = c.clientWidth, h = c.clientHeight;
+        if (!w || !h) return;
+        var dpr = window.devicePixelRatio || 1;
+        if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+        var x = c.getContext('2d');
+        x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        x.clearRect(0, 0, w, h);
+        var p = player();
+        var frac = (p && p.duration) ? p.currentTime / p.duration : 0;
+        var gap = w < 500 ? 2 : 3, bw = Math.max(1, (w - gap * (N - 1)) / N);
+        var g = x.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, '#FF00FF'); g.addColorStop(1, '#00D4FF');
+        var t = performance.now() / 1000, playing = p && !p.paused;
+        for (var i = 0; i < N; i++) {
+            var v = cur.peaks[i] || 0.1;
+            if (!cur.real) v = v * (0.8 + 0.2 * Math.sin(t * 2.4 + i * 0.45));
+            else if (playing && Math.abs(i / N - frac) < 0.02) v = Math.min(1, v * 1.12);
+            var bh = Math.max(3, v * (h - 4)), bx = i * (bw + gap), by = (h - bh) / 2;
+            x.fillStyle = (i + 0.5) / N <= frac ? g : 'rgba(255,255,255,0.22)';
+            var rr = Math.min(bw / 2, 2);
+            x.beginPath();
+            if (x.roundRect) x.roundRect(bx, by, bw, bh, rr); else x.rect(bx, by, bw, bh);
+            x.fill();
+        }
+    }
+    function loop() {
+        draw();
+        var p = player();
+        if (isOpen() && cur && ((p && !p.paused) || !cur.real)) raf = requestAnimationFrame(loop); else raf = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    async function bufferFor(track) {
+        var url = track.blobUrl || track.audioUrl || '';
+        if (!url && track.storage_path && window.trackAudioUrl) url = (await window.trackAudioUrl(track)) || '';
+        if (!url) return null;
+        try { var r = await fetch(url); if (r.ok) return await r.arrayBuffer(); } catch (e) {}
+        if (track.audioUrl && window.fetchProxiedAudio) {
+            try { var b = await fetchProxiedAudio(track.audioUrl); var r2 = await fetch(b); if (r2.ok) return await r2.arrayBuffer(); } catch (e) {}
+        }
+        return null;
+    }
+    async function realPeaks(track, key) {
+        if (loading[key]) return;
+        loading[key] = true;
+        try {
+            var buf = await bufferFor(track);
+            if (!buf) return;
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            var ctx = new AC();
+            var audio = await new Promise(function (res, rej) { var pr = ctx.decodeAudioData(buf, res, rej); if (pr && pr.then) pr.then(res, rej); });
+            try { ctx.close(); } catch (e) {}
+            var ch = audio.getChannelData(0), step = Math.max(1, Math.floor(ch.length / N)), peaks = [], max = 0;
+            for (var i = 0; i < N; i++) {
+                var s = 0, from = i * step, to = Math.min(ch.length, from + step), stride = Math.max(1, Math.floor((to - from) / 400));
+                for (var k = from; k < to; k += stride) { var a = Math.abs(ch[k]); if (a > s) s = a; }
+                peaks.push(s); if (s > max) max = s;
+            }
+            peaks = peaks.map(function (v) { return max ? 0.12 + 0.88 * (v / max) : 0.12; });
+            cache[key] = peaks;
+            if (cur && cur.key === key) { cur.peaks = peaks; cur.real = true; draw(); }
+        } catch (e) {
+        } finally { loading[key] = false; }
+    }
+
+    var orig = window.openTrackDetail;
+    if (typeof orig === 'function') {
+        window.openTrackDetail = function (track) {
+            var out = orig.apply(this, arguments);
+            try {
+                var key = (track && (track.audioUrl || track.storage_path || track.title)) || 'track';
+                cur = { key: key, peaks: cache[key] || seedPeaks(key), real: !!cache[key] };
+                requestAnimationFrame(function () { draw(); kick(); });
+                if (!cache[key] && track) realPeaks(track, key);
+            } catch (e) {}
+            return out;
+        };
+    }
+    document.addEventListener('DOMContentLoaded', bind);
+    function bind() {
+        var p = player();
+        if (!p || p.dataset.aiadWave) return;
+        p.dataset.aiadWave = '1';
+        ['play', 'playing', 'seeked'].forEach(function (ev) { p.addEventListener(ev, function () { if (isOpen()) kick(); }); });
+        ['pause', 'timeupdate', 'loadedmetadata'].forEach(function (ev) { p.addEventListener(ev, function () { if (isOpen()) draw(); }); });
+    }
+    bind();
+    window.addEventListener('resize', function () { if (isOpen()) draw(); });
+})();
+</script>
+<style id="aiad-wave-css">
+@media (max-width:640px){ #trackDetailWave{height:68px !important} }
 </style>
 </body>
 
