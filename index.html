@@ -4831,7 +4831,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             </div>
                     </div> <!-- /studio-layout --></div>
 
-                <div class="dash-view" id="artistHomeView"><div class="aiad-home-grid"><div class="aiad-home-main" style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h1 class="view-title" style="margin:4px 4px 2px">Home</h1><p class="aiad-home-sub">Latest from artists you follow</p><button type="button" class="aiad-home-share" onclick="showArtistView('posts')"><span class="aiad-home-share-av" id="aiadHomeShareAv"></span><span class="aiad-home-share-txt">Share something with your supporters…</span><span class="aiad-home-share-plus" aria-hidden="true">+</span></button><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div><aside id="aiadHomeRail" class="aiad-home-rail" aria-label="Shortcuts"></aside></div></div><div class="dash-view active" id="artistPostsView">
+                <div class="dash-view" id="artistHomeView"><div class="aiad-home-grid"><div class="aiad-home-main" style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h1 class="view-title" style="margin:4px 4px 2px">Home</h1><p class="aiad-home-sub">Latest from artists you follow</p><button type="button" class="aiad-home-share" onclick="showArtistView('posts');if(window.aiadOpenComposer)aiadOpenComposer();"><span class="aiad-home-share-av" id="aiadHomeShareAv"></span><span class="aiad-home-share-txt">Share something with your supporters…</span><span class="aiad-home-share-plus" aria-hidden="true">+</span></button><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div><aside id="aiadHomeRail" class="aiad-home-rail" aria-label="Shortcuts"></aside></div></div><div class="dash-view active" id="artistPostsView">
                     <style>
                         /* ── Posts page ── */
                         .posts-page { display: block; }
@@ -18135,6 +18135,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             var feed = document.getElementById('postsFeed');
             var emptyState = document.getElementById('postsFeedEmpty');
             if (!feed) return;
+            try { if (window.aiadRenderPostsProfile) window.aiadRenderPostsProfile(); } catch (e) {}
             try {
                 var resp = await db.from('artist_posts')
                     .select('*')
@@ -18192,8 +18193,11 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         if (!hideC) countsHtml += '<span style="display:flex;align-items:center;gap:4px;color:white;font-size:0.85rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.8);"><svg width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>' + counts.comments + '</span>';
                         countsHtml += '</div>';
                     }
-                    return '<div onclick="_openArtistPost(' + idx + ')" style="aspect-ratio:1;overflow:hidden;background:var(--bg-card);border:1px solid var(--border-default);border-radius:6px;cursor:pointer;position:relative;transition:opacity 0.15s;" onmouseenter="this.style.opacity=\'0.85\';var c=this.querySelector(\'.grid-hover-counts\');if(c)c.style.opacity=\'1\'" onmouseleave="this.style.opacity=\'1\';var c=this.querySelector(\'.grid-hover-counts\');if(c)c.style.opacity=\'0\'">' +
-                        thumb + window.aiadMultiBadge(post) + countsHtml +
+                    var _kind = post.media_type || 'text';
+                    var _kindIc = _kind === 'video' ? '<span class="aiad-tile-kind"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>'
+                        : _kind === 'audio' ? '<span class="aiad-tile-kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>' : '';
+                    return '<div class="aiad-post-tile" data-kind="' + _kind + '" onclick="_openArtistPost(' + idx + ')" style="aspect-ratio:1;overflow:hidden;background:var(--bg-card);border:1px solid var(--border-default);border-radius:6px;cursor:pointer;position:relative;transition:opacity 0.15s;" onmouseenter="this.style.opacity=\'0.85\';var c=this.querySelector(\'.grid-hover-counts\');if(c)c.style.opacity=\'1\'" onmouseleave="this.style.opacity=\'1\';var c=this.querySelector(\'.grid-hover-counts\');if(c)c.style.opacity=\'0\'">' +
+                        thumb + window.aiadMultiBadge(post) + _kindIc + countsHtml +
                         '<div style="position:absolute;bottom:0;left:0;right:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,0.7));display:flex;align-items:center;justify-content:space-between;">' +
                             '<span style="font-size:0.6rem;color:rgba(255,255,255,0.6);">' + getTimeAgo(post.created_at) + '</span>' +
                         '</div>' +
@@ -50059,6 +50063,171 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
         } catch (e) {
             var b = document.getElementById('aiadRailFollowing');
             if (b) b.innerHTML = '<div class="aiad-rail-h"><span>Artists you follow</span></div><div class="aiad-rail-empty">Could not load the list.</div>';
+        } finally { busy = false; }
+    };
+})();
+</script>
+<style id="aiad-safe-top">
+@media (max-width:768px){
+  #artistDashboard .dash-mobile-header, .dashboard-container .dash-mobile-header, .dash-mobile-header{
+    height:calc(56px + env(safe-area-inset-top, 0px)) !important;
+    min-height:calc(56px + env(safe-area-inset-top, 0px)) !important;
+    padding-top:env(safe-area-inset-top, 0px) !important;
+  }
+  #aiadArtistSearchWrap.is-open{ top:calc(56px + env(safe-area-inset-top, 0px)) !important; }
+  #artistDashboard .dash-sidebar-left, .dashboard-container.active .dash-sidebar-left, .dash-sidebar-left{ padding-top:env(safe-area-inset-top, 0px) !important; }
+}
+</style>
+<style id="aiad-posts-profile-css">
+#aiadPostsProfile{display:none}
+.aiad-tile-kind{display:none}
+@media (max-width:768px){
+  #aiadPostsProfile{display:block;padding:4px 2px 0}
+  .posts-page:not(.aiad-compose-open) .new-composer{display:none !important}
+  .posts-page.aiad-compose-open .new-composer{position:relative;margin-top:4px}
+  .aiad-compose-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text-secondary);font-size:18px;line-height:1;cursor:pointer;z-index:2}
+  #postsFeed{gap:2px !important;margin:0 -12px !important}
+  #postsFeed .aiad-post-tile{border:0 !important;border-radius:0 !important}
+  #postsFeed .aiad-post-tile > div:last-child{display:none !important}
+  #postsFeed[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
+  #postsFeed[data-tab="audio"] > *:not([data-kind="audio"]){display:none !important}
+  .aiad-tile-kind{display:flex;position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));pointer-events:none}
+  .aiad-tile-kind svg{width:16px;height:16px}
+}
+.aipp-top{display:flex;align-items:center;gap:18px}
+.aipp-ring{width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FF00FF,#7B2FF7 50%,#00D4FF);flex-shrink:0}
+.aipp-ring > *{width:100%;height:100%;border-radius:50%;border:3px solid #0A0A0A;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#2a0a3a);font-weight:700;font-size:30px;color:#fff;box-sizing:border-box}
+.aipp-stats{flex:1;display:flex;justify-content:space-around;min-width:0}
+.aipp-stats button{background:none;border:0;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;padding:4px}
+.aipp-stats b{font-size:1.12rem;font-weight:700}
+.aipp-stats span{font-size:.8rem;color:var(--text-secondary)}
+.aipp-name{margin-top:12px;font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:5px}
+.aipp-cat{font-size:.82rem;color:var(--text-muted);margin-top:2px}
+.aipp-bio{font-size:.88rem;line-height:1.45;margin-top:6px;white-space:pre-wrap;color:var(--text-primary)}
+.aipp-btns{display:flex;gap:8px;margin-top:14px}
+.aipp-btns button{flex:1;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.09);color:var(--text-primary);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.aipp-btns button.aipp-new{flex:0 0 44px;background:linear-gradient(135deg,#FF00FF,#00D4FF);color:#fff;font-size:1.3rem;line-height:1}
+.aipp-hl{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 6px;margin:0 -12px;padding-left:14px;padding-right:14px;scrollbar-width:none}
+.aipp-hl::-webkit-scrollbar{display:none}
+.aipp-hl button{background:none;border:0;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;flex-shrink:0;width:66px}
+.aipp-hl .c{width:62px;height:62px;border-radius:50%;padding:2px;background:linear-gradient(135deg,rgba(255,0,255,.7),rgba(0,212,255,.7))}
+.aipp-hl .c > span{width:100%;height:100%;border-radius:50%;border:2px solid #0A0A0A;background:#151520;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.aipp-hl svg{width:24px;height:24px}
+.aipp-hl small{font-size:.72rem;color:var(--text-secondary);white-space:nowrap}
+.aipp-tabs{display:flex;margin:8px -12px 2px;border-top:1px solid var(--border-default)}
+.aipp-tabs button{flex:1;height:46px;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.aipp-tabs button.on{color:var(--text-primary);border-top-color:#FF00FF}
+.aipp-tabs svg{width:22px;height:22px}
+</style>
+<script id="aiad-posts-profile-js">
+(function () {
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+    var HL = [
+        ['__new', 'New post', S + '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'],
+        ['music', 'Music', S + '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'],
+        ['beatvault', 'Beats', S + '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="7" y2="15"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="15" y1="10" x2="15" y2="14"/><line x1="19" y1="8" x2="19" y2="16"/></svg>'],
+        ['store', 'Store', S + '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'],
+        ['supporters', 'Fans', S + '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>'],
+        ['milestones', 'Milestones', S + '<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>'],
+        ['analytics', 'Numbers', S + '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'],
+        ['inbox', 'Inbox', S + '<path d="M4 4h16v16H4z"/><polyline points="22 6 12 13 2 6"/></svg>']
+    ];
+    var TABS = [
+        ['all', 'All posts', S + '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'],
+        ['video', 'Videos', S + '<rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>'],
+        ['audio', 'Music', S + '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>']
+    ];
+    var prof = null, postCount = null;
+    function page() { var f = document.getElementById('postsFeed'); return f ? f.closest('.posts-page') : null; }
+    window.aiadOpenComposer = function () {
+        var pg = page(); if (!pg) return;
+        pg.classList.add('aiad-compose-open');
+        var c = pg.querySelector('.new-composer');
+        if (c && !c.querySelector('.aiad-compose-x')) {
+            var x = document.createElement('button');
+            x.type = 'button'; x.className = 'aiad-compose-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;';
+            x.onclick = function () { pg.classList.remove('aiad-compose-open'); };
+            c.appendChild(x);
+        }
+        setTimeout(function () { var t = document.getElementById('postComposerText'); try { t && t.focus(); } catch (e) {} if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    };
+    window.aiadPostsTab = function (k, btn) {
+        var f = document.getElementById('postsFeed'); if (!f) return;
+        if (k === 'all') f.removeAttribute('data-tab'); else f.setAttribute('data-tab', k);
+        var bs = btn && btn.parentNode ? btn.parentNode.querySelectorAll('button') : [];
+        for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === btn);
+    };
+    (function wrapPost() {
+        var orig = window.createNewPost;
+        if (typeof orig !== 'function' || orig.__aiadWrapped) return;
+        window.createNewPost = async function () {
+            var out = await orig.apply(this, arguments);
+            try { var t = document.getElementById('postComposerText'); var pg = page(); if (pg && t && !t.value.trim()) pg.classList.remove('aiad-compose-open'); } catch (e) {}
+            try { if (window.aiadRenderPostsProfile) window.aiadRenderPostsProfile(); } catch (e) {}
+            return out;
+        };
+        window.createNewPost.__aiadWrapped = true;
+    })();
+    window.aiadShareMyPage = async function () {
+        var u = prof && prof.username;
+        var url = u ? location.origin + '/artist/' + encodeURIComponent(u) : location.origin;
+        try { if (navigator.share) { await navigator.share({ title: (prof && prof.artist_name) || 'My AIAD page', url: url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(url); if (window.showToast) showToast('Link to your page copied'); } catch (e) { if (window.showToast) showToast(url); }
+    };
+    function hl(it) {
+        var act = it[0] === '__new' ? 'aiadOpenComposer()' : "showArtistView('" + it[0] + "')";
+        return '<button type="button" onclick="' + act + '"><span class="c"><span>' + it[2] + '</span></span><small>' + it[1] + '</small></button>';
+    }
+    function paint() {
+        var box = document.getElementById('aiadPostsProfile'); if (!box) return;
+        var p = prof || {};
+        var ap = (window.AppState && AppState.artistProfile) || {};
+        var name = p.artist_name || ap.artistName || 'You';
+        var av = p.avatar_url || (function () { try { return localStorage.getItem('aiad_artist_avatar_url') || ''; } catch (e) { return ''; } })();
+        var avHtml = av ? '<img src="' + esc(av) + '" alt="">' : '<span>' + esc(name.trim().charAt(0).toUpperCase()) + '</span>';
+        var sup = window.__aiadSupportersCount, fol = window.__aiadFollowingCount;
+        var badge = document.querySelector('#acctMenuWrap .aiad-verified, #artistDashboard .acct-name .aiad-verified');
+        var cat = [p.primary_genre || ap.primaryGenre, p.location || ap.location].filter(Boolean).join(' · ');
+        var bio = p.tagline || p.short_bio || '';
+        var tab = (document.getElementById('postsFeed') || {}).getAttribute ? (document.getElementById('postsFeed').getAttribute('data-tab') || 'all') : 'all';
+        box.innerHTML = '<div class="aipp-top"><div class="aipp-ring">' + avHtml + '</div><div class="aipp-stats">'
+            + '<button type="button" onclick="aiadPostsTab(\'all\', document.querySelector(\'.aipp-tabs button\'));document.getElementById(\'postsFeed\').scrollIntoView({behavior:\'smooth\'})"><b>' + (postCount == null ? '–' : postCount) + '</b><span>Posts</span></button>'
+            + '<button type="button" onclick="aiadOpenPeopleModal(\'supporters\', this)"><b>' + (sup == null ? '–' : sup) + '</b><span>Supporters</span></button>'
+            + '<button type="button" onclick="aiadOpenPeopleModal(\'following\', this)"><b>' + (fol == null ? '–' : fol) + '</b><span>Following</span></button>'
+            + '</div></div>'
+            + '<div class="aipp-name">' + esc(name) + (badge ? badge.outerHTML : '') + '</div>'
+            + (p.username ? '<div class="aipp-cat">@' + esc(p.username) + (cat ? ' · ' + esc(cat) : '') + '</div>' : (cat ? '<div class="aipp-cat">' + esc(cat) + '</div>' : ''))
+            + (bio ? '<div class="aipp-bio">' + esc(bio) + '</div>' : '')
+            + '<div class="aipp-btns"><button type="button" onclick="showArtistView(\'settings\')">Edit profile</button><button type="button" onclick="aiadShareMyPage()">Share profile</button><button type="button" class="aipp-new" aria-label="New post" onclick="aiadOpenComposer()">+</button></div>'
+            + '<div class="aipp-hl">' + HL.map(hl).join('') + '</div>'
+            + '<div class="aipp-tabs">' + TABS.map(function (t) { return '<button type="button" aria-label="' + t[1] + '" class="' + (t[0] === tab ? 'on' : '') + '" onclick="aiadPostsTab(\'' + t[0] + '\', this)">' + t[2] + '</button>'; }).join('') + '</div>';
+    }
+    var busy = false;
+    window.aiadRenderPostsProfile = async function () {
+        var pg = page(); if (!pg || busy) return;
+        busy = true;
+        try {
+            var box = document.getElementById('aiadPostsProfile');
+            if (!box) {
+                box = document.createElement('div'); box.id = 'aiadPostsProfile';
+                var host = pg.firstElementChild || pg;
+                host.insertBefore(box, host.firstChild);
+            }
+            paint();
+            var uid = window.aiadResolvedUserId && aiadResolvedUserId();
+            if (!uid || !window.db) return;
+            var r = await Promise.all([
+                db.from('artist_profiles').select('artist_name,username,avatar_url,tagline,short_bio,primary_genre,location').eq('user_id', uid).maybeSingle(),
+                db.from('artist_posts').select('id', { count: 'exact', head: true }).eq('user_id', uid).or('archived.is.null,archived.eq.false')
+            ]);
+            if (r[0] && r[0].data) prof = r[0].data;
+            if (r[1] && typeof r[1].count === 'number') postCount = r[1].count;
+            try { if (window.aiadLoadFollowingStrip) window.aiadLoadFollowingStrip(); } catch (e) {}
+            paint();
+            for (var i = 0; i < 10 && (window.__aiadSupportersCount == null || window.__aiadFollowingCount == null); i++) await new Promise(function (res) { setTimeout(res, 600); });
+            paint();
+        } catch (e) {
         } finally { busy = false; }
     };
 })();
