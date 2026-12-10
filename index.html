@@ -50085,12 +50085,9 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   .posts-page:not(.aiad-compose-open) .new-composer{display:none !important}
   .posts-page.aiad-compose-open .new-composer{position:relative;margin-top:4px}
   .aiad-compose-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text-secondary);font-size:18px;line-height:1;cursor:pointer;z-index:2}
-  #postsFeed{gap:6px !important;grid-template-columns:repeat(3,1fr) !important;grid-auto-flow:dense}
-  #postsFeed .aiad-post-tile{border:0 !important;border-radius:14px !important}
-  #postsFeed .aiad-post-tile:nth-child(6n+1){grid-column:1 / span 2;grid-row:span 2;aspect-ratio:1 !important;overflow:hidden}
-  #postsFeed .aiad-post-tile:nth-child(6n+4){grid-column:2 / span 2;grid-row:span 2;aspect-ratio:1 !important;overflow:hidden}
+  #postsFeed{gap:2px !important;grid-template-columns:repeat(3,1fr) !important;margin:0 -12px;width:calc(100% + 24px);max-width:none}
+  #postsFeed .aiad-post-tile{border:0 !important;border-radius:0 !important}
   #postsFeed .aiad-post-tile > div:last-child{display:none !important}
-  #postsFeed[data-tab] .aiad-post-tile{grid-column:auto !important;grid-row:auto !important;aspect-ratio:1 !important}
   #postsFeed[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
   #postsFeed[data-tab="audio"] > *:not([data-kind="audio"]){display:none !important}
   .aiad-tile-kind{display:flex;position:absolute;top:8px;right:8px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));pointer-events:none}
