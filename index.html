@@ -6288,8 +6288,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
                 <div class="dash-view" id="artistAgentsView">
                     <div class="agents-page-header">
-                        <h1 class="agents-page-title">My Agents</h1>
-                        <p class="agents-page-subtitle">Your intelligence layer. Ask anything — AIAD understands your context.</p>
+                        <h1 class="agents-page-title">Ask AIAD</h1>
+                        <p class="agents-page-subtitle">Your creative partner. It knows your music, your fans and your numbers.</p>
                     </div>
 
                     <div class="agent-tabs" role="tablist">
@@ -6372,7 +6372,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <div id="artistAgentStarters" style="display:none;"></div>
 
                         <div class="agent-input-area">
-                            <textarea class="agent-input" id="artistAgentInput" placeholder="Ask about your career, strategy, or any decision you're thinking through..." rows="1"></textarea>
+                            <textarea class="agent-input" id="artistAgentInput" placeholder="Ask AIAD anything" rows="1"></textarea>
                             <button class="agent-send" onclick="sendArtistAgentMessage()">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                             </button>
@@ -6424,7 +6424,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                          ────────────────────────────────────────── -->
                     <div class="specialized-agents-section">
                         <h3 class="specialized-agents-title">AIAD Stage Agents</h3>
-                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 18px 0;">Eight stages of the artist journey. Each agent runs a dedicated skill server-side.</p>
+                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 18px 0;">Eight stages of an artist’s journey. Tap one to talk to that expert.</p>
                         <div class="specialized-agents-grid" id="aiadStageGrid"></div>
 
                         <div style="margin-top:18px;display:flex;justify-content:center;">
@@ -50452,6 +50452,148 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
     };
 })();
 </script>
+<style id="aiad-agent-v2">
+/* Ask AIAD page: colorful AIAD look (hero with the white agent, pill tabs, gradient chat, glowing ask box, stage cards). Phone, sideways and desktop. */
+/* Ask AIAD page, new colorful look. Scoped to #artistAgentsView. */
+#artistAgentsView{--ag-mark:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuOTUiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzNCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjE4IiB5PSI0MSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iIzBhMGEwZiIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iNTAiIHI9IjMuMiIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNTAiIHI9IjMuMiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==");--ag-grad:linear-gradient(135deg,#FF00FF,#7B2FF7 55%,#00D4FF)}
+.dash-main:has(#artistAgentsView.active) > #aiadChipRow{display:none !important}
+/* Hero */
+#artistAgentsView .agents-page-header{position:relative;overflow:hidden;display:block !important;margin:4px 0 18px !important;padding:26px 26px 24px 120px;min-height:112px;box-sizing:border-box;border-radius:24px;background:linear-gradient(160deg,rgba(255,0,255,.18),rgba(123,47,247,.10) 45%,rgba(0,212,255,.16));border:1px solid rgba(255,255,255,.09)}
+#artistAgentsView .agents-page-header::before{content:"";position:absolute;left:24px;top:50%;width:76px;height:76px;margin-top:-38px;border-radius:50%;background:var(--ag-mark) center/64% no-repeat,var(--ag-grad);box-shadow:0 0 0 4px rgba(255,255,255,.06),0 0 40px rgba(255,0,255,.55),0 0 80px rgba(0,212,255,.35);animation:agOrb 6s ease-in-out infinite}
+#artistAgentsView .agents-page-header::after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.30),transparent 65%);pointer-events:none}
+@keyframes agOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#artistAgentsView .agents-page-title{position:relative;z-index:1;margin:0 !important;font-size:2rem !important;font-weight:800 !important;letter-spacing:-.02em;background:linear-gradient(90deg,#fff 30%,#ffb8ff 65%,#9ff3ff);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+#artistAgentsView .agents-page-subtitle{position:relative;z-index:1;display:block !important;margin:6px 0 0 !important;font-size:.95rem !important;color:rgba(255,255,255,.78) !important;max-width:560px}
+/* Tabs as pills */
+#artistAgentsView > .agent-tabs{border-bottom:0 !important;gap:8px !important;margin:0 0 18px !important;padding:4px;width:max-content;max-width:100%;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08) !important}
+#artistAgentsView > .agent-tabs .agent-tab{border:0 !important;margin:0 !important;padding:8px 18px !important;border-radius:99px;font-weight:600;color:var(--text-secondary) !important}
+#artistAgentsView > .agent-tabs .agent-tab.active{color:#fff !important;background:var(--ag-grad) !important;box-shadow:0 4px 18px rgba(255,0,255,.3)}
+/* Conversation list */
+#agentConvoRail{background:rgba(14,14,22,.72) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:20px !important;padding:14px !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#agentConvoRail .agent-newconvo{background:var(--ag-grad) !important;color:#fff !important;border-radius:99px !important;padding:11px 14px !important;box-shadow:0 6px 20px rgba(255,0,255,.28)}
+#agentConvoRail .agent-convo-search{border-radius:99px !important;background:rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.08) !important;padding:9px 14px !important}
+#agentConvoRail .agent-convo-search:focus{border-color:#FF00FF !important}
+#agentConvoRail .agent-convo-row{border-radius:12px !important}
+#agentConvoRail .agent-convo-row.active{background:linear-gradient(90deg,rgba(255,0,255,.18),rgba(0,212,255,.08)) !important;box-shadow:inset 3px 0 0 #FF00FF}
+/* Main card */
+#artistAgentsView .primary-agent-panel{position:relative;border-radius:24px !important;padding:20px !important;background:linear-gradient(170deg,rgba(255,0,255,.07),rgba(14,14,22,.6) 30%,rgba(0,212,255,.06)) !important;border:1px solid rgba(255,255,255,.09) !important;box-shadow:0 20px 60px rgba(0,0,0,.35) !important}
+#artistAgentsView .agent-panel-header{align-items:center !important;gap:12px !important;padding:0 0 14px !important;margin:0 0 14px !important;border-bottom:1px solid rgba(255,255,255,.07) !important}
+#artistAgentsView .agent-panel-icon{width:46px !important;height:46px !important;border-radius:50% !important;background:var(--ag-mark) center/66% no-repeat,var(--ag-grad) !important;box-shadow:0 0 22px rgba(255,0,255,.45);flex-shrink:0}
+#artistAgentsView .agent-panel-icon svg{display:none !important}
+#artistAgentsView .agent-panel-info h2{font-size:1.1rem !important;font-weight:800 !important;margin:0 !important}
+#artistAgentsView .agent-panel-info p{font-size:.8rem !important;color:var(--text-muted) !important;margin:2px 0 0 !important}
+#artistAgentsView #agentExportBtn{border-radius:99px !important;background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.14) !important;color:var(--text-primary) !important;padding:8px 14px !important}
+#artistAgentsView #agentExportBtn{margin-left:auto !important}
+#artistAgentsView #agentCreditsIndicator{margin-left:0 !important;border-radius:99px !important;padding:7px 14px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.08) !important;display:flex !important;align-items:center;gap:8px;min-width:0 !important}
+#artistAgentsView #agentCreditsIndicator .credits-label{margin:0 !important;font-size:.66rem !important}
+#artistAgentsView #agentCreditsIndicator .credits-value{margin:0 !important;font-size:.85rem !important}
+#artistAgentsView #agentCreditsIndicator .credits-bar{display:none !important}
+/* What AIAD knows: one row of small chips */
+#artistAgentsView .agent-context-summary{background:none !important;border:0 !important;padding:0 !important;margin:0 0 14px !important}
+#artistAgentsView .context-summary-title{font-size:.66rem !important;letter-spacing:.12em;color:var(--text-muted) !important;margin:0 0 8px !important}
+#artistAgentsView .context-items{display:flex !important;flex-wrap:wrap;gap:8px !important}
+#artistAgentsView .context-item{display:flex !important;flex-direction:row-reverse;align-items:baseline;gap:6px;padding:7px 13px !important;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left !important}
+#artistAgentsView .context-item-value{font-size:.86rem !important;font-weight:800 !important;color:#fff !important}
+#artistAgentsView .context-item-label{font-size:.72rem !important;color:var(--text-muted) !important;margin:0 !important}
+/* The conversation */
+#artistAgentsView .agent-chat-thread{background:none !important;border:0 !important;padding:6px 2px !important;gap:16px !important;display:flex;flex-direction:column}
+#artistAgentsView .agent-chat-thread > .agent-convo-empty{padding:34px 12px 20px !important;font-size:.92rem !important;color:var(--text-secondary) !important}
+#artistAgentsView .agent-chat-thread > .agent-convo-empty::before{content:"";display:block;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--ag-mark) center/64% no-repeat,var(--ag-grad);box-shadow:0 0 50px rgba(255,0,255,.5),0 0 90px rgba(0,212,255,.3);animation:agOrb 6s ease-in-out infinite}
+#artistAgentsView .chat-message{max-width:100%;background:none !important;border:0 !important;padding:0 !important;margin:0 !important}
+#artistAgentsView .chat-message.user{align-self:flex-end;max-width:min(82%,640px)}
+#artistAgentsView .chat-message.user .chat-message-header{justify-content:flex-end}
+#artistAgentsView .chat-message.user .chat-content{background:var(--ag-grad) !important;color:#fff !important;border-radius:20px 20px 6px 20px !important;padding:12px 16px !important;margin:6px 0 0 !important;border:0 !important}
+#artistAgentsView .chat-message:not(.user) .chat-content{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:6px 20px 20px 20px !important;padding:16px 18px !important;margin:8px 0 0 !important;line-height:1.6}
+#artistAgentsView .chat-message-header{display:flex;align-items:center;gap:8px}
+#artistAgentsView .chat-avatar{width:28px !important;height:28px !important;border-radius:50% !important;overflow:hidden}
+#artistAgentsView .chat-avatar.agent{background:var(--ag-mark) center/66% no-repeat,var(--ag-grad) !important;box-shadow:0 0 14px rgba(255,0,255,.4)}
+#artistAgentsView .chat-avatar.agent svg{display:none !important}
+#artistAgentsView .chat-name{font-weight:700;font-size:.82rem}
+#artistAgentsView .chat-time{font-size:.7rem;color:var(--text-hint)}
+/* Ask box */
+#artistAgentsView .agent-input-area{position:relative;display:flex;align-items:flex-end;gap:8px;margin-top:14px !important;padding:6px 6px 6px 18px !important;border-radius:28px !important;background:rgba(10,10,18,.8) !important;border:1px solid rgba(255,255,255,.12) !important;transition:border-color .15s,box-shadow .15s}
+#artistAgentsView .agent-input-area:focus-within{border-color:rgba(255,0,255,.6) !important;box-shadow:0 0 0 4px rgba(255,0,255,.12),0 0 30px rgba(0,212,255,.15)}
+#artistAgentsView .agent-input{background:none !important;border:0 !important;outline:none !important;box-shadow:none !important;padding:11px 0 !important;min-height:22px;font-size:.98rem !important}
+#artistAgentsView .agent-send{width:46px !important;height:46px !important;min-width:46px;border-radius:50% !important;border:0 !important;background:var(--ag-grad) !important;color:#fff !important;display:flex !important;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(255,0,255,.35);padding:0 !important}
+#artistAgentsView .agent-send svg{width:19px;height:19px}
+/* Suggestions */
+#artistAgentsView .agent-example-prompts{margin-top:14px !important;padding:0 !important;border:0 !important;background:none !important}
+#artistAgentsView .example-prompts-label{font-size:.74rem !important;color:var(--text-muted) !important;margin:0 0 8px !important}
+#artistAgentsView .example-prompts-list{display:flex !important;flex-wrap:wrap;gap:8px !important}
+#artistAgentsView .example-prompt{border-radius:99px !important;padding:9px 15px !important;font-size:.82rem !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.12) !important;color:var(--text-primary) !important;text-align:left;transition:border-color .15s,background .15s}
+#artistAgentsView .example-prompt:hover{border-color:#FF00FF !important;background:rgba(255,0,255,.10) !important}
+/* The 8 stage agents */
+#artistAgentsView .specialized-agents-section{margin-top:28px !important}
+#artistAgentsView .specialized-agents-title{font-size:1.25rem !important;font-weight:800 !important;margin:0 0 4px !important}
+#artistAgentsView .specialized-agents-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:12px !important}
+#artistAgentsView .specialized-agent-card{position:relative;overflow:hidden;border-radius:20px !important;padding:18px 16px !important;background:linear-gradient(160deg,rgba(255,0,255,.10),rgba(14,14,22,.6) 50%,rgba(0,212,255,.08)) !important;border:1px solid rgba(255,255,255,.08) !important;transition:transform .18s,border-color .18s,box-shadow .18s}
+#artistAgentsView .specialized-agent-card:hover{transform:translateY(-3px);border-color:rgba(255,0,255,.45) !important;box-shadow:0 14px 34px rgba(255,0,255,.18)}
+#artistAgentsView .specialized-agent-icon{width:44px !important;height:44px !important;border-radius:14px !important;background:var(--ag-grad) !important;border:0 !important;margin-bottom:12px !important;box-shadow:0 6px 18px rgba(255,0,255,.3)}
+#artistAgentsView .specialized-agent-name{font-weight:800 !important;font-size:.98rem !important}
+#artistAgentsView .specialized-agent-desc{font-size:.78rem !important;color:var(--text-muted) !important;margin-top:4px !important;line-height:1.45}
+/* Desktop */
+@media (min-width:769px){
+  #artistAgentsView .agent-workspace{padding-left:298px !important}
+  #agentConvoRail{width:280px !important}
+  #artistAgentsView .agent-chat-thread{min-height:300px;max-height:max(440px,calc(100vh - 330px)) !important}
+}
+@media (min-width:769px) and (max-width:1100px){
+  #artistAgentsView .specialized-agents-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+/* Phone */
+@media (max-width:768px){
+  #artistAgentsView .agents-page-header{padding:18px 16px 18px 86px;min-height:88px;border-radius:20px;margin:0 0 12px !important}
+  #artistAgentsView .agents-page-header::before{left:16px;width:56px;height:56px;margin-top:-28px}
+  #artistAgentsView .agents-page-title{font-size:1.45rem !important}
+  #artistAgentsView .agents-page-subtitle{font-size:.8rem !important}
+  #artistAgentsView > .agent-tabs{width:100%;box-sizing:border-box;justify-content:space-between}
+  #artistAgentsView > .agent-tabs .agent-tab{flex:1;text-align:center;padding:8px 6px !important}
+  #artistAgentsView .primary-agent-panel{padding:14px !important;border-radius:20px !important}
+  #artistAgentsView .agent-panel-icon{width:40px !important;height:40px !important}
+  #artistAgentsView .agent-panel-header{flex-wrap:nowrap !important}
+  #artistAgentsView .agent-panel-icon,#artistAgentsView .agent-panel-info{display:none !important}
+  #artistAgentsView #agentExportBtn{margin-left:auto !important;font-size:.74rem !important;padding:7px 12px !important}
+  #artistAgentsView #agentCreditsIndicator .credits-label{display:none !important}
+  #artistAgentsView .agent-chat-thread > .agent-convo-empty{padding:18px 8px 8px !important}
+  #artistAgentsView .agent-chat-thread > .agent-convo-empty::before{width:64px;height:64px;margin-bottom:12px}
+  #artistAgentsView #agentCreditsIndicator{flex:0 1 auto !important;max-width:none !important}
+  #artistAgentsView .context-items{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  #artistAgentsView .context-items::-webkit-scrollbar{display:none}
+  #artistAgentsView .context-item{flex:none}
+  #artistAgentsView .chat-message.user{max-width:88%}
+  #artistAgentsView .chat-message:not(.user) .chat-content{padding:13px 14px !important}
+  #artistAgentsView .example-prompts-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  #artistAgentsView .example-prompts-list::-webkit-scrollbar{display:none}
+  #artistAgentsView .example-prompt{flex:none;max-width:78vw;white-space:normal}
+  #artistAgentsView .specialized-agents-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  #artistAgentsView .specialized-agent-card{padding:14px 12px !important;border-radius:18px !important}
+  #agentConvoRail{border-radius:0 20px 20px 0 !important}
+}
+/* Sideways phone: chat gets the room, conversations slide in from the left */
+@media (orientation:landscape) and (max-height:600px){
+  #artistAgentsView .agents-page-header{padding:12px 16px 12px 76px;min-height:68px;border-radius:18px;margin:0 0 10px !important}
+  #artistAgentsView .agents-page-header::before{left:14px;width:48px;height:48px;margin-top:-24px}
+  #artistAgentsView .agents-page-title{font-size:1.3rem !important}
+  #artistAgentsView .agents-page-subtitle{font-size:.78rem !important;margin-top:2px !important}
+  #artistAgentsView > .agent-tabs{margin:0 0 10px !important}
+  #artistAgentsView .agent-workspace{display:block !important;padding-left:0 !important}
+  #artistAgentsView .agent-convo-toggle{display:inline-flex !important}
+  #agentConvoRail{position:fixed !important;top:0 !important;left:0 !important;bottom:0 !important;width:min(86vw,320px) !important;border-radius:0 20px 20px 0 !important;z-index:100002 !important;transform:translateX(-102%);transition:transform 220ms ease;padding-left:calc(14px + env(safe-area-inset-left,0px)) !important}
+  #agentConvoRail.open{transform:none}
+  #agentConvoRail .agent-rail-close{display:block !important}
+  #agentConvoBackdrop{display:block !important;position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;z-index:100001;transition:opacity 220ms ease}
+  #agentConvoBackdrop.open{opacity:1;pointer-events:auto}
+  #artistAgentsView .primary-agent-panel{padding:12px 14px !important}
+  #artistAgentsView .agent-panel-header{flex-wrap:nowrap !important;padding:0 0 10px !important;margin:0 0 10px !important}
+  #artistAgentsView .agent-panel-info p{display:none !important}
+  #artistAgentsView .agent-panel-icon{width:36px !important;height:36px !important}
+  #artistAgentsView #agentExportBtn{margin-left:auto !important}
+  #artistAgentsView #agentCreditsIndicator .credits-label{display:none !important}
+  #artistAgentsView .agent-context-summary{display:none !important}
+  #artistAgentsView .agent-chat-thread{min-height:0;max-height:calc(100vh - 150px) !important}
+  #artistAgentsView .specialized-agents-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+}
+</style>
 </body>
 
 
