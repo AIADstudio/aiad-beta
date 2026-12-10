@@ -26446,6 +26446,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
             const player = document.getElementById('globalAudioPlayer');
             player.src = track.audioUrl;
+            player.dataset.aiadTrack = String(track.trackId || '');
+            player.dataset.aiadSrc = player.src;
             // play() rejects on a dead/expired source; without this the UI sits on
             // "Loading audio…" forever with nothing in the console.
             Promise.resolve(player.play()).catch((e) => {
@@ -26648,7 +26650,18 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             document.body.style.overflow = '';
         }
 
+        // The track page can be opened without the track loaded (or with a different
+        // one in the player). Play then loads this track instead of toggling silence.
         function trackDetailTogglePlay() {
+            const p = document.getElementById('globalAudioPlayer');
+            const t = globalTrack;
+            const loaded = p && p.src && t && p.dataset.aiadSrc === p.src && p.dataset.aiadTrack === String(t.trackId || '');
+            if (!loaded && t && t.trackId && window._trackData && window._trackData[t.trackId]) {
+                const id = t.trackId;
+                globalTrack = null;
+                playTrackById(id).finally(function () { if (!globalTrack) globalTrack = t; });
+                return;
+            }
             globalTogglePlay();
         }
 </script>
