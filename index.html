@@ -4831,7 +4831,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             </div>
                     </div> <!-- /studio-layout --></div>
 
-                <div class="dash-view" id="artistHomeView"><div style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h2 style="font-size:1.4rem;font-weight:700;margin:4px 4px 4px">Home</h2><p style="color:var(--text-secondary);font-size:0.9rem;margin:0 4px 20px">Latest from artists you follow</p><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div></div><div class="dash-view active" id="artistPostsView">
+                <div class="dash-view" id="artistHomeView"><div style="max-width:600px;margin:0 auto;padding:8px 0 60px"><!-- First-project prompt: filled by aiadRenderFirstProjectPrompt when the artist has no projects yet. --><div id="firstProjectPrompt"></div><!-- Install prompt, mobile only, filled by the A2HS module. --><div id="aiadInstallBanner"></div><div id="connectPromptHome"></div><!-- Streaming: the YouTube channel card. Filled by AIADYouTube when the creator's industry is streaming and a connection exists. --><div id="ytChannelCard"></div><h1 class="view-title" style="margin:4px 4px 2px">Home</h1><p class="aiad-home-sub">Latest from artists you follow</p><button type="button" class="aiad-home-share" onclick="showArtistView('posts')"><span class="aiad-home-share-av" id="aiadHomeShareAv"></span><span class="aiad-home-share-txt">Share something with your supporters…</span><span class="aiad-home-share-plus" aria-hidden="true">+</span></button><div id="homeFeedInner"><div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div></div></div></div><div class="dash-view active" id="artistPostsView">
                     <style>
                         /* ── Posts page ── */
                         .posts-page { display: block; }
@@ -28937,11 +28937,11 @@ function _feedPostCard(p) {
         if (p.media_type === 'video') {
             media = '<video src="' + escapeHtml(p.media_url) + '" controls playsinline' + window.aiadVideoCover(p) + ' style="width:100%;max-height:560px;background:#000;border-radius:12px;margin-top:10px;display:block"></video>';
         } else {
-            media = '<img src="' + escapeHtml(p.media_url) + '" alt="" style="width:100%;border-radius:12px;margin-top:10px;display:block">';
+            media = '<img class="aiad-feed-img" src="' + escapeHtml(p.media_url) + '" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-top:10px;display:block">';
         }
     }
     const caption = p.content ? '<div style="margin-top:10px;font-size:0.94rem;line-height:1.5;white-space:pre-wrap">' + escapeHtml(p.content) + '</div>' : '';
-    return '<article style="background:var(--bg-card);border:1px solid var(--border-default);border-radius:16px;padding:16px;margin-bottom:16px">'
+    return '<article class="aiad-feed-card" style="background:var(--bg-card);border:1px solid var(--border-default);border-radius:16px;padding:16px;margin-bottom:16px">'
         + '<div style="display:flex;align-items:center;gap:11px;cursor:pointer" onclick="loadArtistPage(\'' + escapeHtml(p.author_id) + '\')">'
         + _feedAvatar(p.avatar_url, name)
         + '<div style="min-width:0"><div style="font-weight:600;font-size:0.95rem;line-height:1.2">' + escapeHtml(name) + '</div>'
@@ -28954,6 +28954,15 @@ async function loadHomeFeed() {
     if (!uid) return;
     const box = document.getElementById('homeFeedInner');
     if (!box) return;
+    try {
+        const av = document.getElementById('aiadHomeShareAv');
+        if (av && !av.dataset.filled) {
+            const u = (window.AppState && AppState.currentUser) || {};
+            const nm = (u.user_metadata && (u.user_metadata.display_name || u.user_metadata.full_name)) || u.email || '';
+            av.innerHTML = _feedAvatar(localStorage.getItem('aiad_artist_avatar_url') || '', nm);
+            av.dataset.filled = '1';
+        }
+    } catch (e) {}
     const me = (window.AppState && AppState.currentUser) ? uid : null;
     if (!me) { box.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:40px">Sign in to see your feed.</div>'; return; }
     box.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:40px">Loading feed…</div>';
@@ -49742,6 +49751,24 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   #artistSupportersView .community-stat-card:nth-child(3){grid-column:1 / -1;}
   #artistSupportersView .community-stat-value{font-size:1.6rem !important;}
   #artistInboxView .inbox-filter{padding:7px 14px !important;font-size:0.78rem !important;}
+}
+</style>
+<style id="aiad-home-v1">
+#artistHomeView .aiad-home-sub{color:var(--text-secondary);font-size:0.9rem;margin:0 4px 16px}
+#artistHomeView .aiad-home-share{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 18px;padding:10px 12px;background:var(--bg-card);border:1px solid var(--border-default);border-radius:999px;color:var(--text-muted);font:inherit;font-size:0.92rem;text-align:left;cursor:pointer;transition:border-color .15s ease}
+#artistHomeView .aiad-home-share:hover{border-color:var(--border-hover)}
+#artistHomeView .aiad-home-share-av{flex-shrink:0;display:flex}
+#artistHomeView .aiad-home-share-av img,#artistHomeView .aiad-home-share-av div{width:34px !important;height:34px !important;font-size:13px !important}
+#artistHomeView .aiad-home-share-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artistHomeView .aiad-home-share-plus{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF00FF,#00B4D8);color:#fff;font-size:20px;font-weight:600;line-height:1}
+#artistHomeView .aiad-feed-img{max-height:80vh;object-fit:cover}
+#artistHomeView .aiad-feed-card video{max-height:80vh !important}
+@media (max-width:768px){
+  #artistHomeView > div{padding:0 0 90px !important}
+  #artistHomeView .aiad-feed-card{padding:12px !important;border-radius:14px !important;margin-bottom:12px !important}
+  #artistHomeView .aiad-feed-card > div:first-child > img,#artistHomeView .aiad-feed-card > div:first-child > div:first-child{width:36px !important;height:36px !important}
+  #artistHomeView .aiad-feed-card .aiad-feed-img,#artistHomeView .aiad-feed-card video{border-radius:10px !important}
+  #artistHomeView .aiad-home-share{margin-bottom:14px}
 }
 </style>
 </body>
