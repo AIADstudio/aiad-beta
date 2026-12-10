@@ -4077,6 +4077,9 @@ html, body {
                 <button class="aiad-you-row" onclick="aiadYouGo('settings')">Profile and links<span>&rsaquo;</span></button>
                 <button class="aiad-you-row" onclick="aiadYouGo('settings')">Account and plan<span>&rsaquo;</span></button>
             </div>
+            <div class="aiad-you-list" style="margin-top:8px;">
+                <button class="aiad-you-row" onclick="aiadYouClose();var b=document.getElementById('aiadHelpBtn');if(b)b.click();">Help and support<span>&rsaquo;</span></button>
+            </div>
             <button class="aiad-you-signout" onclick="aiadYouClose();handleSignOut()">Sign out</button>
         </div>
 
@@ -27804,6 +27807,10 @@ document.addEventListener('keydown', function(e) {
 
 
 <script>
+// Shared by the home feed, the artist page cards and a few other places that call
+// escapeHtml() outside the agent script where it is defined; without this the feed
+// failed with "Could not load feed" for every artist who follows someone.
+if (typeof window.escapeHtml !== 'function') window.escapeHtml = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
 
 
@@ -49604,7 +49611,20 @@ body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7A
   // Any page change from elsewhere (a link, a notification) closes the You page.
   var orig = window.showArtistView;
   if (typeof orig === 'function' && !orig.__aiadYouWrapped) {
-    var wrapped = function () { try { window.aiadYouClose(); } catch (e) {} return orig.apply(this, arguments); };
+    var TAB = { posts: 'Home', home: 'Home', music: 'Studio', songwriting: 'Studio', mixmedia: 'Studio', beatmarket: 'Studio',
+      beatvault: 'Studio', catalog: 'Studio', episodes: 'Studio', live: 'Studio', podcaststudio: 'Studio', agent: 'Ask', agents: 'Ask',
+      supporters: 'Fans', analytics: 'You', money: 'You', store: 'You', inbox: 'You', plan: 'You', projects: 'You', schedule: 'You',
+      milestones: 'You', collaborators: 'You', settings: 'You', mystats: 'You' };
+    var wrapped = function (v) {
+      try { window.aiadYouClose(); } catch (e) {}
+      var r = orig.apply(this, arguments);
+      // The phone menu now lights the tab for the page you're on, however you got there.
+      try {
+        var b = document.getElementById('mobileNav' + (TAB[v] || ''));
+        document.querySelectorAll('#artistDashboard .dash-mobile-nav-item').forEach(function (x) { x.classList.toggle('active', x === b); });
+      } catch (e) {}
+      return r;
+    };
     wrapped.__aiadYouWrapped = true;
     window.showArtistView = wrapped;
   }
@@ -49695,6 +49715,35 @@ body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7A
   document.addEventListener('focusin', function (e) { var t = e.target; if (t && t._sphCheck && IDS.indexOf(t.id) > -1) t._sphCheck(false); });
 })();
 </script>
+<style id="aiad-layout-fix-v1">
+/* Layout pass, Dec 10 2026: fixes found by walking every artist page at phone width. */
+body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.primary :is(.revenue-card-value,.revenue-card-subtext){color:#fff !important;}
+body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.primary .revenue-card-label{color:rgba(255,255,255,0.7) !important;}
+#artistInboxView .inbox-filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;}
+#artistInboxView .inbox-filters::-webkit-scrollbar{display:none;}
+#artistInboxView .inbox-filter{flex:none;white-space:nowrap;}
+@media (max-width: 768px) {
+  /* Following and Supporters pills: Home only, so other pages open on their own title. */
+  #artistDashboard .dash-main:not(:has(#artistPostsView.active)):not(:has(#artistHomeView.active)) > #aiadChipRow{display:none !important;}
+  /* The floating "?" sat on top of cards and buttons; Help now lives on the You page. */
+  body:has(#artistDashboard.active) #aiadHelpBtn{display:none !important;}
+  /* Ask AIAD header: wrap instead of running off the right edge. */
+  #artistAgentsView .agent-panel-header{flex-wrap:wrap !important;row-gap:10px;}
+  #artistAgentsView .agent-panel-info{flex:1 1 0;min-width:0;}
+  #artistAgentsView #agentExportBtn{margin-left:0 !important;}
+  #artistAgentsView #agentCreditsIndicator{flex:1 1 100%;min-width:0;max-width:100%;}
+  /* Store name: the box gets its own line, the two buttons share the next one. */
+  #artistStoreHubView #storeTitleInput{min-width:0;}
+  #artistStoreHubView div:has(> #storeTitleInput){flex:1 1 100% !important;min-width:0 !important;}
+  #artistStoreHubView #storeViewLink,#artistStoreHubView #storeViewLink ~ *, #artistStoreHubView div:has(> #storeTitleInput) ~ .artist-action-btn{flex:1 1 0;text-align:center;justify-content:center;}
+  /* Fans: two number cards side by side instead of three tall ones stacked. */
+  #artistSupportersView .community-overview{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;}
+  #artistSupportersView .community-stat-card{padding:14px !important;min-width:0;}
+  #artistSupportersView .community-stat-card:nth-child(3){grid-column:1 / -1;}
+  #artistSupportersView .community-stat-value{font-size:1.6rem !important;}
+  #artistInboxView .inbox-filter{padding:7px 14px !important;font-size:0.78rem !important;}
+}
+</style>
 </body>
 
 
