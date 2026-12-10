@@ -30873,9 +30873,11 @@ function toggleAgeRange(btn) {
                 lastScanErrors = data.errors || null;
                 renderMyStatsStatus(data);
                 const bad = Object.keys(data.errors || {}).filter((k) => PLATFORMS.some((p) => p.key === k));
+                // Instagram saved but no numbers back: the scan can't read it from a username.
+                const igNoNumbers = !data.instagram_stats && !(data.errors || {}).instagram && !!buildHandles('mystats').instagram_handle;
                 (window.showToast || alert)(bad.length
                     ? 'Saved. ' + bad.map((k) => PLATFORMS.find((p) => p.key === k).label).join(' and ') + ' needs a look (see below).'
-                    : 'Saved and scanned.');
+                    : (igNoNumbers ? 'Saved and scanned. Instagram can\u2019t be scanned from a username yet (see below).' : 'Saved and scanned.'));
                 localStorage.setItem('aiad_stats_collected', '1');
                 hideBanner();
                 await refreshStatsSurfaces();
@@ -31054,9 +31056,16 @@ function toggleAgeRange(btn) {
                         if (s.api)  lines.push(`<div style="font-size:0.76rem;color:var(--text-secondary);">${escHtml(s.api)} <span style="color:${src.kind === 'api' && src.fresh ? '#22c55e' : 'var(--text-muted)'};">· via ${escHtml(src.label)}${src.kind === 'api' && !src.fresh ? ' · last scanned ' + escHtml(src.scanned || 'unknown') : ''}</span></div>`);
                         if (s.self) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);"><span style="color:var(--text-secondary);">You reported</span> ${escHtml(s.self)}${srDate ? ' · ' + escHtml(srDate) : ''}</div>`);
                         if (err)    lines.push(`<div style="font-size:0.74rem;color:#f59e0b;">${escHtml(p.label)} didn't respond on the last scan — ${escHtml(err)}</div>`);
-                        if (!lines.length && s.on && (p.key === 'instagram' || p.key === 'tiktok')) {
+                        // A scan can't read Instagram or TikTok numbers from a username: both only
+                        // share them after the artist signs in. Say so on every scan, even when a
+                        // self-reported figure is showing, so a scan never looks like it did nothing.
+                        if (!s.api && !err && s.on && (p.key === 'instagram' || p.key === 'tiktok')) {
                             const handle = String((p.key === 'instagram' ? row.instagram_handle : row.tiktok_handle) || '').replace(/^@+/, '');
-                            lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);">@${escHtml(handle)} saved. ${escHtml(p.label)} only shares numbers after you sign in${p.key === 'instagram' ? ' with Connect Instagram' : ''}, so add your follower count under Your numbers.</div>`);
+                            const igReady = p.key === 'instagram' && window.AIADInstagram && window.AIADInstagram.configured();
+                            const how = p.key === 'instagram'
+                                ? (igReady ? ' Press Connect Instagram to bring them in.' : ' Connect Instagram isn\u2019t switched on yet, so for now your own count under Your numbers is what shows.')
+                                : ' For now your own count under Your numbers is what shows.';
+                            lines.push(`<div style="font-size:0.74rem;color:var(--text-muted);">@${escHtml(handle)} is saved, but ${escHtml(p.label)} doesn\u2019t share follower numbers from a username, so the scan can\u2019t pull them.${escHtml(how)}</div>`);
                         }
                         if (!lines.length) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);">connected — no numbers yet</div>`);
                         return `<div style="padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid ${err ? '#f59e0b66' : p.colour + '44'};border-radius:10px;">
