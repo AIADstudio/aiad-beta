@@ -16741,7 +16741,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                       +     '<div class="ave-panel" data-p="filter"><div class="ave-chips"></div>'
                       +       '<p class="ave-hint">Previewed here, burned in on the server so it travels with the file.</p></div>'
                       +     '<div class="ave-panel" data-p="cover">'
-                      +       '<p class="ave-hint">Scrub the video, then pick the frame people see before it plays.</p>'
+                      +       '<p class="ave-hint">Slide to the frame people see before it plays.</p>'
+                      +       '<input type="range" class="ave-cover-scrub" min="0" max="1000" step="1" value="0" aria-label="Cover frame" style="width:100%;margin:10px 0 2px;accent-color:#FF00FF;">'
                       +       '<button type="button" class="ave-chip ave-usecover" style="margin-top:10px;">Use current frame</button>'
                       +       '<span class="ave-cover-at ave-hint" style="margin-left:10px;"></span></div>'
                       +     '<div class="ave-panel" data-p="ai"></div>'
@@ -16879,6 +16880,25 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         state.coverTime = vid.currentTime || state.trimStart;
                         paint();
                     });
+                    // The slider is the scrubber in cover mode, where the trim rail is hidden.
+                    // Moving it picks that frame as the cover straight away.
+                    var scrub = ov.querySelector('.ave-cover-scrub');
+                    if (scrub) {
+                        var _span = function () { var a = state.trimStart || 0, b = state.trimEnd || duration || 0; return [a, Math.max(a, b)]; };
+                        vid.addEventListener('loadedmetadata', function () {
+                            var r = _span(), t = state.coverTime == null ? r[0] : state.coverTime;
+                            scrub.value = String(r[1] > r[0] ? Math.round(((t - r[0]) / (r[1] - r[0])) * 1000) : 0);
+                            try { vid.currentTime = Math.min(Math.max(t, 0.05), Math.max(0.05, r[1] - 0.05)); } catch (e) {}
+                        });
+                        scrub.addEventListener('input', function () {
+                            var r = _span();
+                            var t = r[0] + (r[1] - r[0]) * (Number(scrub.value) / 1000);
+                            t = Math.min(Math.max(t, r[0]), Math.max(r[0], r[1] - 0.05));
+                            try { vid.pause(); vid.currentTime = t; } catch (e) {}
+                            state.coverTime = t;
+                            paint();
+                        });
+                    }
 
                     // Tabs
                     ov.querySelector('.ave-tabs').addEventListener('click', function (e) {
