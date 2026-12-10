@@ -1176,6 +1176,7 @@ html, body {
     flex: 1 1 auto;
 }
 .live-stats-ticker:hover { animation-play-state: paused; }
+.live-stats-ticker.is-static { animation: none !important; transform: none !important; justify-content: space-between; }
 @media (prefers-reduced-motion: reduce) { .live-stats-ticker { animation: none; } }
 @keyframes tickerScroll {
     0%   { transform: translateX(0); }
@@ -27258,9 +27259,34 @@ document.addEventListener('keydown', function(e) {
                     // empty bar — the seam. Repeat a set until one half covers
                     // the bar, then mirror it.
                     ticker.innerHTML = makeItems();
-                    const avail = (ticker.parentElement && ticker.parentElement.clientWidth)
-                        || window.innerWidth || 1;
+                    ticker.classList.remove('is-static');
+                    ticker.style.animation = '';
+                    const label = ticker.parentElement && ticker.parentElement.querySelector('.live-stats-bar-label');
+                    const avail = ((ticker.parentElement && ticker.parentElement.clientWidth)
+                        || window.innerWidth || 1) - (label ? label.offsetWidth : 0);
                     const oneSet = ticker.scrollWidth || 1;
+                    // When every stat fits on the bar, show each one once, standing
+                    // still, instead of scrolling repeats past the eye.
+                    window.__aiadTickerRefit = window.__aiadTickerRefit || null;
+                    if (!window.__aiadTickerResizeHooked) {
+                        window.__aiadTickerResizeHooked = true;
+                        let t = null;
+                        window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.__aiadTickerRefit) window.__aiadTickerRefit(); }, 250); });
+                    }
+                    window.__aiadTickerRefit = () => {
+                        const tk = document.getElementById('liveStatsTicker'); if (!tk) return;
+                        tk.innerHTML = makeItems(); tk.classList.remove('is-static'); tk.style.animation = '';
+                        const lb = tk.parentElement && tk.parentElement.querySelector('.live-stats-bar-label');
+                        const av = ((tk.parentElement && tk.parentElement.clientWidth) || window.innerWidth || 1) - (lb ? lb.offsetWidth : 0);
+                        const one = tk.scrollWidth || 1;
+                        if (av > 1 && one <= av) { tk.classList.add('is-static'); tk.style.animation = 'none'; return; }
+                        const r = Math.max(1, Math.min(20, Math.ceil(av / one)));
+                        const lc = makeItems().replace(/class="live-stat-item"/g, 'class="live-stat-item is-loop-copy"');
+                        tk.innerHTML = makeItems() + new Array(r * 2 - 1).fill(lc).join('');
+                        tk.style.animationDuration = (r * 20) + 's';
+                    };
+                    if (avail > 1 && oneSet <= avail) { ticker.classList.add('is-static'); ticker.style.animation = 'none'; }
+                    else {
                     const reps = Math.max(1, Math.min(20, Math.ceil(avail / oneSet)));
                     // Everything past the first set exists only so the -50% translate
                     // loops seamlessly. Tagged, so the mobile rule — where there is no
@@ -27272,6 +27298,7 @@ document.addEventListener('keydown', function(e) {
                     // Hold the scroll speed steady as the strip grows: one set
                     // per 20s, which is what the original 40s/2-sets gave.
                     ticker.style.animationDuration = (reps * 20) + 's';
+                    }
                 }
 
                 // Wire right sidebar stat cards to same data
@@ -50159,6 +50186,29 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   .aipp-btns button.aipp-new{flex:0 0 auto !important;padding:0 28px !important}
   .aipp-hl{grid-template-columns:repeat(8,1fr) !important;gap:10px !important}
   .aipp-tabs{justify-content:center}
+  #aiadPostsProfile,#postsFeed{max-width:none !important}
+  .aipp-hl button{padding:16px 4px 13px !important;gap:9px !important;border-radius:16px !important}
+  .aipp-hl .c{width:44px !important;height:44px !important;border-radius:14px !important}
+  .aipp-hl svg{width:21px !important;height:21px !important}
+  .aipp-hl small{font-size:.8rem !important}
+}
+@media (min-width:1100px){
+  .aipp-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);grid-template-rows:auto 1fr;column-gap:40px;align-items:start;padding:34px 38px 32px !important;border-radius:26px !important}
+  .aipp-glow{width:420px !important;height:420px !important}
+  .aipp-head{grid-column:1;grid-row:1;gap:24px !important}
+  .aipp-bio{grid-column:1;grid-row:2;margin-top:18px !important;font-size:1.02rem !important;max-width:760px !important}
+  .aipp-strip{grid-column:2;grid-row:1;align-self:center;margin-top:0 !important}
+  .aipp-stat{padding:16px 4px !important;flex-direction:column;align-items:center;gap:2px !important}
+  .aipp-stat b{font-size:1.5rem !important}
+  .aipp-stat span{font-size:.8rem !important}
+  .aipp-btns{grid-column:2;grid-row:2;align-self:start;margin-top:14px !important}
+  .aipp-btns button{height:46px !important;font-size:.92rem !important}
+  .aipp-btns button.aipp-new{flex:1 !important}
+  .aipp-photo{width:140px !important;height:140px !important;border-radius:38px !important}
+  .aipp-photo > *{border-radius:36px !important;font-size:48px !important}
+  .aipp-name{font-size:2.3rem !important}
+  .aipp-handle{font-size:1rem !important;margin-top:4px !important}
+  .aipp-cat{font-size:.8rem !important;margin-top:10px !important;padding:4px 12px !important}
 }
 .aipp-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,0,255,.16),rgba(123,47,247,.10) 45%,rgba(0,212,255,.14));border:1px solid rgba(255,255,255,.08)}
 .aipp-glow{position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.35),transparent 65%);pointer-events:none}
