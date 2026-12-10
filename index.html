@@ -31072,7 +31072,11 @@ function toggleAgeRange(btn) {
                         const lines = [];
                         if (s.api)  lines.push(`<div style="font-size:0.76rem;color:var(--text-secondary);">${escHtml(s.api)} <span style="color:${src.kind === 'api' && src.fresh ? '#22c55e' : 'var(--text-muted)'};">· via ${escHtml(src.label)}${src.kind === 'api' && !src.fresh ? ' · last scanned ' + escHtml(src.scanned || 'unknown') : ''}</span></div>`);
                         if (s.self) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);"><span style="color:var(--text-secondary);">You reported</span> ${escHtml(s.self)}${srDate ? ' · ' + escHtml(srDate) : ''}</div>`);
-                        if (err)    lines.push(`<div style="font-size:0.74rem;color:#f59e0b;">${escHtml(p.label)} didn't respond on the last scan — ${escHtml(err)}</div>`);
+                        // Spotify says a new Premium plan can take a few hours to count. Say so,
+                        // so a scan right after the owner turns Premium on doesn't read as broken.
+                        const premiumWait = p.key === 'spotify' && /premium/i.test(String(err || ''))
+                            ? ' If Premium was just turned on, Spotify can take a few hours to allow it.' : '';
+                        if (err)    lines.push(`<div style="font-size:0.74rem;color:#f59e0b;">${escHtml(p.label)} didn't respond on the last scan — ${escHtml(err)}${premiumWait}</div>`);
                         // Instagram and TikTok share no numbers from a username, so the count shown
                         // is always the artist's own. Say so, so a scan never looks like it did nothing.
                         if (!s.api && !err && s.on && (p.key === 'instagram' || p.key === 'tiktok')) {
