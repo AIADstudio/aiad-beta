@@ -9555,26 +9555,29 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back
                     </button>
 
-                    <!-- Artist hero -->
-                    <div style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(255,0,128,0.05));border-radius:20px;padding:28px;margin-bottom:24px;">
-                        <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px;">
-                            <div id="fanArtistAvatar" style="width:80px;height:80px;border-radius:50%;background:var(--bg-secondary);flex-shrink:0;overflow:hidden;border:2px solid var(--border-default);">
-                                <img id="fanArtistAvatarImg" src="" style="width:100%;height:100%;object-fit:cover;display:none;">
-                            </div>
-                            <div style="flex:1;min-width:0;">
-                                <h1 id="fanArtistName" style="font-size:1.4rem;font-weight:700;margin:0 0 4px;"></h1>
-                                <div id="fanArtistGenre" style="font-size:0.85rem;color:var(--teal-light);margin-bottom:4px;"></div>
-                                <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;">
-                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    <span id="fanArtistLocation"></span>
-                                </div>
-                            </div>
-                            <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
-                                <button id="fanArtistFollowBtn" style="padding:9px 20px;border-radius:10px;border:1px solid var(--border-default);background:transparent;color:var(--text-primary);font-size:0.85rem;cursor:pointer;font-family:var(--font-body);min-width:100px;">Follow</button>
-                                <button id="fanArtistSupportBtn" class="primary-btn" style="padding:9px 20px;font-size:0.85rem;min-width:100px;">Support</button>
+                    <!-- Artist hero: same top as the artist's own Posts page, with
+                         Follow and Support in place of the owner's shortcuts. -->
+                    <div class="aipp-card aifp-card">
+                        <div class="aipp-glow"></div>
+                        <div class="aipp-head">
+                            <div class="aipp-photo" id="fanArtistAvatar"><img id="fanArtistAvatarImg" src="" alt="" style="display:none;"></div>
+                            <div class="aipp-id">
+                                <h1 id="fanArtistName" class="aipp-name" style="margin:0;"></h1>
+                                <div class="aipp-handle" id="fanArtistHandle"></div>
+                                <div class="aipp-cat aifp-cat"><span id="fanArtistGenre"></span><span class="aifp-dot"> &middot; </span><span id="fanArtistLocation"></span></div>
                             </div>
                         </div>
-                        <p id="fanArtistBio" style="font-size:0.88rem;line-height:1.7;color:var(--text-secondary);margin:0;"></p>
+                        <p id="fanArtistBio" class="aipp-bio" style="margin:12px 0 0;"></p>
+                        <div class="aipp-strip">
+                            <button type="button" class="aipp-stat" onclick="aiadFanPostsTab('all')"><b id="fanStatPosts">0</b><span>Posts</span></button>
+                            <button type="button" class="aipp-stat" onclick="aiadFanPostsTab('video')"><b id="fanStatVideos">0</b><span>Videos</span></button>
+                            <button type="button" class="aipp-stat" onclick="aiadFanPostsTab('audio')"><b id="fanStatMusic">0</b><span>Music</span></button>
+                        </div>
+                        <div class="aipp-btns aifp-btns">
+                            <button type="button" id="fanArtistFollowBtn">Follow</button>
+                            <button type="button" id="fanArtistSupportBtn" class="aipp-new">Support</button>
+                            <button type="button" id="fanArtistShareBtn" class="aifp-share" aria-label="Share" onclick="aiadShareArtistPage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                        </div>
                     </div>
 
                     <!-- Music — filled by AIADArtistMusic.load(). Renders nothing at
@@ -9587,8 +9590,12 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div id="fanArtistStore"></div>
 
                     <!-- Posts -->
-                    <div style="margin-bottom:8px;font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Posts</div>
-                    <div id="fanArtistPosts" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:4px;"></div>
+                    <div class="aipp-tabs" id="fanArtistTabs">
+                        <button type="button" class="on" data-tab="all" onclick="aiadFanPostsTab('all')">All</button>
+                        <button type="button" data-tab="video" onclick="aiadFanPostsTab('video')">Videos</button>
+                        <button type="button" data-tab="audio" onclick="aiadFanPostsTab('audio')">Music</button>
+                    </div>
+                    <div id="fanArtistPosts" data-tab="all" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:4px;"></div>
 
                     </div><!-- /main -->
                     <div class="studio-agent-col" style="position:sticky;top:24px;">
@@ -18218,6 +18225,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 overlay.onclick = function(e) { if (e.target === overlay) _closeArtistPost(); };
                 document.body.appendChild(overlay);
             }
+            overlay.classList.add('aiad-pm');
             var avatar = ''; try { avatar = localStorage.getItem('aiad_artist_avatar_url') || localStorage.getItem('aiad_avatar_url') || ''; } catch(e) {}
             var artistName = AppState.artistProfile?.artistName || 'You';
             var timeAgo = getTimeAgo(post.created_at);
@@ -18234,7 +18242,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             } else if (post.media_type === 'photo' && post.media_url) {
                 mediaHtml = '<div style="margin:12px 0;border-radius:12px;overflow:hidden;text-align:center;background:#000;cursor:zoom-in;" onclick="_zoomPostImage(\'' + post.media_url + '\')"><img src="' + post.media_url + '" style="max-width:100%;max-height:60vh;object-fit:contain;display:block;margin:0 auto;"></div>';
             } else if (post.media_type === 'video' && post.media_url) {
-                mediaHtml = '<div style="margin:12px 0;border-radius:12px;overflow:hidden;"><video src="' + post.media_url + '" controls' + window.aiadVideoCover(post) + ' style="width:100%;max-height:60vh;background:#000;display:block;"></video></div>';
+                mediaHtml = '<div style="margin:12px 0;border-radius:12px;overflow:hidden;"><video src="' + post.media_url + '" controls playsinline' + window.aiadVideoCover(post) + ' style="width:100%;max-height:60vh;background:#000;display:block;"></video></div>';
             } else if (post.media_type === 'audio' && post.media_url) {
                 mediaHtml = '<div style="margin:12px 0;background:var(--bg-secondary);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;">' +
                     '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>' +
@@ -18245,16 +18253,16 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             var counts = _artistPostCounts[pid] || {likes:0,comments:0};
 
             overlay.innerHTML =
-                '<div style="background:var(--bg-card);border:1px solid var(--border-default);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:fadeIn 0.2s ease;">' +
-                    '<button onclick="_closeArtistPost()" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;font-size:1.1rem;">\u2715</button>' +
-                    '<button onclick="_openPostDetailMenu(\'' + pid + '\',this)" style="position:absolute;top:12px;right:52px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>' +
-                    '<div style="padding:20px 20px 0;">' +
-                        '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">' + avatarEl +
-                            '<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.95rem;">' + artistName + '</div>' +
-                            '<div style="font-size:0.75rem;color:var(--text-muted);">' + timeAgo + ' \u00b7 <span class="post-visibility ' + visClass + '">' + (visLabels[post.visibility] || 'All Supporters') + '</span></div></div>' +
-                        '</div>' + contentHtml + mediaHtml +
+                '<div class="aiad-pm-card' + (mediaHtml ? '' : ' aiad-pm-nomedia') + '">' +
+                    '<div class="aiad-pm-head" style="position:relative;">' + avatarEl +
+                        '<div class="aiad-pm-who"><div class="aiad-pm-name">' + artistName + '</div>' +
+                        '<div class="aiad-pm-meta">' + timeAgo + ' \u00b7 <span class="post-visibility ' + visClass + '">' + (visLabels[post.visibility] || 'All Supporters') + '</span></div></div>' +
+                        '<button type="button" class="aiad-pm-ibtn" aria-label="More" onclick="_openPostDetailMenu(\'' + pid + '\',this)"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="12" r="1.8"/></svg></button>' +
+                        '<button type="button" class="aiad-pm-ibtn aiad-pm-x" aria-label="Close" onclick="_closeArtistPost()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
                     '</div>' +
-                    '<div style="padding:0 20px 16px;">' +
+                    (mediaHtml ? '<div class="aiad-pm-media">' + mediaHtml + '</div>' : '') +
+                    '<div class="aiad-pm-body">' + (contentHtml ? '<div class="aiad-pm-cap">' + contentHtml + '</div>' : '') +
+                    '<div class="aiad-pm-rest">' +
                         '<div style="display:flex;gap:12px;padding-top:14px;border-top:1px solid var(--border-default);margin-top:12px;">' +
                             '<button class="post-stat post-like-btn" id="artistLikeBtn_' + pid + '" onclick="_toggleLike(\'' + pid + '\',this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> <span class="like-count">' + counts.likes + '</span></button>' +
                             '<button class="post-stat post-comment-btn" onclick="document.getElementById(\'artistPostComment_' + pid + '\').focus()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> <span id="artistCommentCount_' + pid + '">' + counts.comments + '</span> Comment</button>' +
@@ -18275,8 +18283,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                             '<button onclick="_submitArtistComment(\'' + pid + '\')" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>' +
                         '</div>' +
                     '</div>' +
+                    '</div>' +
                 '</div>';
             overlay.style.display = 'flex';
+            document.body.classList.add('aiad-pm-open');
             aiadInitCarousels(overlay);
             document.body.style.overflow = 'hidden';
             // Load persisted like state and comments
@@ -18289,6 +18299,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             window.aiadStopMediaIn(m);
             if (m) m.style.display = 'none';
             document.body.style.overflow = '';
+            document.body.classList.remove('aiad-pm-open');
         }
 
         function _zoomPostImage(url) {
@@ -29096,6 +29107,10 @@ function clearArtistPage(loadingLabel) {
     html('fanArtistMusic', '');
     const img = document.getElementById('fanArtistAvatarImg');
     if (img) { img.src = ''; img.style.display = 'none'; }
+    document.querySelectorAll('#fanArtistAvatar .aifp-initial').forEach((el) => el.remove());
+    ['fanStatPosts', 'fanStatVideos', 'fanStatMusic'].forEach((id) => set(id, '0'));
+    set('fanArtistHandle', '');
+    if (window.aiadFanPostsTab) window.aiadFanPostsTab('all', true);
     ['fanArtistFollowBtn', 'fanArtistSupportBtn'].forEach((id) => {
         const b = document.getElementById(id);
         if (b) b.style.display = '';
@@ -29117,6 +29132,19 @@ function renderArtistNotFound() {
    primary key that happens to equal user_id for exactly one of 25 rows, so routing
    by it missed every artist but that one — and the signed-in user's stale page was
    what remained on screen. */
+window.aiadFanPostsTab = function (tab, quiet) {
+    const feed = document.getElementById('fanArtistPosts');
+    if (feed) feed.setAttribute('data-tab', tab);
+    document.querySelectorAll('#fanArtistTabs button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-tab') === tab));
+    if (!quiet && feed && feed.children.length) { const t = document.getElementById('fanArtistTabs'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+};
+window.aiadShareArtistPage = function () {
+    const u = AppState._currentArtistUsername; if (!u) return;
+    const url = location.origin + '/artist/' + encodeURIComponent(u);
+    const title = (AppState._currentArtistName || 'Artist') + ' on AIAD';
+    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { if (window.showToast) showToast('Link copied'); }).catch(function () {});
+};
 async function loadArtistPage(artistUserId) {
     // A signed-out fan must be able to open an artist page: this used to return
     // early when there was no session, so the whole view never rendered.
@@ -29131,7 +29159,7 @@ async function loadArtistPage(artistUserId) {
     let profile=null;
     try {
         const { data: d1, error: e1 } = await db.from('artist_profiles')
-            .select('id,user_id,artist_name,tagline,short_bio,full_bio,location,is_public')
+            .select('id,user_id,artist_name,username,tagline,short_bio,full_bio,location,is_public')
             .eq('user_id', artistUserId).maybeSingle();
         if (e1) console.warn('[AIAD] artist profile fetch:', e1.message);
         if (d1) profile = d1;
@@ -29171,6 +29199,12 @@ async function loadArtistPage(artistUserId) {
     if(nameEl)nameEl.textContent=name;
     const genreEl=document.getElementById('fanArtistGenre');const locEl=document.getElementById('fanArtistLocation');const bioEl=document.getElementById('fanArtistBio');
     if(genreEl)genreEl.textContent=genre;if(locEl)locEl.textContent=loc;if(bioEl)bioEl.textContent=bio;
+    try {
+        const cat=document.querySelector('#fanArtistView .aifp-cat'); if(cat){cat.style.display=(genre||loc)?'':'none';const d=cat.querySelector('.aifp-dot');if(d)d.style.display=(genre&&loc)?'':'none';}
+        const hEl=document.getElementById('fanArtistHandle'); if(hEl) hEl.textContent=profile.username?('@'+profile.username):'';
+        AppState._currentArtistUsername=profile.username||'';
+        const sh=document.getElementById('fanArtistShareBtn'); if(sh) sh.style.display=profile.username?'':'none';
+    } catch(e) {}
     const avatarDiv=document.getElementById('fanArtistAvatar');
     // Use cached avatar if DB returns empty (handles timing issues)
     if (!av && AppState._cachedArtistAvatars && AppState._cachedArtistAvatars[artistId]) {
@@ -29189,7 +29223,7 @@ async function loadArtistPage(artistUserId) {
     } else {
         // Show initial letter — remove the img to avoid broken icon
         if (avatarImg) { avatarImg.src = ''; avatarImg.style.display = 'none'; }
-        if (avatarDiv) avatarDiv.innerHTML = `<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0d2f3f,#1a4a5e);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--teal-light);">${name[0].toUpperCase()}</div>`;
+        if (avatarDiv) avatarDiv.innerHTML = `<img id="fanArtistAvatarImg" src="" alt="" style="display:none;"><div class="aifp-initial" style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0d2f3f,#1a4a5e);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--teal-light);">${name[0].toUpperCase()}</div>`;
     }
     const followBtn=document.getElementById('fanArtistFollowBtn');const supportBtn=document.getElementById('fanArtistSupportBtn');
     if(followBtn&&supportBtn){
@@ -29224,7 +29258,7 @@ async function _loadArtistFanPosts(artistId, artistName, artistAv) {
         const [postsResult, profileAv] = await Promise.all([
             db.from('artist_posts').select('*')
                 .eq('user_id', artistId).eq('archived', false)
-                .order('created_at', { ascending: false }).limit(10),
+                .order('created_at', { ascending: false }).limit(60),
             window.aiadAvatarFor(artistId)
         ]);
         const posts = postsResult.data;
@@ -29262,6 +29296,20 @@ async function _loadArtistFanPosts(artistId, artistName, artistAv) {
             }
         } catch(e){}
         container.innerHTML = postsWithMeta.map(p => _buildFanPostCard ? _buildFanPostCard(p) : '').join('');
+        // Tag each tile with its kind so the Videos and Music tabs can filter, and count them for the numbers strip.
+        try {
+            const kindOf = (p) => {
+                const t = (p.media_type || '').toLowerCase(); const u = (p.media_url || '').toLowerCase();
+                if (t === 'video' || p.post_type === 'video' || /\.(mp4|mov|webm|avi)(\?|$)/.test(u)) return 'video';
+                if (t === 'audio' || p.post_type === 'music' || /\.(mp3|wav|ogg|m4a|aac)(\?|$)/.test(u)) return 'audio';
+                return u ? 'photo' : 'text';
+            };
+            const kids = container.children; let nv = 0, na = 0;
+            postsWithMeta.forEach((p, i) => { const k = kindOf(p); if (k === 'video') nv++; if (k === 'audio') na++; if (kids[i]) kids[i].setAttribute('data-kind', k); });
+            const more = postsWithMeta.length >= 60 ? '+' : '';
+            const setN = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setN('fanStatPosts', postsWithMeta.length + more); setN('fanStatVideos', nv); setN('fanStatMusic', na);
+        } catch (e) {}
         // Also update the header avatar if we got a better one
         if (av && av !== artistAv) {
             const avatarDiv = document.getElementById('fanArtistAvatar');
@@ -29527,6 +29575,7 @@ function _openFanPost(idx) {
         overlay.onclick = function(e) { if (e.target === overlay) _closeFanPost(); };
         document.body.appendChild(overlay);
     }
+    overlay.classList.add('aiad-pm');
     var name = p.artist_profiles?.artist_name || 'Artist';
     var av = p.artist_profiles?.avatar_url || '';
     var ago = _fanTimeAgo(new Date(p.created_at));
@@ -29570,21 +29619,19 @@ function _openFanPost(idx) {
     var contentHtml = p.content ? '<p style="font-size:0.92rem;line-height:1.65;color:var(--text-primary);margin:0 0 4px;">' + p.content + '</p>' : '';
 
     overlay.innerHTML =
-        '<div style="background:var(--bg-card);border:1px solid var(--border-default);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:fadeIn 0.2s ease;">' +
-            '<button onclick="_closeFanPost()" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;font-size:1.1rem;">\u2715</button>' +
-            '<div style="padding:20px 20px 0;">' +
-                '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">' +
-                    avatarEl +
-                    '<div style="flex:1;min-width:0;">' +
-                        '<div style="font-weight:600;font-size:0.95rem;cursor:pointer;" onclick="loadArtistPage(\'' + uid + '\');_closeFanPost();">' + name + '</div>' +
-                        '<div style="font-size:0.75rem;color:var(--text-muted);">' + ago + '</div>' +
-                    '</div>' +
-                    badge +
+        '<div class="aiad-pm-card' + (mediaHtml ? '' : ' aiad-pm-nomedia') + '">' +
+            '<div class="aiad-pm-head" style="position:relative;">' +
+                avatarEl +
+                '<div class="aiad-pm-who">' +
+                    '<div class="aiad-pm-name" style="cursor:pointer;" onclick="loadArtistPage(\'' + uid + '\');_closeFanPost();">' + name + '</div>' +
+                    '<div class="aiad-pm-meta">' + ago + '</div>' +
                 '</div>' +
-                contentHtml +
-                mediaHtml +
+                badge +
+                '<button type="button" class="aiad-pm-ibtn aiad-pm-x" aria-label="Close" onclick="_closeFanPost()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
             '</div>' +
-            '<div style="padding:0 20px 16px;">' +
+            (mediaHtml ? '<div class="aiad-pm-media">' + mediaHtml + '</div>' : '') +
+            '<div class="aiad-pm-body">' + (contentHtml ? '<div class="aiad-pm-cap">' + contentHtml + '</div>' : '') +
+            '<div class="aiad-pm-rest">' +
                 '<div style="display:flex;gap:2px;padding-top:14px;border-top:1px solid var(--border-default);margin-top:12px;">' +
                     '<button class="fan-action-btn" onclick="fanLikePost(this,\'' + pid + '\')">' +
                         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>' +
@@ -29620,8 +29667,10 @@ function _openFanPost(idx) {
                     '</button>' +
                 '</div>' +
             '</div>' +
+            '</div>' +
         '</div>';
     overlay.style.display = 'flex';
+    document.body.classList.add('aiad-pm-open');
     aiadInitCarousels(overlay);
     document.body.style.overflow = 'hidden';
     // Load persisted like state and comments
@@ -29642,6 +29691,7 @@ function _closeFanPost() {
     window.aiadStopMediaIn(m);
     if (m) m.style.display = 'none';
     document.body.style.overflow = '';
+    document.body.classList.remove('aiad-pm-open');
 }
 /* Escape key handled in artist post modal listener */
 
@@ -50137,6 +50187,89 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
 .aipp-tabs button{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--text-secondary);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .aipp-tabs button.on{border-color:transparent;color:#fff;background:linear-gradient(90deg,#FF00FF,#00D4FF)}
 .aipp-tabs svg{width:15px;height:15px}
+</style>
+<style id="aiad-post-modal-css">
+/* Post pop-up (artist's own and fan view): full screen on phone, picture beside comments on wide or sideways screens. */
+.aiad-pm{z-index:9000 !important;background:rgba(6,6,14,.86) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#imageZoomOverlay{z-index:9500 !important}
+body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.aiad-pm-open #aiadWsSwitcher,body.aiad-pm-open #aiadHelpBtn,body.aiad-pm-open #aiadAdminBtn,body.aiad-pm-open #aiadBugBtn,body.aiad-pm-open .mobile-nav-toggle{visibility:hidden !important}
+.aiad-pm-card{position:relative;width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(160deg,rgba(255,0,255,.10),rgba(123,47,247,.05) 45%,rgba(0,212,255,.09)),#0e0e16;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--text-primary);animation:fadeIn .2s ease}
+.aiad-pm-head{position:sticky !important;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:rgba(14,14,22,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.aiad-pm-head > :first-child{width:38px !important;height:38px !important;box-shadow:0 0 0 2px #0e0e16,0 0 0 3.5px #FF00FF;font-size:.9rem !important}
+.aiad-pm-who{flex:1;min-width:0}
+.aiad-pm-name{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiad-pm-meta{font-size:.74rem;color:var(--text-muted);margin-top:1px}
+.aiad-pm-ibtn{width:36px;height:36px;flex-shrink:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text-primary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.aiad-pm-ibtn svg{width:17px;height:17px}
+.aiad-pm-x{border:0;color:#fff;background:linear-gradient(135deg,#FF00FF,#7B2FF7 55%,#00D4FF)}
+.aiad-pm-media{position:relative;background:#000}
+.aiad-pm-media > *{margin:0 !important;border-radius:0 !important}
+.aiad-pm-media .aiad-carousel-viewport{border-radius:0 !important}
+.aiad-pm-media:not(:has(audio)) img,.aiad-pm-media video{display:block;width:100% !important;height:auto;max-width:100% !important;max-height:72vh !important;max-height:72dvh !important;object-fit:contain;margin:0 auto;background:#000}
+.aiad-pm-media:has(audio){background:transparent;padding:14px 14px 0}
+.aiad-pm-media:has(audio) > *{border-radius:16px !important;background:linear-gradient(135deg,rgba(255,0,255,.14),rgba(0,212,255,.12)) !important}
+.aiad-pm-body{padding:0 16px 14px}
+.aiad-pm-cap{padding-top:12px}
+.aiad-pm-cap > *{margin:0 !important;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+.aiad-pm-rest > div:first-child{border-top:1px solid rgba(255,255,255,.08) !important}
+.aiad-pm-rest > div:last-child{position:sticky;bottom:0;z-index:2;background:#0e0e16;padding:10px 0 2px;margin-top:10px !important}
+.aiad-pm-rest input[type="text"]{border-radius:99px !important;background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.1) !important;font-size:16px !important}
+.aiad-pm-rest input[type="text"] + button{border:0 !important;color:#fff !important;background:linear-gradient(135deg,#FF00FF,#00D4FF) !important}
+@media (max-width:768px){
+  .aiad-pm{padding:0 !important;align-items:stretch !important}
+  .aiad-pm-card{max-width:none;height:100%;max-height:none !important;border-radius:0;border:0;box-shadow:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .aiad-pm-head{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
+@media (min-width:900px){
+  .aiad-pm-card:not(.aiad-pm-nomedia){max-width:1080px;height:min(88vh,820px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"media head" "media body"}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .aiad-pm{padding:0 !important;align-items:stretch !important}
+  .aiad-pm-card{max-width:none !important;height:100% !important;max-height:none !important;border-radius:0;border:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .aiad-pm-card:not(.aiad-pm-nomedia){overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"media head" "media body"}
+}
+@media (min-width:900px),(orientation:landscape) and (max-height:600px){
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media{grid-area:media;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media > *{width:100%;max-height:100%}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media:not(:has(audio)) img,.aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media video{max-height:min(88vh,820px) !important}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media:has(audio){padding:24px;background:#07070d}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-head{grid-area:head;position:relative !important}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-body{grid-area:body;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-rest{flex:1;display:flex;flex-direction:column}
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-rest > [id^="artistPostComments_"],.aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-rest > [id^="fanModalComments_"]{flex:1;max-height:none !important}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media:not(:has(audio)) img,.aiad-pm-card:not(.aiad-pm-nomedia) .aiad-pm-media video{max-height:100vh !important;max-height:100dvh !important}
+}
+
+/* Page fans see: same top as the artist's Posts page, square 3-across grid. */
+#fanArtistView .aifp-card{margin-bottom:6px}
+#fanArtistAvatar{background:linear-gradient(135deg,#FF00FF,#00D4FF) !important;overflow:visible !important;border:0 !important}
+#fanArtistAvatar > *{border-radius:20px !important}
+.aifp-cat:empty{display:none}
+.aifp-btns button{min-width:0 !important;height:40px !important;padding:0 18px !important;border-radius:99px !important;font-family:inherit !important;font-size:.86rem !important;font-weight:700 !important;cursor:pointer}
+.aifp-btns #fanArtistFollowBtn,.aifp-btns #fanArtistSupportBtn{flex:1}
+.aifp-btns #fanArtistSupportBtn{border:0 !important;color:#fff !important}
+.aifp-btns .aifp-share{flex:0 0 40px;width:40px;padding:0 !important;display:flex;align-items:center;justify-content:center}
+.aifp-btns .aifp-share svg{width:17px;height:17px}
+#fanArtistTabs{margin:16px 0 12px}
+#fanArtistPosts{gap:4px !important}
+#fanArtistPosts > div{border:0 !important;border-radius:0 !important;aspect-ratio:1 !important}
+#fanArtistPosts > div > div:last-child:not(.fan-grid-hover-counts){display:none !important}
+#fanArtistPosts[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
+#fanArtistPosts[data-tab="audio"] > *:not([data-kind="audio"]){display:none !important}
+@media (max-width:768px){
+  #fanArtistPosts{gap:2px !important}
+}
+@media (min-width:769px){
+  #fanArtistView .aifp-card{padding:26px 28px 24px !important}
+  #fanArtistView .aipp-photo{width:104px !important;height:104px !important;border-radius:30px !important}
+  #fanArtistView .aipp-photo > *{border-radius:28px !important;font-size:36px !important}
+  #fanArtistView .aipp-name{font-size:1.6rem !important}
+  #fanArtistView .aipp-bio{font-size:.95rem !important;max-width:640px}
+  .aifp-btns #fanArtistFollowBtn,.aifp-btns #fanArtistSupportBtn{flex:0 0 auto;padding:0 30px !important}
+  #fanArtistTabs{justify-content:center}
+}
 </style>
 <script id="aiad-posts-profile-js">
 (function () {
