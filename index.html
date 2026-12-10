@@ -4361,32 +4361,81 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 </div><!-- /artistMoneyView -->
 
                 <div class="dash-view" id="artistAnalyticsHubView">
-                    <!-- Simplified Dec 10 2026 (H: "less busy, simple for users"). One page,
-                         one title, read top to bottom: your numbers, your platforms, activity
-                         on AIAD. Each number is shown once, in the headline card. -->
+                    <!-- Redesigned Dec 10 2026 (H approved the mockup: "Build it"). Reads like a
+                         page about the artist, not a dashboard: a photo hero with the lead number,
+                         a few big numbers with small source labels, a short platforms list, then
+                         activity on AIAD. Links and counts live in the "Edit your platforms" sheet
+                         (#anPfSheet), which keeps every input id the scan and save code use. -->
                     <style>
-                        #artistAnalyticsHubView .an-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;margin-bottom:16px;}
-                        #artistAnalyticsHubView .an-h{margin:0 0 4px 0;font-size:1rem;font-weight:600;color:var(--text-primary);}
-                        #artistAnalyticsHubView .an-sub{font-size:0.8rem;color:var(--text-muted);margin:0 0 14px 0;}
-                        #artistAnalyticsHubView .an-pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
-                        #artistAnalyticsHubView .an-pf{min-width:0;padding:12px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:rgba(255,255,255,0.015);}
-                        #artistAnalyticsHubView .an-pf-name{display:block;font-size:0.78rem;font-weight:600;margin-bottom:6px;}
-                        #artistAnalyticsHubView .an-in{width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;}
-                        #artistAnalyticsHubView .an-in:focus{border-color:var(--teal);}
-                        #artistAnalyticsHubView .an-lab{display:block;font-size:0.7rem;color:var(--text-muted);margin:8px 0 3px;}
-                        #artistAnalyticsHubView .an-status:empty{display:none;}
-                        #artistAnalyticsHubView .an-status{margin-top:8px;font-size:0.72rem;line-height:1.45;color:var(--text-muted);}
+                        #artistAnalyticsHubView{font-family:var(--font-body);}
+                        #artistAnalyticsHubView .an-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin:2px 0 14px;}
+                        #artistAnalyticsHubView .an-eyebrow h1{font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0;color:var(--text-primary);}
+                        #artistAnalyticsHubView .an-hero{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:8px;}
+                        #artistAnalyticsHubView .an-hero-photo{grid-area:1/1;min-height:420px;border-radius:22px;background:#141414 center/cover no-repeat;position:relative;overflow:hidden;}
+                        #artistAnalyticsHubView .an-hero-photo.an-nophoto{min-height:240px;background:radial-gradient(120% 90% at 85% 0%,rgba(255,0,255,0.16),transparent 60%),radial-gradient(110% 90% at 0% 100%,rgba(0,180,216,0.14),transparent 60%),#121212;}
+                        #artistAnalyticsHubView .an-hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 35%,rgba(10,10,10,0.55) 65%,rgba(10,10,10,0.95) 100%);}
+                        #artistAnalyticsHubView .an-hero-over{grid-area:1/1;align-self:end;position:relative;z-index:1;padding:0 20px 22px;}
+                        #artistAnalyticsHubView .an-name{font-size:1.35rem;font-weight:600;letter-spacing:-0.02em;color:#fff;line-height:1.1;}
+                        #artistAnalyticsHubView .an-big{font-size:clamp(3.2rem,15vw,4.25rem);font-weight:700;letter-spacing:-0.035em;line-height:0.95;color:#fff;margin-top:10px;font-variant-numeric:tabular-nums;}
+                        #artistAnalyticsHubView .an-big-label{font-size:0.92rem;color:rgba(255,255,255,0.78);margin-top:8px;}
+                        #artistAnalyticsHubView .an-src{font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-top:6px;}
+                        #artistAnalyticsHubView .an-src.an-live{color:var(--teal);}
+                        #artistAnalyticsHubView .an-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;padding:0 4px;}
+                        #artistAnalyticsHubView .an-stat{border-top:1px solid rgba(255,255,255,0.1);padding:16px 0 14px;min-width:0;}
+                        #artistAnalyticsHubView .an-stat-n{font-size:1.75rem;font-weight:600;letter-spacing:-0.02em;line-height:1;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+                        #artistAnalyticsHubView .an-stat-l{font-size:0.82rem;color:var(--text-secondary);margin-top:6px;}
+                        #artistAnalyticsHubView .an-empty{border:1px dashed rgba(255,255,255,0.14);border-radius:18px;padding:22px 20px;color:var(--text-secondary);font-size:0.88rem;line-height:1.55;}
+                        #artistAnalyticsHubView .an-sec{margin:34px 0 0;}
+                        #artistAnalyticsHubView .an-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;}
+                        #artistAnalyticsHubView .an-sec-title{font-size:1.2rem;font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);margin:0;}
+                        #artistAnalyticsHubView .an-pf-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 2px;border:0;border-top:1px solid rgba(255,255,255,0.08);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+                        #artistAnalyticsHubView .an-pf-row:last-child{border-bottom:1px solid rgba(255,255,255,0.08);}
+                        #artistAnalyticsHubView .an-pf-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+                        #artistAnalyticsHubView .an-pf-main{flex:1;min-width:0;}
+                        #artistAnalyticsHubView .an-pf-label{font-size:0.92rem;font-weight:500;color:var(--text-primary);}
+                        #artistAnalyticsHubView .an-pf-handle{font-size:0.78rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                        #artistAnalyticsHubView .an-pf-state{font-size:0.76rem;color:var(--text-muted);white-space:nowrap;}
+                        #artistAnalyticsHubView .an-pf-state.an-live{color:var(--teal);}
+                        #artistAnalyticsHubView .an-pf-state.an-warn{color:#f59e0b;}
+                        #artistAnalyticsHubView .an-edit-btn{margin-top:16px;width:100%;min-height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:var(--text-primary);font:600 0.88rem var(--font-body);cursor:pointer;}
+                        #artistAnalyticsHubView .an-edit-btn:hover{border-color:rgba(255,255,255,0.3);}
+                        #artistAnalyticsHubView .time-period-selector{display:flex;gap:4px;flex-wrap:wrap;margin:0;}
+                        #artistAnalyticsHubView .time-period-btn{padding:5px 11px;font-size:0.74rem;border-radius:999px;}
+                        #artistAnalyticsHubView .an-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;}
+                        #artistAnalyticsHubView .an-num{border-top:1px solid rgba(255,255,255,0.08);padding:14px 0 12px;min-width:0;}
+                        #artistAnalyticsHubView .an-num-n{font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;line-height:1;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+                        #artistAnalyticsHubView .an-num-l{font-size:0.8rem;color:var(--text-secondary);margin-top:6px;}
+                        #artistAnalyticsHubView .an-num-s{font-size:0.7rem;color:var(--text-muted);margin-top:2px;}
+                        #artistAnalyticsHubView .an-small{font-size:0.8rem;color:var(--text-muted);margin:12px 0 0;line-height:1.7;}
+                        #artistAnalyticsHubView .an-spark-label{font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:22px 0 4px;}
+                        #artistAnalyticsHubView details.an-more{margin-top:22px;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;}
                         #artistAnalyticsHubView details.an-more>summary{cursor:pointer;list-style:none;font-size:0.85rem;font-weight:600;color:var(--text-secondary);}
                         #artistAnalyticsHubView details.an-more>summary::-webkit-details-marker{display:none;}
                         #artistAnalyticsHubView details.an-more>summary::after{content:' +';color:var(--text-muted);}
                         #artistAnalyticsHubView details.an-more[open]>summary::after{content:' \2212';}
-                        #artistAnalyticsHubView .an-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px;}
-                        #artistAnalyticsHubView .an-sec-head .time-period-selector{margin:0;}
-                        #artistAnalyticsHubView .time-period-selector{gap:6px;flex-wrap:wrap;}
-                        #artistAnalyticsHubView .time-period-btn{padding:6px 12px;font-size:0.76rem;border-radius:999px;}
-                        #artistAnalyticsHubView .analytics-page-header{margin-bottom:16px;}
-                        #artistAnalyticsHubView .analytics-page-title{margin-bottom:4px;}
-                        #artistAnalyticsHubView #artistAnalyticsView{margin-top:8px;}
+                        #artistAnalyticsHubView #analyticsAiadPanel{background:transparent;border:0;border-top:1px solid rgba(255,255,255,0.08);border-radius:0;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-header{background:none;border:0;padding:18px 0 8px;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-dot{display:none;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-name{font-size:1.2rem;font-weight:600;letter-spacing:-0.02em;text-transform:none;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-chips{padding:4px 0 10px;border:0;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-messages{padding:6px 0 12px;border:0;}
+                        #artistAnalyticsHubView #analyticsAiadPanel .studio-agent-input-row{padding:0 0 4px;}
+                        @media (max-width:1000px){#artistAnalyticsHubView #analyticsAiadPanel{order:1;margin-top:34px;}}
+                        @media (min-width:1280px){
+                            #artistAnalyticsHubView .an-hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:40px;align-items:start;}
+                            #artistAnalyticsHubView .an-hero-photo{grid-area:1/1/3/2;min-height:520px;}
+                            #artistAnalyticsHubView .an-hero-photo::after{display:none;}
+                            #artistAnalyticsHubView .an-hero-over{grid-area:1/2;align-self:start;padding:8px 0 24px;}
+                            #artistAnalyticsHubView .an-stats{grid-area:2/2;padding:0;}
+                            #artistAnalyticsHubView .an-name{font-size:1.7rem;}
+                            #artistAnalyticsHubView .an-big{font-size:6.5rem;margin-top:16px;}
+                            #artistAnalyticsHubView .an-stat-n{font-size:2.1rem;}
+                            #artistAnalyticsHubView .an-nums{grid-template-columns:repeat(4,minmax(0,1fr));}
+                            #artistAnalyticsHubView .an-num-n{font-size:1.85rem;}
+                            #artistAnalyticsHubView .an-sec-title{font-size:1.35rem;}
+                            #artistAnalyticsHubView .an-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start;}
+                            #artistAnalyticsHubView .an-edit-btn{width:auto;padding:0 26px;}
+                        }
                     </style>
                     <div class="studio-layout">
                     <div> <!-- main -->
@@ -4395,84 +4444,30 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <!-- Connect prompt; filled by the connect-prompt module when the artist
                          has no platform links. -->
                     <div id="connectPromptMyStats"></div>
-                    <div class="analytics-page-header">
-                        <h1 class="analytics-page-title">Analytics</h1>
-                        <p class="analytics-page-subtitle">Your numbers in one place.</p>
-                    </div>
+                    <div class="an-eyebrow"><h1>Analytics</h1><span id="anTodayLabel"></span></div>
 
-                    <!-- Headline stats: the one place each number shows, with its source.
-                         Rendered by the self-reported stats module. -->
-                    <div id="srHeadline" style="margin-bottom:16px;"></div>
-
-                    <!-- Your platforms: the one place to link a platform and type a count a
-                         platform doesn't share. Each block carries its own status line
-                         (an-status), filled by renderConnectedPlatforms. -->
-                    <div class="an-card">
-                        <h3 class="an-h">Your platforms</h3>
-                        <p class="an-sub">Paste your links and add any counts you know.</p>
-                        <div class="an-pf-grid">
-                            <div class="an-pf">
-                                <label style="display:block;"><span class="an-pf-name" style="color:#1db954;">Spotify</span>
-                                    <input id="myStatsSpotifyId" class="an-in" autocomplete="off" autocapitalize="off" placeholder="open.spotify.com/artist/…"></label>
-                                <label class="aiad-own-count" style="display:block;"><span class="an-lab">Monthly listeners</span>
-                                    <input id="myStatsMonthlyListeners" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
-                                <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
-                                    <input id="myStatsSpotifyFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
-                                <div class="an-status" id="myStatsStatus_spotify"></div>
-                            </div>
-                            <div class="an-pf">
-                                <label style="display:block;"><span class="an-pf-name" style="color:#ff4444;">YouTube</span>
-                                    <input id="myStatsYoutubeHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourchannel"></label>
-                                <div class="an-status" id="myStatsStatus_youtube"></div>
-                            </div>
-                            <div class="an-pf">
-                                <label style="display:block;"><span class="an-pf-name" style="color:#e1306c;">Instagram</span>
-                                    <input id="myStatsInstagramHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourhandle"></label>
-                                <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
-                                    <input id="myStatsInstagramFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
-                                <div class="an-status" id="myStatsStatus_instagram"></div>
-                            </div>
-                            <div class="an-pf">
-                                <label style="display:block;"><span class="an-pf-name" style="color:#25f4ee;">TikTok</span>
-                                    <input id="myStatsTiktokHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourhandle"></label>
-                                <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
-                                    <input id="myStatsTiktokFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
-                                <div class="an-status" id="myStatsStatus_tiktok"></div>
-                            </div>
-                        </div>
-                        <button onclick="window.saveAndFetchStats(this)" style="width:100%;margin-top:14px;min-height:46px;background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;cursor:pointer;font-size:0.9rem;">Save &amp; scan</button>
-                        <div id="myStatsApiStatus" style="margin-top:10px;font-size:0.76rem;color:var(--text-muted);"></div>
-                        <!-- Last scan time; per-platform status sits in each block above. -->
-                        <div id="myStatsConnected" style="margin-top:6px;"></div>
-                    </div>
-
-                    <!-- Streaming creators' own-number editor (empty for music). -->
-                    <div id="srEditor" style="margin-bottom:16px;"></div>
-
-                    <!-- Extra details and the raw scan, folded away: useful, rarely needed. -->
-                    <details class="an-card an-more">
-                        <summary>More about you</summary>
-                        <p class="an-sub" style="margin-top:10px;">Genre, latest release and city help AIAD tailor its advice. Saved when you press Save &amp; scan.</p>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-                            <input id="srTotalStreams"       class="an-in" type="number" placeholder="Total streams (all-time)">
-                            <input id="srPrimaryGenre"       class="an-in" placeholder="Primary genre (e.g., R&amp;B, indie pop)">
-                            <input id="srLatestReleaseName"  class="an-in" placeholder="Latest release title">
-                            <input id="srLatestReleaseDate"  class="an-in" type="date" placeholder="Latest release date">
-                            <input id="srLocation"           class="an-in" placeholder="City / market (e.g., Brooklyn NY)">
-                        </div>
-                        <button onclick="document.getElementById('myStatsRaw').style.display = document.getElementById('myStatsRaw').style.display === 'none' ? 'block' : 'none';" style="margin-top:12px;background:transparent;border:1px solid var(--border-default);color:var(--text-secondary);border-radius:10px;padding:9px 14px;font-size:0.78rem;cursor:pointer;">Show raw data</button>
-                        <pre id="myStatsRaw" style="display:none;margin-top:10px;background:rgba(0,0,0,0.4);border:1px solid var(--border-default);border-radius:10px;padding:12px;font-size:0.74rem;color:var(--text-secondary);overflow-x:auto;white-space:pre-wrap;max-height:340px;overflow-y:auto;"></pre>
-                    </details>
+                    <!-- Hero: photo, name, the lead number and the other headline numbers,
+                         each with a small source label. Rendered by the self-reported stats
+                         module (headlineHtml). -->
+                    <div id="srHeadline"></div>
                     </div><!-- /artistMyStatsView -->
 
-                    <div class="aiad-analytics-section" id="artistAnalyticsView">
+                    <div class="an-two">
+                    <div class="an-sec">
+                        <div class="an-sec-head"><h2 class="an-sec-title">Your platforms</h2></div>
+                        <!-- One row per platform; filled by renderConnectedPlatforms. -->
+                        <div id="anPfList"></div>
+                        <button type="button" class="an-edit-btn" onclick="window.aiadOpenPlatformSheet()">Edit your platforms</button>
+                    </div>
+
+                    <div class="aiad-analytics-section an-sec" id="artistAnalyticsView">
                     <div class="an-sec-head">
-                        <h2 class="an-h" style="font-size:1.05rem;margin:0;">Activity on AIAD</h2>
+                        <h2 class="an-sec-title">On AIAD</h2>
                         <div class="time-period-selector">
-                            <button class="time-period-btn" onclick="setAnalyticsPeriod(7, this)">7 days</button>
-                            <button class="time-period-btn active" onclick="setAnalyticsPeriod(30, this)">30 days</button>
-                            <button class="time-period-btn" onclick="setAnalyticsPeriod(90, this)">90 days</button>
-                            <button class="time-period-btn" onclick="setAnalyticsPeriod(365, this)">12 months</button>
+                            <button class="time-period-btn" onclick="setAnalyticsPeriod(7, this)">7d</button>
+                            <button class="time-period-btn active" onclick="setAnalyticsPeriod(30, this)">30d</button>
+                            <button class="time-period-btn" onclick="setAnalyticsPeriod(90, this)">90d</button>
+                            <button class="time-period-btn" onclick="setAnalyticsPeriod(365, this)">12m</button>
                         </div>
                     </div>
 
@@ -4503,12 +4498,13 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                     <div id="analyticsBody"></div>
                     </div><!-- /artistAnalyticsView -->
+                    </div><!-- /an-two -->
 
                     </div> <!-- /main -->
             <div class="studio-agent-col" id="analyticsAiadPanel" style="position:sticky;top:24px;">
                 <div class="studio-agent-header">
                     <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">Ask AIAD about your numbers</span>
+                    <span class="studio-agent-name">Ask AIAD</span>
                 </div>
                 <div class="studio-agent-chips">
                     <button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">What metrics matter most</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">How to read save rate</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">Improve stream-to-follow ratio</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">Understand my audience</button>
@@ -4517,7 +4513,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about your numbers.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="analyticsAgentInput" placeholder="Ask about your data, metrics, growth..." rows="1"
+                    <textarea class="studio-agent-input" id="analyticsAgentInput" placeholder="Ask about your numbers..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('analytics');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('analytics')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -4525,6 +4521,136 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 </div>
             </div>
                     </div> <!-- /studio-layout -->
+
+                    <!-- "Edit your platforms" sheet. Moved to <body> when opened so no parent
+                         transform can trap it; its styles are scoped to #anPfSheet for that
+                         reason. Every id here is read by the save, scan and prefill code. -->
+                    <div id="anPfSheet" class="an-sheet" hidden aria-hidden="true">
+                        <style>
+                            #anPfSheet{position:fixed;inset:0;z-index:10050;font-family:var(--font-body);}
+                            #anPfSheet[hidden]{display:none;}
+                            #anPfSheet .an-sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,0.62);}
+                            #anPfSheet .an-sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:#121212;border-top:1px solid rgba(255,255,255,0.1);border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,0.5);}
+                            @media (min-width:760px){#anPfSheet .an-sheet-panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(620px,92vw);max-height:88vh;border-radius:22px;border:1px solid rgba(255,255,255,0.1);}}
+                            #anPfSheet .an-sheet-grab{width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,0.2);margin:10px auto 0;}
+                            @media (min-width:760px){#anPfSheet .an-sheet-grab{display:none;}}
+                            #anPfSheet .an-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 22px 6px;}
+                            #anPfSheet .an-sheet-title{font-size:1.3rem;font-weight:600;letter-spacing:-0.02em;margin:0;color:#fff;}
+                            #anPfSheet .an-sheet-sub{font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;line-height:1.5;}
+                            #anPfSheet .an-sheet-x{background:rgba(255,255,255,0.06);border:0;color:var(--text-secondary);width:34px;height:34px;border-radius:50%;font-size:1.1rem;line-height:1;cursor:pointer;flex-shrink:0;}
+                            #anPfSheet .an-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 22px 10px;}
+                            #anPfSheet .an-sheet-foot{padding:12px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,0.08);}
+                            #anPfSheet .an-pf{padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.08);min-width:0;}
+                            #anPfSheet .an-pf-name{display:flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:600;color:#fff;margin-bottom:8px;}
+                            #anPfSheet .an-pf-name i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+                            #anPfSheet .an-in{width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:10px;padding:11px 12px;font-size:16px;font-family:var(--font-body);outline:none;}
+                            #anPfSheet .an-in:focus{border-color:var(--teal);}
+                            #anPfSheet .an-lab{display:block;font-size:0.72rem;color:var(--text-muted);margin:10px 0 4px;}
+                            #anPfSheet .an-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:10px;}
+                            #anPfSheet .an-status:empty{display:none;}
+                            #anPfSheet .an-status{margin-top:8px;font-size:0.74rem;line-height:1.45;color:var(--text-muted);}
+                            #anPfSheet details.an-more{padding:16px 0 6px;}
+                            #anPfSheet details.an-more>summary{cursor:pointer;list-style:none;font-size:0.88rem;font-weight:600;color:var(--text-secondary);}
+                            #anPfSheet details.an-more>summary::-webkit-details-marker{display:none;}
+                            #anPfSheet details.an-more>summary::after{content:' +';color:var(--text-muted);}
+                            #anPfSheet details.an-more[open]>summary::after{content:' \2212';}
+                            #anPfSheet .an-save{width:100%;min-height:48px;background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:#fff;border-radius:999px;padding:12px 22px;font:600 0.92rem var(--font-body);cursor:pointer;}
+                        </style>
+                        <div class="an-sheet-dim" onclick="window.aiadClosePlatformSheet()"></div>
+                        <div class="an-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="anPfSheetTitle">
+                            <div class="an-sheet-grab"></div>
+                            <div class="an-sheet-head">
+                                <div>
+                                    <h3 class="an-sheet-title" id="anPfSheetTitle">Your platforms</h3>
+                                    <p class="an-sheet-sub">Paste your links. Add a count where a platform doesn’t share one.</p>
+                                </div>
+                                <button type="button" class="an-sheet-x" aria-label="Close" onclick="window.aiadClosePlatformSheet()">×</button>
+                            </div>
+                            <div class="an-sheet-body">
+                                <div class="an-pf">
+                                    <label style="display:block;"><span class="an-pf-name"><i style="background:#1db954;"></i>Spotify</span>
+                                        <input id="myStatsSpotifyId" class="an-in" autocomplete="off" autocapitalize="off" placeholder="open.spotify.com/artist/…"></label>
+                                    <div class="an-pair">
+                                        <label class="aiad-own-count" style="display:block;"><span class="an-lab">Monthly listeners</span>
+                                            <input id="myStatsMonthlyListeners" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
+                                        <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
+                                            <input id="myStatsSpotifyFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
+                                    </div>
+                                    <div class="an-status" id="myStatsStatus_spotify"></div>
+                                </div>
+                                <div class="an-pf">
+                                    <label style="display:block;"><span class="an-pf-name"><i style="background:#ff4444;"></i>YouTube</span>
+                                        <input id="myStatsYoutubeHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourchannel"></label>
+                                    <div class="an-status" id="myStatsStatus_youtube"></div>
+                                </div>
+                                <div class="an-pf">
+                                    <label style="display:block;"><span class="an-pf-name"><i style="background:#e1306c;"></i>Instagram</span>
+                                        <input id="myStatsInstagramHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourhandle"></label>
+                                    <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
+                                        <input id="myStatsInstagramFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
+                                    <div class="an-status" id="myStatsStatus_instagram"></div>
+                                </div>
+                                <div class="an-pf">
+                                    <label style="display:block;"><span class="an-pf-name"><i style="background:#25f4ee;"></i>TikTok</span>
+                                        <input id="myStatsTiktokHandle" class="an-in" autocomplete="off" autocapitalize="off" placeholder="@yourhandle"></label>
+                                    <label class="aiad-own-count" style="display:block;"><span class="an-lab">Followers</span>
+                                        <input id="myStatsTiktokFollowers" class="an-in" inputmode="numeric" placeholder="e.g. 12,500"></label>
+                                    <div class="an-status" id="myStatsStatus_tiktok"></div>
+                                </div>
+
+                                <!-- Streaming creators' own-number editor (empty for music). -->
+                                <div id="srEditor" style="margin-top:16px;"></div>
+
+                                <!-- Extra details and the raw scan, folded away: useful, rarely needed. -->
+                                <details class="an-more">
+                                    <summary>More about you</summary>
+                                    <p class="an-sheet-sub" style="margin:8px 0 10px;">Genre, latest release and city help AIAD tailor its advice. Saved when you press Save &amp; scan.</p>
+                                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+                                        <input id="srTotalStreams"       class="an-in" type="number" placeholder="Total streams (all-time)">
+                                        <input id="srPrimaryGenre"       class="an-in" placeholder="Primary genre (e.g., R&amp;B, indie pop)">
+                                        <input id="srLatestReleaseName"  class="an-in" placeholder="Latest release title">
+                                        <input id="srLatestReleaseDate"  class="an-in" type="date" placeholder="Latest release date">
+                                        <input id="srLocation"           class="an-in" placeholder="City / market (e.g., Brooklyn NY)">
+                                    </div>
+                                    <button type="button" onclick="document.getElementById('myStatsRaw').style.display = document.getElementById('myStatsRaw').style.display === 'none' ? 'block' : 'none';" style="margin-top:12px;background:transparent;border:1px solid var(--border-default);color:var(--text-secondary);border-radius:999px;padding:9px 14px;font-size:0.78rem;cursor:pointer;">Show raw data</button>
+                                    <pre id="myStatsRaw" style="display:none;margin-top:10px;background:rgba(0,0,0,0.4);border:1px solid var(--border-default);border-radius:10px;padding:12px;font-size:0.74rem;color:var(--text-secondary);overflow-x:auto;white-space:pre-wrap;max-height:340px;overflow-y:auto;"></pre>
+                                </details>
+                            </div>
+                            <div class="an-sheet-foot">
+                                <button type="button" class="an-save" onclick="window.saveAndFetchStats(this)">Save &amp; scan</button>
+                                <div id="myStatsApiStatus" style="margin-top:10px;font-size:0.76rem;color:var(--text-muted);"></div>
+                                <!-- Last scan time; per-platform status sits under each platform above. -->
+                                <div id="myStatsConnected" style="margin-top:4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                    (function () {
+                        let lastFocus = null;
+                        window.aiadOpenPlatformSheet = function () {
+                            const s = document.getElementById('anPfSheet');
+                            if (!s) return;
+                            if (s.parentNode !== document.body) document.body.appendChild(s);
+                            lastFocus = document.activeElement;
+                            s.hidden = false;
+                            s.setAttribute('aria-hidden', 'false');
+                            document.documentElement.style.overflow = 'hidden';
+                        };
+                        window.aiadClosePlatformSheet = function () {
+                            const s = document.getElementById('anPfSheet');
+                            if (!s || s.hidden) return;
+                            s.hidden = true;
+                            s.setAttribute('aria-hidden', 'true');
+                            document.documentElement.style.overflow = '';
+                            try { lastFocus && lastFocus.focus && lastFocus.focus(); } catch (e) {}
+                        };
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') window.aiadClosePlatformSheet();
+                        });
+                        const t = document.getElementById('anTodayLabel');
+                        if (t) t.textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                    })();
+                    </script>
                 </div><!-- /artistAnalyticsHubView -->
 
                 <div class="dash-view" id="artistSupportersView">
@@ -20203,7 +20329,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             const W = 100, H = 26;
             const step = pts.length > 1 ? W / (pts.length - 1) : W;
             const path = pts.map((v, i) => (i ? 'L' : 'M') + (i * step).toFixed(2) + ' ' + (H - (v / max) * (H - 2)).toFixed(2)).join(' ');
-            return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:26px;display:block;margin-top:6px;">'
+            return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:34px;display:block;margin-top:6px;">'
                 + '<path d="' + path + '" fill="none" stroke="var(--teal)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
         }
 
@@ -20304,31 +20430,33 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             }
 
             const engSub = (Number(e.likes_window) || 0) + ' · ' + (Number(e.comments_window) || 0) + ' in ' + label.toLowerCase();
-            // The smaller counts read as one quiet line rather than four more tiles.
+            // The smaller counts read as one quiet line rather than four more numbers.
             const small = [
                 [h.tracks, 'tracks'], [h.sync_listings, 'sync listings'],
                 [h.products, 'products'], [h.milestones_done, 'milestones done'],
             ].map(([n, w]) => '<span style="white-space:nowrap;"><strong style="color:var(--text-primary);font-weight:600;">' + _anNum(n) + '</strong> ' + _anEsc(w) + '</span>').join('<span style="color:var(--text-hint);"> · </span>');
+            // Typographic numbers on hairlines, no boxes (Dec 10 2026 redesign).
+            const num = (n, l, sub) => '<div class="an-num"><div class="an-num-n">' + n + '</div>'
+                + '<div class="an-num-l">' + _anEsc(l) + '</div>'
+                + (sub ? '<div class="an-num-s">' + _anEsc(sub) + '</div>' : '') + '</div>';
+            const orders = Number(h.orders) || 0;
 
             host.innerHTML =
-                '<div class="analytics-summary-grid">'
-                + _anTile('Supporters', _anNum(h.supporters), (Number(h.support_total) || 0) ? _anMoney(h.support_total) + ' pledged' : 'All time')
-                + _anTile('Revenue', _anMoney(h.revenue), (Number(h.orders) || 0) + ' order' + ((Number(h.orders) || 0) === 1 ? '' : 's'))
-                + _anTile('Posts', _anNum(h.posts), 'All time')
-                + _anTile('Engagement', _anNum((Number(e.likes) || 0) + (Number(e.comments) || 0)), engSub)
+                '<div class="an-nums">'
+                + num(_anNum(h.supporters), 'supporters', (Number(h.support_total) || 0) ? _anMoney(h.support_total) + ' pledged' : '')
+                + num(_anMoney(h.revenue), 'revenue', orders ? orders + ' order' + (orders === 1 ? '' : 's') : '')
+                + num(_anNum(h.posts), 'posts', '')
+                + num(_anNum((Number(e.likes) || 0) + (Number(e.comments) || 0)), 'likes and comments', engSub)
                 + '</div>'
 
-                + '<div style="font-size:0.8rem;color:var(--text-muted);margin:12px 2px 14px;line-height:1.7;">' + small + '</div>'
+                + '<div class="an-small">' + small + '</div>'
 
-                + '<div style="background:var(--bg-card);border:1px solid var(--border-default);border-radius:12px;padding:16px;margin-bottom:14px;">'
-                +   '<h4 style="font-size:0.8rem;font-weight:600;margin:0 0 4px;color:var(--text-primary);">Activity</h4>'
-                +   '<p style="font-size:0.72rem;color:var(--text-muted);margin:0 0 2px;">Your sessions · ' + _anEsc(label.toLowerCase()) + '</p>'
-                +   (_anSpark(data.activity_days, 'events', win) || '<p style="font-size:0.78rem;color:var(--text-muted);margin:8px 0 0;">No activity recorded in this window.</p>')
-                +   '<p style="font-size:0.72rem;color:var(--text-muted);margin:12px 0 2px;">Posts published</p>'
-                +   (_anSpark(data.posts_timeline, 'posts', win) || '<p style="font-size:0.78rem;color:var(--text-muted);margin:8px 0 0;">No posts in this window.</p>')
-                + '</div>'
+                + '<div class="an-spark-label">Your sessions · ' + _anEsc(label.toLowerCase()) + '</div>'
+                + (_anSpark(data.activity_days, 'events', win) || '<p style="font-size:0.78rem;color:var(--text-muted);margin:4px 0 0;">No activity recorded in this window.</p>')
+                + '<div class="an-spark-label">Posts published</div>'
+                + (_anSpark(data.posts_timeline, 'posts', win) || '<p style="font-size:0.78rem;color:var(--text-muted);margin:4px 0 0;">No posts in this window.</p>')
 
-                + '<details class="an-card an-more" style="padding:14px 16px;"><summary>What you use most on AIAD</summary><div style="margin-top:12px;">'
+                + '<details class="an-more"><summary>What you use most on AIAD</summary><div style="margin-top:12px;">'
                 + _anToolUsage(tu)
                 + '</div></details>';
         }
@@ -31018,7 +31146,7 @@ function toggleAgeRange(btn) {
             const slot = (key) => document.getElementById('myStatsStatus_' + key);
             PLATFORMS.forEach((p) => { const el = slot(p.key); if (el) el.innerHTML = ''; });
             if (host) host.innerHTML = '';
-            if (!row) return;
+            if (!row) { renderPlatformList(null); return; }
             const sp = row.spotify_stats || {};
             const yt = row.youtube_stats || {};
             const live = platformSource(row);
@@ -31063,6 +31191,53 @@ function toggleAgeRange(btn) {
             });
             const when = row.last_fetched_at ? new Date(row.last_fetched_at).toLocaleString() : null;
             if (host && when) host.innerHTML = `<div style="font-size:0.68rem;color:var(--text-hint);">Last scan ${escHtml(when)}</div>`;
+            renderPlatformList(row);
+        }
+
+        // The short "Your platforms" list on the Analytics page: one row per platform with
+        // its handle and one word on where its numbers come from. Tapping a row opens the
+        // Edit your platforms sheet, where the links and counts are typed.
+        function renderPlatformList(row) {
+            const list = document.getElementById('anPfList');
+            if (!list) return;
+            const r = row || {};
+            const sp = r.spotify_stats || {};
+            const live = platformSource(r);
+            const errs = lastScanErrors || {};
+            const sr = Object.assign({}, (sp.self_reported || {}), (r.self_reported || {}));
+            const has = (v) => v !== undefined && v !== null && v !== '';
+            const handleOf = { spotify: r.spotify_id, youtube: r.youtube_handle, instagram: r.instagram_handle, tiktok: r.tiktok_handle };
+            const ownCount = {
+                spotify:   has(sr.spotify_monthly_listeners) || has(sr.monthly_listeners) || has(sr.spotify_followers),
+                youtube:   has(sr.youtube_subscribers),
+                instagram: has(sr.instagram_followers),
+                tiktok:    has(sr.tiktok_followers),
+            };
+            const shownHandle = (k, h) => {
+                if (!h) return 'Not added yet';
+                if (k === 'spotify') return sp.name ? sp.name : 'Artist page linked';
+                const t = String(h).trim();
+                return t.startsWith('@') || /^https?:/i.test(t) ? t : '@' + t;
+            };
+            list.innerHTML = PLATFORMS.map((p) => {
+                const on = !!handleOf[p.key];
+                const src = live[p.key] || {};
+                let state = '', cls = '';
+                if (errs[p.key]) { state = 'Didn’t respond'; cls = ' an-warn'; }
+                // Spotify answers apps it hasn't approved with 0 followers; that isn't live data.
+                else if (src.kind === 'api' && src.fresh && (p.key !== 'spotify' || sp.followers > 0)) { state = '● Live'; cls = ' an-live'; }
+                else if (src.kind === 'third') state = 'via ' + (src.label || p.label);
+                else if (ownCount[p.key]) state = 'Your count';
+                else if (src.kind === 'api' && p.key !== 'spotify') state = 'Scanned ' + (src.scanned || '');
+                else if (on) state = 'Add your count';
+                else state = 'Add';
+                return `<button type="button" class="an-pf-row" onclick="window.aiadOpenPlatformSheet && window.aiadOpenPlatformSheet()">
+                    <span class="an-pf-dot" style="background:${p.colour};"></span>
+                    <span class="an-pf-main"><span class="an-pf-label">${escHtml(p.label)}</span>
+                        <div class="an-pf-handle">${escHtml(shownHandle(p.key, handleOf[p.key]))}</div></span>
+                    <span class="an-pf-state${cls}">${escHtml(state)}</span>
+                </button>`;
+            }).join('');
         }
 
         async function loadMyStats() {
@@ -31549,9 +31724,10 @@ function toggleAgeRange(btn) {
         // what makes the profile read as authentic.
         const HEADLINE = [
             ['spotify_monthly_listeners', 'Monthly listeners'],
+            ['instagram_followers',       'Instagram followers'],
+            ['youtube_views',             'YouTube views'],
             ['spotify_followers',         'Spotify followers'],
             ['youtube_subscribers',       'YouTube subscribers'],
-            ['instagram_followers',       'Instagram followers'],
             ['tiktok_followers',          'TikTok followers'],
         ];
         // Same shape, streaming's platforms. The first entry is the big number, so
@@ -31576,63 +31752,56 @@ function toggleAgeRange(btn) {
             // The big number is whatever leads this industry's list: monthly
             // listeners for a musician, YouTube subscribers for a creator.
             const HL = activeHeadline();
-            const leadKey = HL[0][0], leadLabel = HL[0][1];
+            const leadKey = HL[0][0];
             const listeners = sr[leadKey];
             const prov = window.aiadPlatformSource(row);
-            // Every figure says where it came from. "You reported" is the artist's own
-            // number (with the date they gave it). A platform figure is green "via YouTube"
-            // only while the scan is fresh; older ones carry their scan date in muted text,
-            // and hand-seeded rows name the report they were compiled from.
+            // Every figure carries a small source label. "Your count" is the artist's own
+            // number (with the date they gave it). A platform figure reads "Live" in teal
+            // only while the scan is fresh; older ones carry their scan date, and
+            // hand-seeded rows name the report they were compiled from.
             const platformOf = (k) => k.startsWith('youtube') ? 'youtube' : 'spotify';
+            const shortDate = (d) => { try { return new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
             const provenance = (k) => {
-                if (src[k] === 'self') return 'You reported' + (sr.updated_at ? ' · ' + new Date(sr.updated_at).toLocaleDateString() : '');
+                if (src[k] === 'self') return 'Your count' + (sr.updated_at ? ' · ' + shortDate(sr.updated_at) : '');
                 const p = prov[platformOf(k)];
                 if (p.kind === 'third') return 'via ' + p.label;
-                return 'via ' + p.label + (p.fresh ? '' : ' · last scanned ' + (p.scanned || 'unknown'));
+                return p.fresh ? '● Live · ' + p.label : 'via ' + p.label + ' · last scanned ' + (p.scanned || 'unknown');
             };
-            const provColour = (k) => (src[k] === 'api' && prov[platformOf(k)].fresh) ? '#22c55e' : '#64748b';
+            const isLive = (k) => src[k] === 'api' && prov[platformOf(k)].fresh;
+            const srcHtml = (k) => `<div class="an-src${isLive(k) ? ' an-live' : ''}">${esc(provenance(k))}</div>`;
+            // Sentence-style labels under each number, so the page reads rather than tabulates.
+            const LONG = { spotify_monthly_listeners: 'monthly listeners on Spotify' };
             const secondary = HL.slice(1)
                 .filter(([k]) => typeof sr[k] === 'number')
-                .map(([k, label]) => `<div style="min-width:0;">
-                    <div style="font-size:1.05rem;font-weight:700;color:#fff;">${sr[k].toLocaleString()}</div>
-                    <div style="font-size:0.7rem;color:#94a3b8;">${esc(label)}</div>
-                    <div style="font-size:0.62rem;color:${provColour(k)};margin-top:2px;">${esc(provenance(k))}</div>
+                .map(([k, label]) => `<div class="an-stat">
+                    <div class="an-stat-n">${sr[k].toLocaleString()}</div>
+                    <div class="an-stat-l">${esc(label)}</div>
+                    ${srcHtml(k)}
                 </div>`).join('');
 
             if (typeof listeners !== 'number' && !secondary) {
-                return `<div style="background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.14);border-radius:14px;padding:18px 20px;color:#94a3b8;font-size:0.85rem;">
-                    Add your links and counts below and your numbers show up here.
-                </div>`;
+                return `<div class="an-empty">Add your links and counts with Edit your platforms below, and your numbers show up here.</div>`;
             }
 
             // A streaming creator's identity is their channel. Falling back to the
             // Spotify artist card here is what made this page read as a musician's.
             const idImage = streaming ? (yt.thumbnail || yt.image) : sp.image;
             const idName  = streaming ? yt.name : sp.name;
-            const idVia   = streaming ? 'via YouTube'
-                                      : (prov.spotify.kind === 'third' ? 'via ' + prov.spotify.label : 'via Spotify');
-            const photo = idImage
-                ? `<img src="${esc(idImage)}" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;">`
-                : '';
-            const name = idName
-                ? `<div style="font-size:0.95rem;font-weight:700;color:#fff;">${esc(idName)}</div>
-                   <div style="font-size:0.68rem;color:#64748b;">${esc(idVia)}</div>`
-                : '';
-
-            const wash = streaming
-                ? 'background:linear-gradient(90deg,rgba(255,176,32,0.12),rgba(224,150,18,0.08));border:1px solid rgba(255,176,32,0.35);'
-                : 'background:linear-gradient(90deg,rgba(29,185,84,0.12),rgba(6,182,212,0.08));border:1px solid rgba(29,185,84,0.35);';
-            return `<div style="${wash}border-radius:14px;padding:18px 20px;">
-                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-                    ${photo}
-                    <div style="min-width:0;flex:1;">
-                        ${name}
-                        ${typeof listeners === 'number' ? `
-                            <div style="font-size:2rem;font-weight:800;color:#fff;line-height:1.1;margin-top:${name ? '6px' : '0'};">${listeners.toLocaleString()}</div>
-                            <div style="font-size:0.76rem;color:#94a3b8;">${esc(leadLabel)} <span style="color:#64748b;">· ${esc(provenance(leadKey))}</span></div>` : ''}
-                    </div>
+            const safeImg = idImage && /^https:\/\//i.test(String(idImage)) ? String(idImage).replace(/["'()\\\s]/g, encodeURIComponent) : '';
+            const photo = safeImg
+                ? `<div class="an-hero-photo" style="background-image:url('${esc(safeImg)}');"></div>`
+                : `<div class="an-hero-photo an-nophoto"></div>`;
+            const leadLabel = LONG[leadKey] || HL[0][1];
+            return `<div class="an-hero">
+                ${photo}
+                <div class="an-hero-over">
+                    ${idName ? `<div class="an-name">${esc(idName)}</div>` : ''}
+                    ${typeof listeners === 'number' ? `
+                        <div class="an-big">${listeners.toLocaleString()}</div>
+                        <div class="an-big-label">${esc(leadLabel)}</div>
+                        ${srcHtml(leadKey)}` : ''}
                 </div>
-                ${secondary ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 18px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);">${secondary}</div>` : ''}
+                ${secondary ? `<div class="an-stats">${secondary}</div>` : ''}
             </div>`;
         }
 
@@ -31815,6 +31984,8 @@ function toggleAgeRange(btn) {
             try { window.__aiadTrack && window.__aiadTrack('connect_prompt_click', 'artist:mystats', {}); } catch (e) {}
             // The one place a platform is linked, per the note above that section.
             if (window.showArtistView) showArtistView('mystats');
+            // Links are typed in the Edit your platforms sheet on the Analytics page.
+            if (window.aiadOpenPlatformSheet) window.aiadOpenPlatformSheet();
             setTimeout(() => {
                 const el = document.getElementById('myStatsSpotifyId');
                 if (!el) return;
