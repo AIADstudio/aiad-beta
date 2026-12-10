@@ -49610,6 +49610,91 @@ body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7A
   }
 })();
 </script>
+<style id="aiad-spotify-help">
+.sph{margin-top:8px;font-family:var(--font-body);}
+.sph-toggle{background:none;border:none;padding:4px 0;color:#7FE6FF;font-family:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.sph-toggle i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid #7FE6FF;font-style:normal;font-size:0.65rem;}
+.sph-found{font-size:0.74rem;margin-top:4px;min-height:0;color:#1db954;word-break:break-all;}
+.sph-found.bad{color:#FF7A9A;}
+.sph-panel{display:none;margin-top:8px;padding:14px;background:#111;border:1px solid rgba(255,255,255,0.10);border-radius:14px;color:#fff;text-align:left;}
+.sph.open .sph-panel{display:block;}
+.sph-art{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 12px;}
+.sph-h{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#7FE6FF;margin:0 0 8px;}
+.sph-steps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.sph-steps li{display:flex;gap:10px;align-items:flex-start;font-size:0.82rem;line-height:1.4;color:rgba(255,255,255,0.88);}
+.sph-steps b{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;background:linear-gradient(135deg,#FF00FF,#7B2FF7 55%,#00B4D8);}
+.sph-note{font-size:0.76rem;line-height:1.45;color:rgba(255,255,255,0.62);margin:0;}
+.sph-note code{font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;color:rgba(255,255,255,0.75);word-break:break-all;}
+.sph-note code em{font-style:normal;color:#1db954;font-weight:700;}
+</style>
+<script id="aiad-spotify-help-js">
+(function () {
+  // A tap-to-open "How do I find this?" under every box where an artist enters
+  // their Spotify link or ID. It only adds help text and a check line; it does
+  // not change how the box saves.
+  var IDS = ['myStatsSpotifyId', 'onboardSpotifyLink', 'obSpotifyId'];
+  var ART = '<svg class="sph-art" viewBox="0 0 300 120" aria-hidden="true"><g><rect x="6" y="6" width="88" height="108" rx="12" fill="#151515" stroke="rgba(255,255,255,0.18)"/><circle cx="50" cy="40" r="16" fill="url(#sphg)"/><rect x="26" y="64" width="48" height="6" rx="3" fill="#fff"/><rect x="32" y="76" width="36" height="4" rx="2" fill="rgba(255,255,255,0.4)"/><rect x="30" y="90" width="40" height="12" rx="6" fill="#1db954"/><circle cx="18" cy="18" r="9" fill="#fff"/><text x="18" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#000">1</text></g><g><rect x="106" y="6" width="88" height="108" rx="12" fill="#151515" stroke="rgba(255,255,255,0.18)"/><circle cx="130" cy="38" r="10" fill="url(#sphg)"/><rect x="144" y="34" width="34" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/><rect x="122" y="62" width="56" height="20" rx="10" fill="none" stroke="#FF00FF" stroke-width="2"/><circle cx="138" cy="72" r="2.6" fill="#fff"/><circle cx="150" cy="72" r="2.6" fill="#fff"/><circle cx="162" cy="72" r="2.6" fill="#fff"/><rect x="128" y="92" width="44" height="12" rx="6" fill="rgba(255,255,255,0.12)"/><text x="150" y="101" text-anchor="middle" font-size="8" fill="#fff">Share</text><circle cx="118" cy="18" r="9" fill="#fff"/><text x="118" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#000">2</text></g><g><rect x="206" y="6" width="88" height="108" rx="12" fill="#151515" stroke="rgba(255,255,255,0.18)"/><rect x="214" y="40" width="72" height="14" rx="4" fill="rgba(255,255,255,0.08)"/><text x="250" y="50" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.7)">Share to…</text><rect x="214" y="60" width="72" height="18" rx="5" fill="#1db954"/><text x="250" y="72" text-anchor="middle" font-size="7.5" font-weight="700" fill="#04160b">Copy link to artist</text><rect x="214" y="84" width="72" height="14" rx="4" fill="rgba(255,255,255,0.08)"/><text x="250" y="94" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.7)">Embed</text><circle cx="218" cy="18" r="9" fill="#fff"/><text x="218" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#000">3</text></g><defs><linearGradient id="sphg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF00FF"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs></svg>';
+  function parse(v) {
+    v = (v || '').trim(); if (!v) return null;
+    var m = v.match(/artist[\/:]([A-Za-z0-9]{22})/) || v.match(/^([A-Za-z0-9]{22})$/);
+    return m ? m[1] : false;
+  }
+  function panel() {
+    return '<button type="button" class="sph-toggle" aria-expanded="false"><i>?</i>How do I find my Spotify link?</button>' +
+      '<div class="sph-found" aria-live="polite"></div>' +
+      '<div class="sph-panel">' + ART +
+      '<div class="sph-h">On your phone</div>' +
+      '<ol class="sph-steps">' +
+      '<li><b>1</b><span>Open Spotify and go to your artist profile (search your artist name).</span></li>' +
+      '<li><b>2</b><span>Tap the three dots under your name, then tap Share.</span></li>' +
+      '<li><b>3</b><span>Tap Copy link to artist, then paste it in the box above.</span></li>' +
+      '</ol>' +
+      '<div class="sph-h">On a computer</div>' +
+      '<p class="sph-note" style="margin-bottom:10px;">Open your artist page on open.spotify.com and copy the address from the top of your browser.</p>' +
+      '<p class="sph-note">Pasting the whole link works. Your Spotify ID is the part after /artist/:<br><code>open.spotify.com/artist/<em>1a2B3c4D5e6F7g8H9i0J1k</em></code></p>' +
+      '</div>';
+  }
+  function attach(input) {
+    if (!input || input.dataset.sphDone) return;
+    input.dataset.sphDone = '1';
+    var host = document.createElement('div');
+    host.className = 'sph';
+    host.innerHTML = panel();
+    var after = input.closest('label') || input;
+    // In a two-column grid the help would squeeze into one cell: give it the full row.
+    var grid = after.parentNode && getComputedStyle(after.parentNode).display === 'grid';
+    if (grid) host.style.gridColumn = '1 / -1';
+    after.parentNode.insertBefore(host, after.nextSibling);
+    var btn = host.querySelector('.sph-toggle'), found = host.querySelector('.sph-found');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = host.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // While typing, only confirm a good link; point out a bad one once they leave the box.
+    function check(final) {
+      var id = parse(input.value);
+      var bad = id === false && final === true;
+      found.classList.toggle('bad', bad);
+      found.textContent = id ? ('Spotify ID found: ' + id) : (bad ? "That doesn't look like a Spotify artist link yet. Tap \u201cHow do I find my Spotify link?\u201d for the steps." : '');
+    }
+    input._sphCheck = check;
+    input.addEventListener('input', function () { check(false); });
+    input.addEventListener('change', function () { check(true); });
+    setTimeout(check, 0);
+  }
+  var queued = false;
+  function scan() {
+    queued = false;
+    for (var i = 0; i < IDS.length; i++) attach(document.getElementById(IDS[i]));
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(scan); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+  try { new MutationObserver(queue).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  // Saved values are filled in after load: re-check them when the panel opens.
+  document.addEventListener('focusin', function (e) { var t = e.target; if (t && t._sphCheck && IDS.indexOf(t.id) > -1) t._sphCheck(false); });
+})();
+</script>
 </body>
 
 
