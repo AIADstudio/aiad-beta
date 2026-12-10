@@ -15328,7 +15328,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 const { data } = await db.from('artist_profiles')
                     .select('*')
                     .eq('user_id', uid)
-                    .single();
+                    .maybeSingle();
 
                 if (!data) return;
 
@@ -17855,7 +17855,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             let pulseHtml = '';
             try {
                 const { data: sys } = await db.from('messages').select('*').eq('recipient_id', uid).order('created_at', { ascending: false });
-                pulseHtml = (sys || []).map(_systemMsgCard).join('');
+                pulseHtml = window._systemMsgCard ? (sys || []).map(window._systemMsgCard).join('') : '';
             } catch (e) {}
             let fanHtml = '';
             try {
@@ -24747,7 +24747,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             if (viewId === 'artists') setTimeout(loadCollabArtists, 100);
             if (viewId === 'feed') setTimeout(loadCollabFeed, 100);
             if (viewId === 'payouts') setTimeout(() => { if (window.loadPayouts) loadPayouts('collabPayoutsBody'); }, 60);
-            if (viewId === 'inbox') setTimeout(() => _loadSystemInbox('collabSystemInbox', { replace: true }), 60);
+            if (viewId === 'inbox') setTimeout(() => { if (window._loadSystemInbox) window._loadSystemInbox('collabSystemInbox', { replace: true }); }, 60);
             if (viewId === 'settings') setTimeout(() => { populateCollabSettings(); try { window.AIADCollabRoles && AIADCollabRoles.show(); } catch (e) {} }, 100);
             if (viewId === 'discover') setTimeout(loadCollabDiscover, 100);
             if (viewId === 'briefs') setTimeout(() => { try { window.AIADOpenBriefs && AIADOpenBriefs.open(); } catch (e) {} }, 60);
@@ -30363,6 +30363,9 @@ function toggleAgeRange(btn) {
             setTimeout(_refreshInboxBadge, 400);
         }
         window._refreshInboxBadge = _refreshInboxBadge;
+        // The artist and collaborator inboxes live in other script blocks and call these by name.
+        window._loadSystemInbox = _loadSystemInbox;
+        window._systemMsgCard = _systemMsgCard;
         async function _refreshInboxBadge() {
             const uid = aiadResolvedUserId();
             if (!uid) return;
@@ -30501,7 +30504,9 @@ function toggleAgeRange(btn) {
                 : { p_user: sess.user.id };
             window.__aiadLastSpendTxn = null;
             try {
-                if (c) {
+                // spend_ai_credit_tx only exists with an action; the plain 1-credit
+                // spend goes straight to spend_ai_credit below, as it always ended up doing.
+                if (c && action) {
                     // spend_ai_credit_tx returns { remaining, txn_id }; spend_ai_credit
                     // is the same call with the id dropped.
                     const { data, error } = await c.rpc('spend_ai_credit_tx', params);
@@ -44385,10 +44390,15 @@ window.AIAD_PROMPTS = [
         var contribs = [];
         if (tracks.length) {
             var c = await db().from('track_contributors')
-                .select('track_id,name,role,split_percent,ipi_cae,pro,publisher_name')
+                .select('track_id,legal_name,stage_name,role,share_percent,ipi_cae,pro,publisher_name')
                 .in('track_id', tracks.map(function (x) { return x.id; }));
             if (fail('track_contributors', c.error)) { RV.busy = false; render(); return; }
-            contribs = c.data || [];
+            // The table stores legal_name/stage_name and share_percent; the lines below read name/split_percent.
+            contribs = (c.data || []).map(function (r) {
+                r.name = r.stage_name || r.legal_name || '';
+                r.split_percent = r.share_percent;
+                return r;
+            });
         }
 
         var rd = await db().from('release_rights_declarations').select('*').eq('release_id', id).limit(1);
