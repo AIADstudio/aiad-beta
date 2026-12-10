@@ -2022,7 +2022,6 @@ html, body {
                         <input id="onboardInstagramInput" type="text" autocomplete="off" autocapitalize="off" placeholder="@yourname" style="width:100%;box-sizing:border-box;margin-top:12px;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:9px;padding:11px 13px;font-size:16px;outline:none;">
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
                             <button type="button" onclick="aiadSaveOnboardHandle('instagram', this)" style="flex:1;min-width:140px;min-height:44px;background:#e1306c;color:#fff;border:none;border-radius:9px;padding:11px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit;">Save Instagram</button>
-                            <button type="button" class="aiad-ig-connect" onclick="AIADInstagram.connect()" style="display:none;flex:1;min-width:140px;min-height:44px;background:transparent;color:#e1306c;border:1px solid #e1306c88;border-radius:9px;padding:11px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:inherit;">Connect Instagram</button>
                         </div>
                         <div id="onboardInstagramMsg" style="font-size:0.74rem;margin-top:8px;min-height:15px;color:var(--text-muted);"></div>
                     </div>
@@ -2041,7 +2040,6 @@ html, body {
                         <input id="onboardYouTubeInput" type="text" autocomplete="off" autocapitalize="off" placeholder="https://youtube.com/@yourchannel" style="width:100%;box-sizing:border-box;margin-top:12px;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:9px;padding:11px 13px;font-size:16px;outline:none;">
                         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
                             <button type="button" onclick="aiadSaveOnboardHandle('youtube', this)" style="flex:1;min-width:140px;min-height:44px;background:#ff0000;color:#fff;border:none;border-radius:9px;padding:11px;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit;">Save YouTube</button>
-                            <button type="button" class="aiad-yt-signin" onclick="connectYouTube()" style="display:none;flex:1;min-width:140px;min-height:44px;background:transparent;color:#ff4444;border:1px solid #ff444488;border-radius:9px;padding:11px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:inherit;">Sign in with Google instead</button>
                         </div>
                         <div id="onboardYouTubeMsg" style="font-size:0.74rem;margin-top:8px;min-height:15px;color:var(--text-muted);"></div>
                     </div>
@@ -4454,7 +4452,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div id="connectPromptMyStats"></div>
                     <div class="agents-page-header">
                         <h1 class="agents-page-title">My Stats</h1>
-                        <p class="agents-page-subtitle">AIAD grounds every recommendation in your real numbers. Connect platforms or self-report — both work.</p>
+                        <p class="agents-page-subtitle">AIAD grounds every recommendation in your real numbers.</p>
                     </div>
 
                     <!-- Headline stats: the artist's own numbers, with name/photo from Spotify.
@@ -4466,26 +4464,38 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                          Analytics connect box, and the Agents-view panel), all writing the
                          same artist_stats row. Same callFetchStats path as before. ── -->
                     <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;margin-bottom:16px;">
-                        <h3 style="margin:0 0 4px 0;font-size:1rem;font-weight:600;">Connect your platforms</h3>
-                        <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px 0;">Paste your profiles and AIAD pulls what each platform makes public — no sign-in needed. Spotify won't release monthly listeners or followers to apps, so those stay yours to enter below.</p>
+                        <!-- Handles only (H, Dec 10 2026): no platform sign-in buttons. A pasted
+                             link brings in whatever the platform shares publicly; where it shares
+                             nothing, the artist types the number once, right here, as their own. -->
+                        <h3 style="margin:0 0 4px 0;font-size:1rem;font-weight:600;">Your platforms</h3>
+                        <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px 0;">Paste your links and press Save &amp; scan. AIAD brings in what each platform shares publicly. Where a platform doesn&rsquo;t share a number, add it yourself.</p>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-                            <label style="min-width:0;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">Spotify artist link or ID</span>
-                                <input id="myStatsSpotifyId" placeholder="https://open.spotify.com/artist/…" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;"></label>
-                            <label style="min-width:0;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">YouTube channel</span>
-                                <input id="myStatsYoutubeHandle" placeholder="@handle or UC… channel ID" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;"></label>
-                            <label style="min-width:0;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">Instagram</span>
-                                <input id="myStatsInstagramHandle" placeholder="@yourhandle" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;"></label>
-                            <label style="min-width:0;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;">TikTok</span>
-                                <input id="myStatsTiktokHandle" placeholder="@yourhandle" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;"></label>
+                            <div style="min-width:0;padding:12px;border:1px solid #1db95444;border-radius:10px;">
+                                <label style="display:block;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;color:#1db954;font-weight:600;">Spotify</span>
+                                    <input id="myStatsSpotifyId" autocomplete="off" autocapitalize="off" placeholder="open.spotify.com/artist/…" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                                <label class="aiad-own-count" style="display:block;"><span style="display:block;font-size:0.7rem;color:var(--text-muted);margin:8px 0 3px;">Monthly listeners <span style="opacity:0.7;">(your own count)</span></span>
+                                    <input id="myStatsMonthlyListeners" inputmode="numeric" placeholder="e.g. 12,500" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                                <label class="aiad-own-count" style="display:block;"><span style="display:block;font-size:0.7rem;color:var(--text-muted);margin:8px 0 3px;">Followers <span style="opacity:0.7;">(your own count)</span></span>
+                                    <input id="myStatsSpotifyFollowers" inputmode="numeric" placeholder="e.g. 12,500" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                            </div>
+                            <div style="min-width:0;padding:12px;border:1px solid #ff444444;border-radius:10px;">
+                                <label style="display:block;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;color:#ff4444;font-weight:600;">YouTube</span>
+                                    <input id="myStatsYoutubeHandle" autocomplete="off" autocapitalize="off" placeholder="@yourchannel" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                            </div>
+                            <div style="min-width:0;padding:12px;border:1px solid #e1306c44;border-radius:10px;">
+                                <label style="display:block;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;color:#e1306c;font-weight:600;">Instagram</span>
+                                    <input id="myStatsInstagramHandle" autocomplete="off" autocapitalize="off" placeholder="@yourhandle" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                                <label class="aiad-own-count" style="display:block;"><span style="display:block;font-size:0.7rem;color:var(--text-muted);margin:8px 0 3px;">Followers <span style="opacity:0.7;">(your own count)</span></span>
+                                    <input id="myStatsInstagramFollowers" inputmode="numeric" placeholder="e.g. 12,500" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                            </div>
+                            <div style="min-width:0;padding:12px;border:1px solid #25f4ee44;border-radius:10px;">
+                                <label style="display:block;"><span style="display:block;font-size:0.74rem;color:var(--text-muted);margin-bottom:3px;color:#25f4ee;font-weight:600;">TikTok</span>
+                                    <input id="myStatsTiktokHandle" autocomplete="off" autocapitalize="off" placeholder="@yourhandle" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                                <label class="aiad-own-count" style="display:block;"><span style="display:block;font-size:0.7rem;color:var(--text-muted);margin:8px 0 3px;">Followers <span style="opacity:0.7;">(your own count)</span></span>
+                                    <input id="myStatsTiktokFollowers" inputmode="numeric" placeholder="e.g. 12,500" style="width:100%;box-sizing:border-box;background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:10px 12px;font-size:16px;outline:none;"></label>
+                            </div>
                         </div>
-                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;">
-                            <button onclick="window.saveAndFetchStats()" style="background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:#fff;border-radius:10px;padding:11px 22px;font-weight:600;cursor:pointer;font-size:0.88rem;">Connect &amp; scan</button>
-                            <button onclick="window.saveStatsOnly()" style="background:transparent;border:1px solid var(--border-default);color:var(--text-secondary);border-radius:10px;padding:11px 18px;font-size:0.85rem;cursor:pointer;">Save without scanning</button>
-                        </div>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                            <button type="button" class="aiad-ig-connect" onclick="AIADInstagram.connect()" style="display:none;background:transparent;border:1px solid #e1306c88;color:#e1306c;border-radius:10px;padding:9px 16px;font-size:0.8rem;font-weight:600;cursor:pointer;">Connect Instagram (brings in followers)</button>
-                            <button type="button" class="aiad-yt-signin" onclick="connectYouTube()" style="display:none;background:transparent;border:1px solid #ff444488;color:#ff4444;border-radius:10px;padding:9px 16px;font-size:0.8rem;font-weight:600;cursor:pointer;">Sign in with YouTube</button>
-                        </div>
+                        <button onclick="window.saveAndFetchStats(this)" style="width:100%;margin-top:14px;min-height:46px;background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;cursor:pointer;font-size:0.9rem;">Save &amp; scan</button>
                         <div id="myStatsApiStatus" style="margin-top:12px;font-size:0.76rem;color:var(--text-muted);"></div>
                         <!-- What's actually connected, read back from artist_stats. -->
                         <div id="myStatsConnected" style="margin-top:12px;"></div>
@@ -4496,7 +4506,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
                     <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;margin-bottom:16px;">
                         <h3 style="margin:0 0 4px 0;font-size:1rem;font-weight:600;">Extra details</h3>
-                        <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px 0;">Context AIAD uses alongside your numbers above. Your follower and listener counts live in <strong>Your numbers</strong> — editing them there keeps a single source of truth.</p>
+                        <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px 0;">Context AIAD uses alongside your numbers above.</p>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
                             <input id="srTotalStreams"       type="number" placeholder="Total streams (all-time)" style="background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;">
                             <input id="srPrimaryGenre"       placeholder="Primary genre (e.g., R&amp;B, indie pop)" style="background:var(--bg-secondary);border:1px solid var(--border-default);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:0.85rem;outline:none;">
@@ -30866,22 +30876,29 @@ function toggleAgeRange(btn) {
             try { await loadMyStats(); } catch (e) {}
             try { if (window.aiadRefreshSelfReportedStats) await window.aiadRefreshSelfReportedStats(); } catch (e) {}
         }
-        window.saveAndFetchStats = async function () {
+        window.saveAndFetchStats = async function (btn) {
+            const label = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = 'Scanning…'; }
             try {
+                // The counts typed in the row go through the same save as the old
+                // "Your numbers" editor (record_self_reported_stats), before the scan.
+                let ownErr = null;
+                if (!(window.aiadIsStreaming && window.aiadIsStreaming())) {
+                    try { await window.aiadSaveSelfReportedStats('myStats'); } catch (e) { ownErr = e.message; }
+                }
                 const data = await callFetchStats('fetch', 'mystats');
                 if (!data) return;
                 lastScanErrors = data.errors || null;
                 renderMyStatsStatus(data);
                 const bad = Object.keys(data.errors || {}).filter((k) => PLATFORMS.some((p) => p.key === k));
-                // Instagram saved but no numbers back: the scan can't read it from a username.
-                const igNoNumbers = !data.instagram_stats && !(data.errors || {}).instagram && !!buildHandles('mystats').instagram_handle;
                 (window.showToast || alert)(bad.length
                     ? 'Saved. ' + bad.map((k) => PLATFORMS.find((p) => p.key === k).label).join(' and ') + ' needs a look (see below).'
-                    : (igNoNumbers ? 'Saved and scanned. Instagram can\u2019t be scanned from a username yet (see below).' : 'Saved and scanned.'));
+                    : (ownErr ? 'Scanned, but your counts didn\u2019t save: ' + ownErr : 'Saved and scanned.'));
                 localStorage.setItem('aiad_stats_collected', '1');
                 hideBanner();
                 await refreshStatsSurfaces();
             } catch (e) { (window.showToast || alert)('Failed: ' + e.message); }
+            finally { if (btn) { btn.disabled = false; btn.textContent = label || 'Save & scan'; } }
         };
         window.saveStatsOnly = async function () {
             try {
@@ -31056,16 +31073,11 @@ function toggleAgeRange(btn) {
                         if (s.api)  lines.push(`<div style="font-size:0.76rem;color:var(--text-secondary);">${escHtml(s.api)} <span style="color:${src.kind === 'api' && src.fresh ? '#22c55e' : 'var(--text-muted)'};">· via ${escHtml(src.label)}${src.kind === 'api' && !src.fresh ? ' · last scanned ' + escHtml(src.scanned || 'unknown') : ''}</span></div>`);
                         if (s.self) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);"><span style="color:var(--text-secondary);">You reported</span> ${escHtml(s.self)}${srDate ? ' · ' + escHtml(srDate) : ''}</div>`);
                         if (err)    lines.push(`<div style="font-size:0.74rem;color:#f59e0b;">${escHtml(p.label)} didn't respond on the last scan — ${escHtml(err)}</div>`);
-                        // A scan can't read Instagram or TikTok numbers from a username: both only
-                        // share them after the artist signs in. Say so on every scan, even when a
-                        // self-reported figure is showing, so a scan never looks like it did nothing.
+                        // Instagram and TikTok share no numbers from a username, so the count shown
+                        // is always the artist's own. Say so, so a scan never looks like it did nothing.
                         if (!s.api && !err && s.on && (p.key === 'instagram' || p.key === 'tiktok')) {
                             const handle = String((p.key === 'instagram' ? row.instagram_handle : row.tiktok_handle) || '').replace(/^@+/, '');
-                            const igReady = p.key === 'instagram' && window.AIADInstagram && window.AIADInstagram.configured();
-                            const how = p.key === 'instagram'
-                                ? (igReady ? ' Press Connect Instagram to bring them in.' : ' Connect Instagram isn\u2019t switched on yet, so for now your own count under Your numbers is what shows.')
-                                : ' For now your own count under Your numbers is what shows.';
-                            lines.push(`<div style="font-size:0.74rem;color:var(--text-muted);">@${escHtml(handle)} is saved, but ${escHtml(p.label)} doesn\u2019t share follower numbers from a username, so the scan can\u2019t pull them.${escHtml(how)}</div>`);
+                            lines.push(`<div style="font-size:0.74rem;color:var(--text-muted);">@${escHtml(handle)} saved. ${escHtml(p.label)} doesn\u2019t share follower numbers, so ${s.self ? 'this is the count you entered' : 'add your count above'}.</div>`);
                         }
                         if (!lines.length) lines.push(`<div style="font-size:0.76rem;color:var(--text-muted);">connected — no numbers yet</div>`);
                         return `<div style="padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid ${err ? '#f59e0b66' : p.colour + '44'};border-radius:10px;">
@@ -31660,6 +31672,11 @@ function toggleAgeRange(btn) {
         function renderEditor(row) {
             const host = document.getElementById('srEditor');
             if (!host) return;
+            // Music creators enter their own counts in the Your platforms row on My Stats,
+            // so the separate editor would ask for the same numbers twice. Streaming keeps it.
+            const streaming = isStreaming();
+            document.querySelectorAll('.aiad-own-count').forEach((el) => { el.style.display = streaming ? 'none' : ''; });
+            if (!streaming) { host.innerHTML = ''; prefill('myStats', row); return; }
             host.innerHTML = `<div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;">
                 <h3 style="margin:0 0 4px 0;font-size:1rem;font-weight:600;">Your numbers</h3>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 14px 0;">Keep these current — they're the figures fans, collaborators and every AIAD recommendation see. Leave anything blank to keep what's already saved.</p>
@@ -49338,7 +49355,7 @@ body.streaming-theme .rw-fab {
             var yt = r.data && r.data.youtube_stats;
             show(yt ? 'Linked: ' + (yt.name || raw) + ' · ' + Number(yt.subscribers || 0).toLocaleString() + ' subscribers' : 'Saved.', '#22c55e');
         } else {
-            show('Saved @' + raw.replace(/^.*instagram\.com\//i, '').replace(/^@+/, '').replace(/[/?#].*$/, '') + '.' + (cfg.ig ? ' Press Connect Instagram to bring in your followers.' : ''), '#22c55e');
+            show('Saved @' + raw.replace(/^.*instagram\.com\//i, '').replace(/^@+/, '').replace(/[/?#].*$/, '') + '.', '#22c55e');
         }
         try { localStorage.setItem('aiad_stats_collected', '1'); } catch (e) {}
         try { window.loadMyStats && window.loadMyStats(); } catch (e) {}
