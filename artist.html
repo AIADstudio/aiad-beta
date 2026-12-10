@@ -141,6 +141,51 @@
       .su-primary{display:block;background:linear-gradient(135deg,var(--teal-light),var(--teal-dark));color:#001018;font-weight:700;font-size:15px;padding:12px;border-radius:12px}
       .su-alt{margin-top:14px;color:var(--text-muted);font-size:13px}
       .su-alt a{color:var(--teal-light)}
+      /* New top: same glowing card as the artist's own Posts page in the app. */
+      .wrap{max-width:935px}
+      .pf-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;
+        background:linear-gradient(160deg,rgba(255,0,255,.16),rgba(123,47,247,.10) 45%,rgba(0,212,255,.14));border:1px solid rgba(255,255,255,.08)}
+      .pf-glow{position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.35),transparent 65%);pointer-events:none}
+      .pf-head{position:relative;display:flex;align-items:center;gap:14px}
+      .pf-photo{width:72px;height:72px;border-radius:22px;padding:2px;background:linear-gradient(135deg,#FF00FF,#00D4FF);flex-shrink:0;transform:rotate(-4deg)}
+      .pf-photo .avatar{width:100%;height:100%;border-radius:20px;border:0;background:#151520;color:#fff;font-size:26px;font-weight:700;transform:rotate(4deg) scale(1.04)}
+      .pf-id{min-width:0;flex:1}
+      .pf-card .name-row{font-size:20px;font-weight:800;letter-spacing:-.01em}
+      .pf-card .handle{color:#9ff3ff;font-size:14px;margin-top:2px}
+      .pf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+      .pf-pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--text-secondary);text-transform:capitalize}
+      .pf-card .founding{text-transform:none}
+      .pf-bio{position:relative;font-size:14px;line-height:1.45;margin-top:12px;color:var(--text-primary);
+        display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+      .pf-bio.open{display:block}
+      .pf-strip{position:relative;display:flex;margin-top:14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.07)}
+      .pf-stat{flex:1;display:flex;align-items:baseline;justify-content:center;gap:5px;padding:10px 4px}
+      .pf-stat + .pf-stat{border-left:1px solid rgba(255,255,255,.08)}
+      .pf-stat b{font-size:17px;font-weight:800}
+      .pf-stat span{font-size:12px;color:var(--text-secondary)}
+      .pf-btns{position:relative;display:flex;gap:8px;margin-top:12px}
+      .pf-btns button{height:40px;padding:0 18px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text-primary)}
+      .pf-btns #followBtn,.pf-btns #supportBtn{flex:1}
+      .pf-btns #supportBtn{border:0;color:#fff;background:linear-gradient(90deg,#FF00FF,#7B2FF7,#00D4FF)}
+      .pf-btns .pf-share{flex:0 0 40px;width:40px;padding:0;display:flex;align-items:center;justify-content:center}
+      .pf-btns .pf-share svg{width:17px;height:17px}
+      .grid{gap:4px}
+      .post{border:0;border-radius:0}
+      .post .cap{display:none}
+      @media(max-width:520px){.grid{gap:2px;margin:0 -20px}}
+      @media(min-width:769px){
+        .pf-card{padding:26px 28px 24px}
+        .pf-photo{width:104px;height:104px;border-radius:30px}
+        .pf-photo .avatar{border-radius:28px;font-size:36px}
+        .pf-card .name-row{font-size:26px}
+        .pf-bio{font-size:15px;max-width:640px}
+        .pf-btns #followBtn,.pf-btns #supportBtn{flex:0 0 auto;padding:0 30px}
+      }
+      /* Lightbox in the same look. */
+      .lb{background:rgba(6,6,14,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+      .lb-inner,.su-card{border-radius:22px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,0,255,.10),rgba(123,47,247,.05) 45%,rgba(0,212,255,.09)),#0e0e16}
+      .su-primary{background:linear-gradient(90deg,#FF00FF,#7B2FF7,#00D4FF);color:#fff}
+      .lb-close{top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:1;font-size:22px;background:linear-gradient(135deg,#FF00FF,#7B2FF7 55%,#00D4FF)}
     </style>
 </head>
 <body>
@@ -243,9 +288,29 @@
       document.getElementById('lbClose').onclick = closeLightbox;
       document.getElementById('lb').onclick = (e) => { if (e.target.id === 'lb') closeLightbox(); };
       function openSignup() {
+        const card = document.querySelector('#signupModal .su-card');
+        card.querySelector('h2').textContent = 'Join AIAD';
+        card.querySelector('.su-primary').textContent = 'Sign up';
         document.getElementById('suText').textContent =
           `Sign up to follow ${ARTIST_NAME || 'this artist'}, like and comment on posts.`;
         document.getElementById('signupModal').classList.add('open');
+      }
+      function openSupport() {
+        const signedIn = !!storedSession();
+        const card = document.querySelector('#signupModal .su-card');
+        card.querySelector('h2').textContent = signedIn ? `Support ${ARTIST_NAME || 'this artist'}` : 'Join AIAD';
+        document.getElementById('suText').textContent = signedIn
+          ? `Open AIAD and find ${ARTIST_NAME || 'this artist'} to pick a support tier.`
+          : `Sign up to support ${ARTIST_NAME || 'this artist'}, follow them and comment on posts.`;
+        card.querySelector('.su-primary').textContent = signedIn ? 'Open AIAD' : 'Sign up';
+        document.getElementById('signupModal').classList.add('open');
+      }
+      function sharePage() {
+        const url = location.origin + '/artist/' + encodeURIComponent(getUsername());
+        if (navigator.share) { navigator.share({ title: `${ARTIST_NAME} on AIAD`, url }).catch(() => {}); return; }
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {
+          const b = document.querySelector('.pf-share'); if (b) { b.style.borderColor = 'rgba(0,212,255,.8)'; setTimeout(() => { b.style.borderColor = ''; }, 1200); }
+        }).catch(() => {});
       }
       function closeSignup() { document.getElementById('signupModal').classList.remove('open'); }
       document.getElementById('suClose').onclick = closeSignup;
@@ -291,22 +356,31 @@
 
         document.title = `${name} — AIAD`;
         root.innerHTML = `
-          <div class="header">
-            ${avatar}
-            <div>
-              <div class="name-row">${esc(name)}${p.verified ? checkSvg() : ''}</div>
-              <div class="handle">@${esc(p.username)}</div>
-              ${p.tagline ? `<div style="margin-top:6px;color:var(--text-secondary);font-size:14px">${esc(p.tagline)}</div>` : ''}
-              <div class="meta">
-                ${p.role ? `<span class="role">${esc(p.role)}</span>` : ''}
-                ${p.industry ? `<span>· ${esc(p.industry)}</span>` : ''}
-                ${p.founding_number != null ? `<span class="founding">Founding Artist #${esc(p.founding_number)}</span>` : ''}
-              </div>
-              <div style="margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-                <button id="followBtn" onclick="toggleFollow(this)" data-following="0" style="background:linear-gradient(135deg,var(--teal-light),var(--teal-dark));color:#001018;font-weight:600;font-size:13px;padding:8px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;">Follow</button>
-                <span id="followerCount" style="color:var(--text-muted);font-size:13px;"></span>
+          <div class="pf-card">
+            <div class="pf-glow"></div>
+            <div class="pf-head">
+              <div class="pf-photo">${avatar}</div>
+              <div class="pf-id">
+                <div class="name-row">${esc(name)}${p.verified ? checkSvg() : ''}</div>
+                <div class="handle">@${esc(p.username)}</div>
+                <div class="pf-pills">
+                  ${p.role || p.industry ? `<span class="pf-pill">${esc([p.role, p.industry].filter(Boolean).join(' · '))}</span>` : ''}
+                  ${p.founding_number != null ? `<span class="founding">Founding Artist #${esc(p.founding_number)}</span>` : ''}
+                </div>
               </div>
             </div>
+            ${p.tagline ? `<p class="pf-bio" onclick="this.classList.toggle('open')">${esc(p.tagline)}</p>` : ''}
+            <div class="pf-strip">
+              <div class="pf-stat"><b>${POSTS.length}</b><span>Posts</span></div>
+              <div class="pf-stat"><b id="followerNum">${esc(Number(p.follower_count) || 0)}</b><span>Followers</span></div>
+              <div class="pf-stat"><b>${POSTS.filter((x) => x.media_type === 'video').length}</b><span>Videos</span></div>
+            </div>
+            <div class="pf-btns">
+              <button id="followBtn" onclick="toggleFollow(this)" data-following="0">Follow</button>
+              <button id="supportBtn" onclick="openSupport()">Support</button>
+              <button class="pf-share" aria-label="Share" onclick="sharePage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+            </div>
+            <span id="followerCount" hidden></span>
           </div>
           <div id="music"></div>
           <div id="storefront"></div>
@@ -498,13 +572,13 @@
       // app's stored session directly instead. The main app keeps it in localStorage or
       // sessionStorage depending on its "remember me" setting, so check both.
       function fmtFollowers(n) { n = Number(n) || 0; return n === 1 ? '1 follower' : n.toLocaleString() + ' followers'; }
-      function updateFollowerCount() { const el = document.getElementById('followerCount'); if (el) el.textContent = fmtFollowers(FOLLOWER_COUNT); }
+      function updateFollowerCount() { const el = document.getElementById('followerCount'); if (el) el.textContent = fmtFollowers(FOLLOWER_COUNT); const n = document.getElementById('followerNum'); if (n) n.textContent = (Number(FOLLOWER_COUNT) || 0).toLocaleString(); }
       function setFollowBtn(following) {
         const b = document.getElementById('followBtn'); if (!b) return;
         b.dataset.following = following ? '1' : '0';
         b.textContent = following ? 'Following' : 'Follow';
-        if (following) { b.style.background = 'transparent'; b.style.color = 'var(--text-primary)'; b.style.border = '1px solid var(--border-default)'; }
-        else { b.style.background = 'linear-gradient(135deg,var(--teal-light),var(--teal-dark))'; b.style.color = '#001018'; b.style.border = 'none'; }
+        b.style.borderColor = following ? 'rgba(0,212,255,.6)' : '';
+        b.style.color = following ? '#9ff3ff' : '';
       }
       function jwtSub(t) { try { return JSON.parse(atob(t.split('.')[1])).sub; } catch (e) { return null; } }
       async function refreshFollow() {
