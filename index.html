@@ -17460,6 +17460,60 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         // The pending video preview, with the edit affordance beside the remove button.
         // The trim and the filter are shown here the way they will look once the server
         // has applied them — CSS and a seek, never a client-side encode.
+        // ---- Video cover: the first frame by default, a chosen frame, or a photo ----
+        function _aiadCoverRowHtml(it) {
+            var thumb, label;
+            if (it.coverBlobUrl) {
+                thumb = '<img src="' + it.coverBlobUrl + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">';
+                label = 'Photo from your library';
+            } else {
+                var ct = it.edit && it.edit.coverTime != null ? it.edit.coverTime : null;
+                thumb = '<video src="' + it.blobUrl + '#t=' + (ct == null ? 0.1 : ct) + '" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;"></video>';
+                label = ct == null ? 'First frame' : ('Frame at ' + Math.floor(ct / 60) + ':' + String(Math.floor(ct % 60)).padStart(2, '0'));
+            }
+            return '<div class="aiad-cover-row">'
+                + '<div class="aiad-cover-thumb">' + thumb + '</div>'
+                + '<div class="aiad-cover-info"><div class="aiad-cover-k">Cover</div><div class="aiad-cover-v">' + label + '</div></div>'
+                + '<button type="button" class="aiad-cover-btn" onclick="aiadCoverPickFrame()">Pick a frame</button>'
+                + '<button type="button" class="aiad-cover-btn" onclick="document.getElementById(\'aiadCoverPhotoInput\').click()">Photo</button>'
+                + (it.coverBlobUrl || (it.edit && it.edit.coverTime != null) ? '<button type="button" class="aiad-cover-reset" title="Use the first frame" onclick="aiadCoverReset()">×</button>' : '')
+                + '<input type="file" id="aiadCoverPhotoInput" accept="image/*" style="display:none" onchange="aiadCoverFromPhoto(this)">'
+                + '</div>';
+        }
+        window.aiadCoverPickFrame = async function () {
+            const it = pendingPostItems[0];
+            if (!it || it.type !== 'video' || !window.AiadVideoEditor) return;
+            let picked = null;
+            try { picked = await window.AiadVideoEditor.open(it, { coverOnly: true }); } catch (e) { return; }
+            if (!picked || picked.coverTime == null) return;
+            it.edit = Object.assign({}, picked, it.edit || {}, { coverTime: picked.coverTime });
+            if (it.coverBlobUrl) { URL.revokeObjectURL(it.coverBlobUrl); }
+            it.coverFile = null; it.coverBlobUrl = null;
+            renderVideoAttachment();
+        };
+        window.aiadCoverFromPhoto = function (input) {
+            const it = pendingPostItems[0];
+            const f = input && input.files && input.files[0];
+            if (!it || !f) return;
+            if (!/^image\//.test(f.type || '')) { showToast('Pick a photo for the cover.'); return; }
+            if (it.coverBlobUrl) URL.revokeObjectURL(it.coverBlobUrl);
+            it.coverFile = f; it.coverBlobUrl = URL.createObjectURL(f);
+            if (it.edit && it.edit.coverTime != null) it.edit = Object.assign({}, it.edit, { coverTime: null });
+            renderVideoAttachment();
+        };
+        window.aiadCoverReset = function () {
+            const it = pendingPostItems[0];
+            if (!it) return;
+            if (it.coverBlobUrl) URL.revokeObjectURL(it.coverBlobUrl);
+            it.coverFile = null; it.coverBlobUrl = null;
+            if (it.edit) {
+                it.edit = Object.assign({}, it.edit, { coverTime: null });
+                if (!it.edit.trimStart && it.edit.filter === 'none'
+                    && (!it.__duration || it.edit.trimEnd == null || Math.abs(it.edit.trimEnd - it.__duration) < 0.05)) it.edit = null;
+            }
+            renderVideoAttachment();
+        };
+
         function renderVideoAttachment() {
             const it = pendingPostItems[0];
             const att = document.getElementById('composerAttachments');
@@ -17473,7 +17527,9 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 + '<button onclick="clearPostMedia()" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.75);border:none;color:white;cursor:pointer;font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;">\u00d7</button>'
                 + (ed ? '<div style="position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,0.72);color:#fff;font-size:0.68rem;">'
                         + _videoEditSummary(ed) + '</div>' : '')
-                + '</div>';
+                + '</div>'
+                + _aiadCoverRowHtml(it);
+            if (it.coverBlobUrl) { const pv = att.querySelector('video'); if (pv) pv.poster = it.coverBlobUrl; }
             const v = att.querySelector('video');
             if (v && ed) {
                 // Preview the trim by keeping playback inside it. The file is untouched.
@@ -17527,7 +17583,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
                 const next = media.slice();
                 next[i] = Object.assign({}, media[i], {
-                    edit: Object.assign({}, media[i].edit || {}, { coverTime: picked.coverTime })
+                    edit: Object.assign({}, media[i].edit || {}, { coverTime: picked.coverTime }),
+                    cover_custom: false
                 });
                 const w = await db.from('artist_posts').update({ media: next }).eq('id', postId);
                 if (w.error) { showToast('Could not save the cover.'); return; }
@@ -17799,7 +17856,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 // watermarked_url lands and loadArtistPosts re-renders from the row.
                 const _ved = (_pmItems[0] && _pmItems[0].edit) || null;
                 const _vcss = _ved ? window.aiadVideoFilterCss(_ved.filter) : 'none';
-                mediaHtml = `<video src="${_pmUrl}" controls playsinline data-aiad-edit='${_ved ? JSON.stringify(_ved).replace(/'/g, "&#39;") : ""}' style="width:100%;border-radius:12px;display:block;background:#000;max-height:400px;filter:${_vcss};"></video>`;
+                mediaHtml = `<video src="${_pmUrl}"${(_pmItems[0] && _pmItems[0].coverBlobUrl) ? ` poster="${_pmItems[0].coverBlobUrl}"` : ''} controls playsinline data-aiad-edit='${_ved ? JSON.stringify(_ved).replace(/'/g, "&#39;") : ""}' style="width:100%;border-radius:12px;display:block;background:#000;max-height:400px;filter:${_vcss};"></video>`;
             } else if (_pm === 'audio' && _pmUrl) {
                 const trackName = _pmName || 'New Track';
                 const bars = Array(12).fill(0).map(()=>`<span class="wave-bar" style="height:${Math.floor(Math.random()*60+20)}%"></span>`).join('');
@@ -17899,6 +17956,16 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                                 // applies it. Stored on the item so the server can read it
                                 // back without the client having to re-send it.
                                 if (_it.edit) _row.edit = _it.edit;
+                                // A cover photo the artist chose: stored beside the clip and
+                                // marked so the server's first-frame cover never replaces it.
+                                if (_it.coverFile) {
+                                    try {
+                                        const cext = ((_it.coverFile.name || '').split('.').pop() || 'jpg').toLowerCase();
+                                        const cup = await window.aiadStorageUpload('artist-media', `posts/${uid}/${Date.now()}-${_i}-cover.${cext}`, _it.coverFile, _it.coverFile.type || 'image/jpeg');
+                                        if (cup.ok && cup.publicUrl) { _row.poster_url = cup.publicUrl; _row.cover_custom = true; }
+                                    } catch (e) {}
+                                    finally { if (_it.coverBlobUrl) setTimeout(function (u) { URL.revokeObjectURL(u); }, 60000, _it.coverBlobUrl); }
+                                }
                                 uploaded.push(_row);
                                 // Swap this slide's blob preview for the stored URL.
                                 if (_it.blobUrl) {
@@ -49770,6 +49837,17 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
   #artistHomeView .aiad-feed-card .aiad-feed-img,#artistHomeView .aiad-feed-card video{border-radius:10px !important}
   #artistHomeView .aiad-home-share{margin-bottom:14px}
 }
+</style>
+<style id="aiad-video-cover">
+.aiad-cover-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px;border:1px solid var(--border-default);border-radius:12px;background:rgba(255,255,255,0.03)}
+.aiad-cover-thumb{width:44px;height:56px;border-radius:8px;overflow:hidden;background:#000;flex-shrink:0}
+.aiad-cover-info{flex:1;min-width:0}
+.aiad-cover-k{font-size:0.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.aiad-cover-v{font-size:0.85rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiad-cover-btn{flex-shrink:0;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:transparent;color:#fff;font:inherit;font-size:0.78rem;cursor:pointer;white-space:nowrap}
+.aiad-cover-btn:hover{border-color:#fff}
+.aiad-cover-reset{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:none;background:rgba(255,255,255,0.1);color:var(--text-muted);cursor:pointer;font-size:1rem;line-height:1}
+@media (max-width:420px){.aiad-cover-btn{padding:6px 10px;font-size:0.74rem}.aiad-cover-v{font-size:0.8rem}}
 </style>
 </body>
 

@@ -369,7 +369,8 @@ export default async function handler(req, res) {
         // Add fields; never rewrite url. The original stays addressable forever, which is
         // what lets the trim, the filter and the mark all be reconsidered later.
         const patch = { watermarked_url: publicUrl };
-        if (posterUrl) patch.poster_url = posterUrl;
+        // A cover photo the artist picked themselves is never replaced by a frame.
+        if (posterUrl && !(next[itemIndex] && next[itemIndex].cover_custom)) patch.poster_url = posterUrl;
         next[itemIndex] = Object.assign({}, next[itemIndex], patch);
         const wrote = await supa.from('artist_posts').update({ media: next }).eq('id', postId);
         if (wrote.error) {
