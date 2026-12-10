@@ -50081,43 +50081,50 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
 #aiadPostsProfile{display:none}
 .aiad-tile-kind{display:none}
 @media (max-width:768px){
-  #aiadPostsProfile{display:block;padding:4px 2px 0}
+  #aiadPostsProfile{display:block;padding:2px 0 0}
   .posts-page:not(.aiad-compose-open) .new-composer{display:none !important}
   .posts-page.aiad-compose-open .new-composer{position:relative;margin-top:4px}
   .aiad-compose-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text-secondary);font-size:18px;line-height:1;cursor:pointer;z-index:2}
-  #postsFeed{gap:2px !important;margin:0 -12px !important;width:calc(100% + 24px) !important;max-width:none !important}
-  .dash-main:has(#artistPostsView.active) > #aiadChipRow{display:none !important}
-  #postsFeed .aiad-post-tile{border:0 !important;border-radius:0 !important}
+  #postsFeed{gap:6px !important;grid-template-columns:repeat(3,1fr) !important;grid-auto-flow:dense}
+  #postsFeed .aiad-post-tile{border:0 !important;border-radius:14px !important}
+  #postsFeed .aiad-post-tile:nth-child(6n+1){grid-column:1 / span 2;grid-row:span 2;aspect-ratio:1 !important;overflow:hidden}
+  #postsFeed .aiad-post-tile:nth-child(6n+4){grid-column:2 / span 2;grid-row:span 2;aspect-ratio:1 !important;overflow:hidden}
   #postsFeed .aiad-post-tile > div:last-child{display:none !important}
+  #postsFeed[data-tab] .aiad-post-tile{grid-column:auto !important;grid-row:auto !important;aspect-ratio:1 !important}
   #postsFeed[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
   #postsFeed[data-tab="audio"] > *:not([data-kind="audio"]){display:none !important}
-  .aiad-tile-kind{display:flex;position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));pointer-events:none}
+  .aiad-tile-kind{display:flex;position:absolute;top:8px;right:8px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));pointer-events:none}
   .aiad-tile-kind svg{width:16px;height:16px}
+  .dash-main:has(#artistPostsView.active) > #aiadChipRow{display:none !important}
 }
-.aipp-top{display:flex;align-items:center;gap:18px}
-.aipp-ring{width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FF00FF,#7B2FF7 50%,#00D4FF);flex-shrink:0}
-.aipp-ring > *{width:100%;height:100%;border-radius:50%;border:3px solid #0A0A0A;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#2a0a3a);font-weight:700;font-size:30px;color:#fff;box-sizing:border-box}
-.aipp-stats{flex:1;display:flex;justify-content:space-around;min-width:0}
-.aipp-stats button{background:none;border:0;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;padding:4px}
-.aipp-stats b{font-size:1.12rem;font-weight:700}
-.aipp-stats span{font-size:.8rem;color:var(--text-secondary)}
-.aipp-name{margin-top:12px;font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:5px}
-.aipp-cat{font-size:.82rem;color:var(--text-muted);margin-top:2px}
-.aipp-bio{font-size:.88rem;line-height:1.45;margin-top:6px;white-space:pre-wrap;color:var(--text-primary)}
-.aipp-btns{display:flex;gap:8px;margin-top:14px}
-.aipp-btns button{flex:1;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.09);color:var(--text-primary);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
-.aipp-btns button.aipp-new{flex:0 0 44px;background:linear-gradient(135deg,#FF00FF,#00D4FF);color:#fff;font-size:1.3rem;line-height:1}
-.aipp-hl{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 6px;margin:0 -12px;padding-left:14px;padding-right:14px;scrollbar-width:none}
-.aipp-hl::-webkit-scrollbar{display:none}
-.aipp-hl button{background:none;border:0;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;flex-shrink:0;width:66px}
-.aipp-hl .c{width:62px;height:62px;border-radius:50%;padding:2px;background:linear-gradient(135deg,rgba(255,0,255,.7),rgba(0,212,255,.7))}
-.aipp-hl .c > span{width:100%;height:100%;border-radius:50%;border:2px solid #0A0A0A;background:#151520;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.aipp-hl svg{width:24px;height:24px}
-.aipp-hl small{font-size:.72rem;color:var(--text-secondary);white-space:nowrap}
-.aipp-tabs{display:flex;margin:8px -12px 2px;border-top:1px solid var(--border-default)}
-.aipp-tabs button{flex:1;height:46px;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.aipp-tabs button.on{color:var(--text-primary);border-top-color:#FF00FF}
-.aipp-tabs svg{width:22px;height:22px}
+.aipp-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,0,255,.16),rgba(123,47,247,.10) 45%,rgba(0,212,255,.14));border:1px solid rgba(255,255,255,.08)}
+.aipp-glow{position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.35),transparent 65%);pointer-events:none}
+.aipp-head{position:relative;display:flex;align-items:center;gap:14px}
+.aipp-photo{width:72px;height:72px;border-radius:22px;padding:2px;background:linear-gradient(135deg,#FF00FF,#00D4FF);flex-shrink:0;transform:rotate(-4deg)}
+.aipp-photo > *{width:100%;height:100%;border-radius:20px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#151520;font-weight:700;font-size:26px;color:#fff;transform:rotate(4deg) scale(1.04)}
+.aipp-id{min-width:0}
+.aipp-name{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;line-height:1.2}
+.aipp-handle{font-size:.84rem;color:#9ff3ff;margin-top:2px}
+.aipp-cat{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--text-secondary)}
+.aipp-bio{position:relative;font-size:.86rem;line-height:1.45;margin-top:12px;color:var(--text-primary)}
+.aipp-strip{position:relative;display:flex;margin-top:14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.07)}
+.aipp-stat{flex:1;background:none;border:0;color:var(--text-primary);display:flex;align-items:baseline;justify-content:center;gap:5px;padding:10px 4px;cursor:pointer;font:inherit}
+.aipp-stat + .aipp-stat{border-left:1px solid rgba(255,255,255,.08)}
+.aipp-stat b{font-size:1.05rem;font-weight:800}
+.aipp-stat span{font-size:.74rem;color:var(--text-secondary)}
+.aipp-btns{position:relative;display:flex;gap:8px;margin-top:12px}
+.aipp-btns button{height:38px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text-primary);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.aipp-btns button.aipp-new{flex:1;border:0;background:linear-gradient(90deg,#FF00FF,#7B2FF7,#00D4FF);color:#fff}
+.aipp-hl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.aipp-hl button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;padding:11px 2px 9px}
+.aipp-hl button:active{background:rgba(255,0,255,.1)}
+.aipp-hl .c{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,0,255,.25),rgba(0,212,255,.25))}
+.aipp-hl svg{width:18px;height:18px}
+.aipp-hl small{font-size:.7rem;color:var(--text-secondary);white-space:nowrap}
+.aipp-tabs{display:flex;gap:8px;margin:16px 0 12px}
+.aipp-tabs button{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--text-secondary);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.aipp-tabs button.on{border-color:transparent;color:#fff;background:linear-gradient(90deg,#FF00FF,#00D4FF)}
+.aipp-tabs svg{width:15px;height:15px}
 </style>
 <script id="aiad-posts-profile-js">
 (function () {
@@ -50134,7 +50141,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
         ['inbox', 'Inbox', S + '<path d="M4 4h16v16H4z"/><polyline points="22 6 12 13 2 6"/></svg>']
     ];
     var TABS = [
-        ['all', 'All posts', S + '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'],
+        ['all', 'All', S + '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'],
         ['video', 'Videos', S + '<rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>'],
         ['audio', 'Music', S + '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>']
     ];
@@ -50177,7 +50184,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
     };
     function hl(it) {
         var act = it[0] === '__new' ? 'aiadOpenComposer()' : "showArtistView('" + it[0] + "')";
-        return '<button type="button" onclick="' + act + '"><span class="c"><span>' + it[2] + '</span></span><small>' + it[1] + '</small></button>';
+        return '<button type="button" onclick="' + act + '"><span class="c">' + it[2] + '</span><small>' + it[1] + '</small></button>';
     }
     function paint() {
         var box = document.getElementById('aiadPostsProfile'); if (!box) return;
@@ -50191,17 +50198,23 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .revenue-card.prima
         var cat = [p.primary_genre || ap.primaryGenre, p.location || ap.location].filter(Boolean).join(' · ');
         var bio = p.tagline || p.short_bio || '';
         var tab = (document.getElementById('postsFeed') || {}).getAttribute ? (document.getElementById('postsFeed').getAttribute('data-tab') || 'all') : 'all';
-        box.innerHTML = '<div class="aipp-top"><div class="aipp-ring">' + avHtml + '</div><div class="aipp-stats">'
-            + '<button type="button" onclick="aiadPostsTab(\'all\', document.querySelector(\'.aipp-tabs button\'));document.getElementById(\'postsFeed\').scrollIntoView({behavior:\'smooth\'})"><b>' + (postCount == null ? '–' : postCount) + '</b><span>Posts</span></button>'
-            + '<button type="button" onclick="aiadOpenPeopleModal(\'supporters\', this)"><b>' + (sup == null ? '–' : sup) + '</b><span>Supporters</span></button>'
-            + '<button type="button" onclick="aiadOpenPeopleModal(\'following\', this)"><b>' + (fol == null ? '–' : fol) + '</b><span>Following</span></button>'
-            + '</div></div>'
+        var stat = function (n, label, act) { return '<button type="button" class="aipp-stat" onclick="' + act + '"><b>' + (n == null ? '–' : n) + '</b><span>' + label + '</span></button>'; };
+        box.innerHTML = '<div class="aipp-card"><div class="aipp-glow"></div>'
+            + '<div class="aipp-head"><div class="aipp-photo">' + avHtml + '</div><div class="aipp-id">'
             + '<div class="aipp-name">' + esc(name) + (badge ? badge.outerHTML : '') + '</div>'
-            + (p.username ? '<div class="aipp-cat">@' + esc(p.username) + (cat ? ' · ' + esc(cat) : '') + '</div>' : (cat ? '<div class="aipp-cat">' + esc(cat) + '</div>' : ''))
+            + (p.username ? '<div class="aipp-handle">@' + esc(p.username) + '</div>' : '')
+            + (cat ? '<div class="aipp-cat">' + esc(cat) + '</div>' : '')
+            + '</div></div>'
             + (bio ? '<div class="aipp-bio">' + esc(bio) + '</div>' : '')
-            + '<div class="aipp-btns"><button type="button" onclick="showArtistView(\'settings\')">Edit profile</button><button type="button" onclick="aiadShareMyPage()">Share profile</button><button type="button" class="aipp-new" aria-label="New post" onclick="aiadOpenComposer()">+</button></div>'
-            + '<div class="aipp-hl">' + HL.map(hl).join('') + '</div>'
-            + '<div class="aipp-tabs">' + TABS.map(function (t) { return '<button type="button" aria-label="' + t[1] + '" class="' + (t[0] === tab ? 'on' : '') + '" onclick="aiadPostsTab(\'' + t[0] + '\', this)">' + t[2] + '</button>'; }).join('') + '</div>';
+            + '<div class="aipp-strip">'
+            + stat(postCount, 'Posts', "aiadPostsTab('all', document.querySelector('.aipp-tabs button'));document.getElementById('postsFeed').scrollIntoView({behavior:'smooth'})")
+            + stat(sup, 'Supporters', "aiadOpenPeopleModal('supporters', this)")
+            + stat(fol, 'Following', "aiadOpenPeopleModal('following', this)")
+            + '</div>'
+            + '<div class="aipp-btns"><button type="button" class="aipp-new" onclick="aiadOpenComposer()">+ New post</button><button type="button" onclick="aiadShareMyPage()">Share</button><button type="button" onclick="showArtistView(\'settings\')">Edit</button></div>'
+            + '</div>'
+            + '<div class="aipp-hl">' + HL.slice(1).concat([HL[0]]).map(hl).join('') + '</div>'
+            + '<div class="aipp-tabs">' + TABS.map(function (t) { return '<button type="button" class="' + (t[0] === tab ? 'on' : '') + '" onclick="aiadPostsTab(\'' + t[0] + '\', this)">' + t[2] + '<span>' + t[1] + '</span></button>'; }).join('') + '</div>';
     }
     var busy = false;
     window.aiadRenderPostsProfile = async function () {
