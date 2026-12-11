@@ -29952,18 +29952,148 @@ function _sharePrefetch(postId, anchorEl) {
 // Replaces the inline `this.nextElementSibling.classList.toggle('active')` on every share
 // button so opening the menu also starts the media prefetch.
 window.aiadOpenShareMenu = function (btn, postId) {
-    var dropdown = btn && btn.nextElementSibling;
-    if (!dropdown) return;
-    var opening = !dropdown.classList.contains('active');
-    dropdown.classList.toggle('active');
-    if (opening) { try { _sharePrefetch(postId, btn); } catch (e) {} }
+    var openMenu = document.getElementById('aiadShareMenu');
+    if (openMenu) {
+        var same = openMenu.__aiadBtn === btn;
+        window.aiadCloseShareMenu();
+        if (same) return;
+    }
+    document.querySelectorAll('.share-dropdown.active').forEach(function (d) { d.classList.remove('active'); });
+    try { _sharePrefetch(postId, btn); } catch (e) {}
+
+    var I = {
+        instagram: '<svg viewBox="0 0 24 24" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 007.04 6.3 6.34 6.34 0 005.63-6.3V9.41a8.16 8.16 0 004.77 1.53V7.49a4.85 4.85 0 01-1-.8z"/></svg>',
+        snapchat: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.2c2.9 0 5.2 2.2 5.2 5.3v2.3c.4.2 1 .1 1.5-.2.5-.2 1.1.2.9.8-.2.6-1.3 1-2 1.3.4 1.6 1.8 3.4 3.7 4 .5.2.4.8-.1 1-.7.3-1.6.4-2 .6-.2.4-.1 1.2-.7 1.2-.7 0-1.6-.4-2.8 0-1.1.4-1.8 1.6-3.7 1.6s-2.6-1.2-3.7-1.6c-1.2-.4-2.1 0-2.8 0-.6 0-.5-.8-.7-1.2-.4-.2-1.3-.3-2-.6-.5-.2-.6-.8-.1-1 1.9-.6 3.3-2.4 3.7-4-.7-.3-1.8-.7-2-1.3-.2-.6.4-1 .9-.8.5.3 1.1.4 1.5.2V7.5c0-3.1 2.3-5.3 5.2-5.3z"/></svg>',
+        whatsapp: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.3z"/></svg>',
+        sms: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.6 21l4.3-2.4c1 .3 2 .4 3.1.4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>',
+        twitter: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg>',
+        email: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>',
+        more: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+    };
+    var list = [
+        ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['snapchat', 'Snapchat'],
+        ['whatsapp', 'WhatsApp'], ['sms', 'Messages'], ['twitter', 'X'],
+        ['facebook', 'Facebook'], ['email', 'Email'], ['copy', 'Copy link']
+    ];
+    if (navigator.share) list.push(['more', 'More apps']);
+
+    var phone = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+    var m = document.createElement('div');
+    m.id = 'aiadShareMenu';
+    m.className = 'aiad-share-menu' + (phone ? ' is-sheet' : '');
+    m.setAttribute('role', 'menu');
+    m.__aiadBtn = btn;
+    m.innerHTML = '<div class="asm-head"><span>Share post</span><button type="button" class="asm-x" aria-label="Close">&times;</button></div>'
+        + '<div class="asm-grid">' + list.map(function (it) {
+            return '<button type="button" role="menuitem" class="asm-item" data-p="' + it[0] + '"><span class="asm-ic asm-' + it[0] + '">' + I[it[0]] + '</span><span class="asm-lb">' + it[1] + '</span></button>';
+        }).join('') + '</div>';
+    m.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (e.target.closest('.asm-x')) { window.aiadCloseShareMenu(); return; }
+        var b = e.target.closest('.asm-item');
+        if (!b) return;
+        var p = b.getAttribute('data-p');
+        window.aiadCloseShareMenu();
+        sharePostTo(p, postId, btn);
+    });
+
+    if (phone) {
+        var bd = document.createElement('div');
+        bd.id = 'aiadShareBackdrop';
+        bd.className = 'aiad-share-backdrop';
+        bd.addEventListener('click', function (e) { e.stopPropagation(); window.aiadCloseShareMenu(); });
+        document.body.appendChild(bd);
+    }
+    document.body.appendChild(m);
+
+    if (!phone) {
+        var r = btn.getBoundingClientRect();
+        var w = m.offsetWidth, h = m.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+        var top = (r.bottom + 8 + h <= vh - 8) ? r.bottom + 8 : r.top - h - 8;
+        top = Math.max(8, Math.min(top, vh - h - 8));
+        var left = Math.max(8, Math.min(r.right - w, vw - w - 8));
+        m.style.top = top + 'px';
+        m.style.left = left + 'px';
+    }
+    requestAnimationFrame(function () { m.classList.add('open'); });
+
+    var onDown = function (e) {
+        var mm = document.getElementById('aiadShareMenu');
+        if (!mm) return;
+        if (mm.contains(e.target) || btn.contains(e.target)) return;
+        window.aiadCloseShareMenu();
+    };
+    var onKey = function (e) { if (e.key === 'Escape') window.aiadCloseShareMenu(); };
+    var onScroll = function (e) {
+        var mm = document.getElementById('aiadShareMenu');
+        if (mm && !mm.contains(e.target) && !mm.classList.contains('is-sheet')) window.aiadCloseShareMenu();
+    };
+    var onResize = function () { window.aiadCloseShareMenu(); };
+    setTimeout(function () {
+        document.addEventListener('pointerdown', onDown, true);
+        document.addEventListener('keydown', onKey, true);
+        document.addEventListener('scroll', onScroll, true);
+        window.addEventListener('resize', onResize);
+    }, 0);
+    m.__aiadCleanup = function () {
+        document.removeEventListener('pointerdown', onDown, true);
+        document.removeEventListener('keydown', onKey, true);
+        document.removeEventListener('scroll', onScroll, true);
+        window.removeEventListener('resize', onResize);
+    };
+};
+
+window.aiadCloseShareMenu = function () {
+    var m = document.getElementById('aiadShareMenu');
+    if (m) { try { m.__aiadCleanup && m.__aiadCleanup(); } catch (e) {} m.remove(); }
+    var bd = document.getElementById('aiadShareBackdrop');
+    if (bd) bd.remove();
 };
 
 async function sharePostTo(platform, postId, anchorEl) {
     document.querySelectorAll('.share-dropdown').forEach(function(d) { d.classList.remove('active'); });
+    if (window.aiadCloseShareMenu) window.aiadCloseShareMenu();
 
     var shareUrl = window.location.origin + '/post/' + postId;
     var entry = window.__aiadShareCache.get(postId);
+    var isMobile = (navigator.maxTouchPoints > 1 && /Mac|iPhone|iPad|iPod|Android/i.test(navigator.platform + navigator.userAgent))
+        || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+    // Link-only apps open straight away, before anything is awaited, so the tap still
+    // counts and the browser doesn't block the new tab.
+    var warmCap = (entry && entry.value && entry.value.caption) || '';
+    var linkText = (warmCap ? warmCap + '\n' : 'Check out this post on AIAD\n') + shareUrl;
+    if (platform === 'twitter') {
+        window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(warmCap || 'Check out this post on AIAD') + '&url=' + encodeURIComponent(shareUrl), '_blank');
+        return;
+    }
+    if (platform === 'facebook') {
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl), '_blank');
+        return;
+    }
+    if (platform === 'whatsapp') {
+        window.open('https://wa.me/?text=' + encodeURIComponent(linkText), '_blank');
+        return;
+    }
+    if (platform === 'sms') {
+        window.location.href = 'sms:?&body=' + encodeURIComponent(linkText);
+        return;
+    }
+    if (platform === 'email') {
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('Check out this post on AIAD') + '&body=' + encodeURIComponent(linkText);
+        return;
+    }
+    if (platform === 'copy') {
+        _shareCopy(shareUrl); showToast('Link copied'); return;
+    }
+    if (platform === 'snapchat' && !isMobile) {
+        window.open('https://www.snapchat.com/scan?attachmentUrl=' + encodeURIComponent(shareUrl), '_blank');
+        return;
+    }
     // Read the prefetched payload synchronously. Awaiting anything here — even a settled
     // promise on a slow frame — is how the tap's activation gets spent.
     var data = (entry && entry.value) || null;
@@ -29977,25 +30107,15 @@ async function sharePostTo(platform, postId, anchorEl) {
     var file = (data && data.file) || null;
     var caps = caption || 'Check out this post on AIAD';
 
-    if (platform === 'twitter') {
-        window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(caps) + (shareUrl ? '&url=' + encodeURIComponent(shareUrl) : ''), '_blank');
-        return;
-    }
-    if (platform === 'copy') {
-        _shareCopy(shareUrl || caps); showToast('Link copied to clipboard'); return;
-    }
 
     // Instagram / TikTok have no web "compose" URL and — on desktop — don't appear in the OS
     // share sheet at all. So we only use the native sheet on phones; on desktop we go straight
     // to download-media + copy-caption, which is the only real way to post there.
-    var appName = (platform === 'tiktok' ? 'TikTok' : 'Instagram');
-    var isMobile = (navigator.maxTouchPoints > 1 && /Mac|iPhone|iPad|iPod|Android/i.test(navigator.platform + navigator.userAgent))
-        || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-        || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var appName = (platform === 'tiktok' ? 'TikTok' : platform === 'snapchat' ? 'Snapchat' : platform === 'more' ? 'your apps' : 'Instagram');
     var isVideo = !!(file && /^video\//.test(file.type));
 
-    // Mobile: open the native share sheet (Instagram / TikTok show up there) with the real media.
-    if (isMobile && navigator.share) {
+    // Mobile (or "More apps" anywhere): open the device's own share sheet with the real media.
+    if ((isMobile || platform === 'more') && navigator.share) {
         // A file we hold but the platform refuses: Android MIME restrictions, or a video over
         // the OS share-sheet size cap. The generic path would open a bare link sheet with no
         // explanation, so handle it here and say what actually happened. The clipboard write
@@ -30030,6 +30150,9 @@ async function sharePostTo(platform, postId, anchorEl) {
                 return;
             }
         }
+    }
+    if (platform === 'more') {
+        _shareCopy(shareUrl); showToast('Link copied'); return;
     }
     // Desktop: download the media + copy the caption so it can be uploaded in the app.
     if (file) {
@@ -50481,6 +50604,34 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   .aifp-btns #fanArtistFollowBtn,.aifp-btns #fanArtistSupportBtn{flex:0 0 auto;padding:0 30px !important}
   #fanArtistTabs{justify-content:center}
 }
+</style>
+<style id="aiad-share-menu">
+.aiad-share-menu{position:fixed;z-index:10050;width:236px;background:#15151d;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:8px;opacity:0;transform:translateY(4px) scale(.98);transition:opacity .14s ease,transform .14s ease;font-family:var(--font-body)}
+.aiad-share-menu.open{opacity:1;transform:none}
+.aiad-share-menu .asm-head{display:none;align-items:center;justify-content:space-between;padding:4px 6px 10px;color:#fff;font-weight:600;font-size:1rem}
+.aiad-share-menu .asm-x{background:rgba(255,255,255,.08);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.aiad-share-menu .asm-grid{display:flex;flex-direction:column;gap:2px}
+.aiad-share-menu .asm-item{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;background:none;border-radius:10px;color:rgba(255,255,255,.86);font-size:.88rem;cursor:pointer;text-align:left;font-family:inherit}
+.aiad-share-menu .asm-item:hover,.aiad-share-menu .asm-item:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.aiad-share-menu .asm-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.asm-instagram{background:linear-gradient(135deg,#833AB4,#FD1D1D 55%,#FCAF45)}
+.asm-tiktok{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.asm-snapchat{background:#FFFC00;color:#000 !important}
+.asm-whatsapp{background:#25D366}
+.asm-sms{background:#34C759}
+.asm-twitter{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.asm-facebook{background:#1877F2}
+.asm-email{background:#5b6472}
+.asm-copy{background:rgba(255,255,255,.12)}
+.asm-more{background:rgba(255,255,255,.12)}
+.aiad-share-backdrop{position:fixed;inset:0;z-index:10040;background:rgba(0,0,0,.5)}
+.aiad-share-menu.is-sheet{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px)}
+.aiad-share-menu.is-sheet.open{transform:none}
+.aiad-share-menu.is-sheet .asm-head{display:flex}
+.aiad-share-menu.is-sheet .asm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.aiad-share-menu.is-sheet .asm-item{flex-direction:column;gap:7px;padding:4px 0;font-size:.72rem;text-align:center;justify-content:flex-start}
+.aiad-share-menu.is-sheet .asm-ic{width:50px;height:50px;border-radius:16px}
+.aiad-share-menu.is-sheet .asm-ic svg{width:24px;height:24px}
 </style>
 <style id="aiad-contract-pdf">
 .sa-attach{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(143,168,255,.45);background:rgba(143,168,255,.12);color:#c9d4ff;font:600 .8rem var(--font-body);cursor:pointer}
