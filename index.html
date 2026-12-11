@@ -51184,12 +51184,20 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
     v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
   }
+  // The chat window redraws its "Try asking" list after it opens, so keep the clip at the top whenever that happens.
+  var want = null;
+  function ensure() {
+    var t = document.getElementById('stageAgentThread');
+    var m = document.getElementById('stageAgentModal');
+    if (!t || !want || !m || m.getAttribute('data-crew') !== want) return;
+    if (!t.__bmObs) { t.__bmObs = true; new MutationObserver(ensure).observe(t, { childList: true }); }
+    if (!t.querySelector('.bm-vid')) show(want);
+  }
   document.addEventListener('click', function (e) {
     var card = e.target.closest && e.target.closest('.specialized-agent-card[data-crew]');
     if (!card) return;
-    var key = card.getAttribute('data-crew');
-    var m = document.getElementById('stageAgentModal');
-    if (m && m.getAttribute('data-crew') === key) show(key);
+    want = card.getAttribute('data-crew');
+    [0, 120, 400, 1000].forEach(function (ms) { setTimeout(ensure, ms); });
   });
 })();
 </script>
