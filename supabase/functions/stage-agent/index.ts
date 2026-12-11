@@ -10,6 +10,7 @@
 // not reachable until its slug is in it AND this function is redeployed, so adding
 // a stage is always a two-part change: the row, then this deploy.
 // Required env: ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+// Optional env: ANTHROPIC_MODEL
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -17,6 +18,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 const SUPABASE_URL  = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY   = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// claude-sonnet-4-5 was retired on 2026-11-30 and started returning 404
+// not_found_error, which this function turns into a 400 — every Stage Agent
+// question failed from that date. Read from a secret so the next retirement is a
+// dashboard change rather than a redeploy of this file; the default is the model
+// actually in use, so an unset secret still works.
+const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-sonnet-5-5";
 
 const CORS = {
     "Access-Control-Allow-Origin":  "*",
@@ -129,7 +137,7 @@ async function callClaude(system: string, message: string, context: string) {
             "content-type":      "application/json",
         },
         body: JSON.stringify({
-            model:       "claude-sonnet-4-5",
+            model:       MODEL,
             max_tokens:  2000,
             system,
             messages:    [{ role: "user", content: user }],
@@ -137,7 +145,14 @@ async function callClaude(system: string, message: string, context: string) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data?.error?.message ?? `Anthropic ${res.status}`);
-    const text = data.content?.[0]?.text ?? "";
+    // Join every text block. Newer models can put a non-text block first, and
+    // reading content[0] alone then returns an empty answer with a 200.
+    const blocks = Array.isArray(data.content) ? data.content : [];
+    const text = blocks.filter((b: any) => b?.type === "text" && typeof b.text === "string").map((b: any) => b.text).join("");
+    if (!text.trim()) {
+        console.error("[stage-agent] empty answer", JSON.stringify({ model: data.model, stop_reason: data.stop_reason, types: blocks.map((b: any) => b?.type) }));
+        throw new Error("The agent returned nothing. Try again.");
+    }
     return { text, usage: data.usage ?? {} };
 }
 
