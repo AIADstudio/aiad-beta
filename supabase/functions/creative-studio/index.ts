@@ -26,7 +26,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
 const TEXT_MODELS: Record<string, string> = {
-    "sonnet": "claude-sonnet-4-5",
+    "sonnet": "claude-sonnet-5-5",
     "opus": "claude-opus-4-8",
     "haiku": "claude-haiku-4-5-20251001",
 };
@@ -35,7 +35,7 @@ const IMAGE_MODELS: Record<string, string> = {
     "nano-pro": "fal-ai/nano-banana-pro",
     "flux": "fal-ai/flux/dev",
 };
-function textModel(m?: string) { return (m && TEXT_MODELS[m]) ? TEXT_MODELS[m] : "claude-sonnet-4-5"; }
+function textModel(m?: string) { return (m && TEXT_MODELS[m]) ? TEXT_MODELS[m] : "claude-sonnet-5-5"; }
 function imageModel(m?: string) { return (m && IMAGE_MODELS[m]) ? IMAGE_MODELS[m] : "fal-ai/nano-banana"; }
 
 // Every tool this function serves, and whether it bills as text or as an image.
@@ -74,7 +74,9 @@ async function claude(model: string, system: string, user: string, max: number) 
     });
     const d = await r.json();
     if (!r.ok) throw new Error((d && d.error && d.error.message) || ("claude " + r.status));
-    return (d.content && d.content[0] && d.content[0].text) || "";
+    // Join every text block: newer models can put a non-text block first.
+    const blocks = Array.isArray(d.content) ? d.content : [];
+    return blocks.filter((b: any) => b && b.type === "text" && typeof b.text === "string").map((b: any) => b.text).join("");
 }
 
 async function falImage(model: string, prompt: string) {
