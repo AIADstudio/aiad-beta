@@ -51048,7 +51048,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
      Fan messages and AIAD updates are separate. AIAD updates fold into one row.
      Only real fan messages (fan_id set) count as fan messages: the artist's own
      Ask AIAD questions are logged in fan_questions too and belong in Ask AIAD. */
-  function on() { return /[?&]ib=1/.test(location.search); }
+  function on() { return true; } // Fan Inbox, organized (live)
   window.aiadIB2 = on;
   if (!on()) return;
   var PAGE = 10;
