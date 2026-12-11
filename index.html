@@ -50926,10 +50926,9 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow{flex-direction:column-reverse !important;align-items:stretch !important}
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow > *{width:100% !important}
 }
-/* collapsed side menu: Creative Studio sub-items show only their icons */
+/* collapsed side menu: keep the Creative Studio list closed until the menu opens */
 @media (hover:hover) and (pointer:fine){
-  html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-subitem{font-size:0 !important;justify-content:flex-start}
-  html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-subitem .dash-nav-subicon{margin-right:0 !important}
+  html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-submenu.open{max-height:0 !important}
 }
 </style>
 <script id="aiad-pages-v3-js">
