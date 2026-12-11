@@ -4104,7 +4104,7 @@ html, body {
                     <div class="dash-nav-item" data-view="milestones" onclick="showArtistView('milestones')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span> Milestones</span></div>
                     <div class="dash-nav-item" data-view="inbox" onclick="showArtistView('inbox')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span> Inbox </span><span id="artistInboxBadge" style="display:none;margin-left:auto;background:#f59e0b;color:#111;font-size:0.6rem;font-weight:700;min-width:16px;height:16px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 5px;">0</span></div>
                     <div class="dash-nav-item" id="navStore" data-view="store" onclick="showArtistView('store')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span> Store</span></div>
-                    <div class="dash-nav-item" data-view="catalog" onclick="showArtistView('catalog')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span> Catalog</span></div>                    <div class="dash-nav-item" id="navReviewQueue" data-view="review" style="display:none;" onclick="showArtistView('review')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Review queue</span><span id="navReviewCount" class="lb-navcount"></span></div>
+                    <div class="dash-nav-item" data-view="catalog" onclick="showArtistView('catalog')"><svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span> Catalog</span></div>                    
                     <div class="dash-nav-item dash-nav-dropdown" onclick="toggleCreativeStudio()">
                         <svg class="dash-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                         <span>Creative Studio</span>
@@ -5911,6 +5911,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         </div>
                         <button class="rw-btn rw-btn-ghost" onclick="AIADRelease.showSpecs()">Requirements</button>
                     </div>
+                    <div id="artistReviewView" class="rv-embed" style="display:none"></div>
                     <div class="rw-steps" id="rwSteps"></div>
                     <div class="rw-banner" id="rwError" style="display:none"></div>
                     <div class="rw-busy" id="rwBusy" style="display:none"><span class="rw-spin"></span><span>Working…</span></div>
@@ -6022,7 +6023,6 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
                 
 
-                <div class="dash-view" id="artistReviewView"></div>
 
                 <!-- ══════ STREAMING: Episodes ══════ -->
                 <div class="dash-view sv" id="episodesView">
@@ -15602,6 +15602,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 setTimeout(() => { if (window.AIADLibrary) AIADLibrary.open(); }, 40);
             } else if (tab === 'distribute') {
                 setTimeout(() => { if (window.AIADRelease) AIADRelease.open(); }, 60);
+                setTimeout(() => { if (window.AIADReview && AIADReview.refresh) AIADReview.refresh(); }, 80);
             } else if (tab === 'sync') {
                 setTimeout(() => { try { loadMyListings(); loadSyncCatalog(); } catch (e) {} }, 60);
                 // Eligible-track picker + attestation. Rebuilt each time the tab opens so a
@@ -15674,7 +15675,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 try { window.aiadLoadAgentConvos && window.aiadLoadAgentConvos(); } catch (e) {}
             }, 0);
 
-            const allViews = ['artistCatalogView', 'artistReviewView', 'artistPlanView', 'artistHomeView', 'artistPostsView', 'artistSupportersView', 'artistProjectsView', 'artistMoneyView', 'artistAnalyticsHubView', 'artistScheduleView', 'artistCollaboratorsView', 'artistMusicView', 'artistSongwritingView', 'artistMixMediaView', 'artistStoreHubView', 'artistMilestonesView', 'artistAgentsView', 'artistInboxView', 'artistSettingsView', 'episodesView', 'publishView', 'liveView', 'podcastStudioView', 'beatMarketView', 'beatVaultView'];
+            const allViews = ['artistCatalogView', 'artistPlanView', 'artistHomeView', 'artistPostsView', 'artistSupportersView', 'artistProjectsView', 'artistMoneyView', 'artistAnalyticsHubView', 'artistScheduleView', 'artistCollaboratorsView', 'artistMusicView', 'artistSongwritingView', 'artistMixMediaView', 'artistStoreHubView', 'artistMilestonesView', 'artistAgentsView', 'artistInboxView', 'artistSettingsView', 'episodesView', 'publishView', 'liveView', 'podcastStudioView', 'beatMarketView', 'beatVaultView'];
             allViews.forEach(v => {
                 const el = document.getElementById(v);
                 if (el) el.classList.remove('active');
@@ -15741,7 +15742,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 'milestones': 'artistMilestonesView',
                 'inbox': 'artistInboxView',
                 'settings': 'artistSettingsView',
-                'review': 'artistReviewView',
+                'review': 'artistCatalogView',
                 // Streaming vertical. Episodes and Publish are one tab host; Live and
                 // Podcast Studio are their own nav rows. 'brandbriefs' is the brief
                 // board on the Collaborators view, which is where it already lives.
@@ -15888,9 +15889,12 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 aiadViewTab('artistCollaboratorsView', 'briefs');
                 aiadLoadCollabTab('briefs');
             } else if (view === 'review') {
+                // The review queue lives inside Distribute now (H, Dec 11 2026).
                 viewEl.classList.add('active');
-                markNav('review');
-                setTimeout(() => { if (window.AIADReview) AIADReview.open(); }, 40);
+                markNav('catalog');
+                aiadViewTab('artistCatalogView', 'distribute');
+                aiadLoadCatalogTab('distribute');
+                setTimeout(() => { if (window.AIADReview) AIADReview.open(true); }, 80);
             } else if (view === 'settings') {
                 viewEl.classList.add('active');
                 // Auto-populate settings from AppState first (instant)
@@ -44581,6 +44585,15 @@ window.AIAD_PROMPTS = [
 .rv-approve{border-color:rgba(52,211,153,0.45);color:#34d399;}
 .rv-reject{border-color:rgba(248,113,113,0.45);color:#f87171;}
 .rv-publish{border-color:var(--magenta,#FF00FF);color:var(--magenta-light,#FF66FF);}
+.rv-embed{margin:0 0 22px;border:1px solid rgba(255,0,255,.28);border-radius:14px;background:linear-gradient(135deg,rgba(255,0,255,.06),rgba(0,212,255,.04));overflow:hidden}
+.rv-embed-head{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;color:var(--text-primary,#fff);cursor:pointer;text-align:left;font-family:inherit;flex-wrap:wrap}
+.rv-embed-title{font-weight:700;font-size:.95rem}
+.rv-embed-sub{font-size:.8rem;color:var(--magenta-light,#FF66FF)}
+.rv-embed-only{margin-left:auto;font-size:.7rem;color:var(--text-muted,rgba(255,255,255,.4));text-transform:uppercase;letter-spacing:.06em}
+.rv-embed-caret{font-size:.8rem;color:var(--text-muted,rgba(255,255,255,.5))}
+.rv-embed-body{padding:4px 16px 16px}
+@media (max-width:600px){.rv-embed-only{display:none}.rv-embed-head{padding:12px 14px}.rv-embed-body{padding:2px 12px 12px}}
+body.aiad-demo .rv-embed{display:none !important}
 .rv-msg{font-size:0.82rem;color:#34d399;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);border-radius:10px;padding:12px;margin-bottom:14px;}
 </style>
 
@@ -45000,6 +45013,7 @@ window.AIAD_PROMPTS = [
         if (fail('releases', q.error)) { RV.busy = false; render(); return; }
         RV.rows = q.data || [];
         RV.busy = false;
+        if (RV.expanded === undefined) RV.expanded = RV.rows.length > 0;
         render();
         updateNavCount();
     }
@@ -45194,22 +45208,32 @@ window.AIAD_PROMPTS = [
         else if (RV.err) body = '<div class="lb-error">' + esc(RV.err) + '</div>' + queueView();
         else body = (RV.msg ? '<div class="rv-msg">' + esc(RV.msg) + '</div>' : '') + queueView();
 
+        var n = RV.rows.length;
         el.innerHTML =
-            '<div class="view-header"><div>' +
-              '<h1 class="view-title">Review queue</h1>' +
-              '<p class="view-subtitle">Releases waiting to be approved, changed or rejected.</p>' +
-            '</div></div>' + body;
+            '<button type="button" class="rv-embed-head" onclick="AIADReview.toggle()" aria-expanded="' + (RV.expanded ? 'true' : 'false') + '">' +
+              '<span class="rv-embed-title">Review queue</span>' +
+              '<span class="rv-embed-sub">' + (RV.busy && !n ? 'Checking…' : (n ? n + ' waiting for you' : 'Nothing waiting')) + '</span>' +
+              '<span class="rv-embed-only">Only you see this</span>' +
+              '<span class="rv-embed-caret">' + (RV.expanded ? '▴' : '▾') + '</span>' +
+            '</button>' +
+            (RV.expanded ? '<div class="rv-embed-body">' + body + '</div>' : '');
     }
 
-    async function open() {
-        render();
-        if (!(await isFounder())) {
-            var el = host();
-            if (el) el.innerHTML = '<div class="lb-error">This queue is founder-only.</div>';
-            return;
-        }
+    var founderOk = null;
+    async function open(expand) {
+        if (founderOk === null) founderOk = await isFounder();
+        var el = host();
+        if (!founderOk) { if (el) el.style.display = 'none'; return; }
+        if (el) el.style.display = '';
+        if (expand) RV.expanded = true;
         await load();
+        if (expand && el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
     }
+    function refresh() {
+        if (window.aiadDemoMode && window.aiadDemoMode()) return;
+        return open(false);
+    }
+    function toggle() { RV.expanded = !RV.expanded; render(); }
 
     // Reveal the nav item only for the founder. The queue is gated server-side by
     // is_founder() regardless; this just keeps it out of everyone else's sidebar.
@@ -45219,15 +45243,12 @@ window.AIAD_PROMPTS = [
             var s = window.__aiadSession();
             if (!s || !s.user) return;
             if (window.aiadDemoMode && window.aiadDemoMode()) return;
-            if (!(await isFounder())) return;
-            var el = document.getElementById('navReviewQueue');
-            if (el) el.style.display = '';
-            await load();
+            await open(false);
         } catch (e) { console.warn('[AIAD review] nav check', e); }
     }
 
     window.AIADReview = {
-        open: open, load: load, openDetail: openDetail, closeDetail: closeDetail,
+        open: open, load: load, refresh: refresh, toggle: toggle, openDetail: openDetail, closeDetail: closeDetail,
         act: act, state: function () { return RV; }
     };
     setTimeout(maybeShowNav, 2500);
