@@ -51036,7 +51036,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   /* Release sheet + credits (Dec 11 2026, H): AIAD does not distribute yet, so the
      release flow captures every detail and hands the artist a spreadsheet to load
      into their own distributor. The same details show on each song in Library. */
-  function on() { return /[?&]rs=1/.test(location.search); }
+  function on() { return true; } // Release info (live)
   window.aiadRS1 = on;
   function db() { return window.db; }
   function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
