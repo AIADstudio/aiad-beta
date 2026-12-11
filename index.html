@@ -6404,7 +6404,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                                 <button onclick="closeStageAgent()" style="background:none;border:none;color:var(--text-muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:4px 10px;">×</button>
                             </div>
                             <div id="stageAgentThread" style="flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;"></div>
-                            <div style="border-top:1px solid var(--border-default);padding:14px 16px;display:flex;gap:10px;align-items:flex-end;">
+                            <div id="stageAgentDoc" class="sa-doc" style="display:none;"></div>
+                            <div class="sa-inrow" style="border-top:1px solid var(--border-default);padding:14px 16px;display:flex;gap:10px;align-items:flex-end;">
+                                <input type="file" id="stageAgentFile" accept="application/pdf,.pdf" hidden onchange="window.aiadContractPick && window.aiadContractPick(this)">
+                                <button type="button" id="stageAgentAttach" class="sa-attach" style="display:none;" title="Upload a contract PDF" aria-label="Upload a contract PDF" onclick="document.getElementById('stageAgentFile').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg><span>PDF</span></button>
                                 <textarea id="stageAgentInput" rows="2" placeholder="Ask this agent anything..." style="flex:1;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;color:var(--text-primary);font-family:var(--font-body);font-size:0.88rem;padding:10px 12px;resize:none;outline:none;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendStageAgentMessage();}"></textarea>
                                 <button onclick="sendStageAgentMessage()" id="stageAgentSendBtn" style="background:linear-gradient(135deg,var(--magenta),var(--magenta-dark));border:none;color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-family:var(--font-body);font-size:0.85rem;">Ask</button>
                             </div>
@@ -9560,6 +9563,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <!-- Artist hero: same top as the artist's own Posts page, with
                          Follow and Support in place of the owner's shortcuts. -->
                     <div class="aipp-card aifp-card">
+                        <div class="aifp-cover" aria-hidden="true"></div>
                         <div class="aipp-glow"></div>
                         <div class="aipp-head">
                             <div class="aipp-photo" id="fanArtistAvatar"><img id="fanArtistAvatarImg" src="" alt="" style="display:none;"></div>
@@ -9597,12 +9601,12 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <button type="button" data-tab="video" onclick="aiadFanPostsTab('video')">Videos</button>
                         <button type="button" data-tab="audio" onclick="aiadFanPostsTab('audio')">Music</button>
                     </div>
-                    <div id="fanArtistPosts" data-tab="all" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:4px;"></div>
+                    <div id="fanArtistPosts" class="afp-grid" data-tab="all"></div>
 
                     </div><!-- /main -->
-                    <div class="studio-agent-col" style="position:sticky;top:24px;">
-                        <div class="studio-agent-header"><div class="studio-agent-dot"></div><span class="studio-agent-name">AIAD · Artist Guide</span></div>
-                        <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
+                    <div class="studio-agent-col afg-col" style="position:sticky;top:24px;">
+                        <div class="studio-agent-header afg-head"><div class="afg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><div class="afg-titles"><span class="studio-agent-name">Artist Guide</span><small id="fanGuideSub">Ask about this artist</small></div></div>
+                        <div class="afg-tips">
                             <div class="aiad-obs-item"><p>Supporting an artist early gives you first-mover perks.</p></div>
                             <div class="aiad-obs-item"><p>Artists notice fans who engage consistently — comments matter more than you think.</p></div>
                         </div>
@@ -29148,6 +29152,7 @@ function clearArtistPage(loadingLabel) {
     html('fanArtistMusic', '');
     const img = document.getElementById('fanArtistAvatarImg');
     if (img) { img.src = ''; img.style.display = 'none'; }
+    try { const card = document.querySelector('#fanArtistView .aifp-card'); if (card) card.style.setProperty('--afp-cover', 'none'); } catch (e) {}
     document.querySelectorAll('#fanArtistAvatar .aifp-initial').forEach((el) => el.remove());
     ['fanStatPosts', 'fanStatVideos', 'fanStatMusic'].forEach((id) => set(id, '0'));
     set('fanArtistHandle', '');
@@ -29258,6 +29263,11 @@ async function loadArtistPage(artistUserId) {
         AppState._cachedArtistAvatars[artistId] = av;
     }
     const isValidAv = av && (av.startsWith('http') || av.startsWith('data:'));
+    try {
+        const card = document.querySelector('#fanArtistView .aifp-card');
+        if (card) card.style.setProperty('--afp-cover', isValidAv ? 'url("' + av.replace(/"/g, '%22') + '")' : 'none');
+        const gs = document.getElementById('fanGuideSub'); if (gs) gs.textContent = 'Ask about ' + name;
+    } catch (e) {}
     if (isValidAv && avatarImg) {
         avatarImg.src = av;
         avatarImg.style.display = 'block';
@@ -29337,7 +29347,8 @@ async function _loadArtistFanPosts(artistId, artistName, artistAv) {
                 _fanFeedData.forEach(function(p){p._likeCount=lM2[p.id]||0;p._commentCount=cM2[p.id]||0;});
             }
         } catch(e){}
-        container.innerHTML = postsWithMeta.map(p => _buildFanPostCard ? _buildFanPostCard(p) : '').join('');
+        container.innerHTML = postsWithMeta.map((p, i) => window._afpTile ? window._afpTile(p, i, av) : (_buildFanPostCard ? _buildFanPostCard(p) : '')).join('');
+        try { if (window.aiadSmartCovers) window.aiadSmartCovers(container); } catch (e) {}
         // Tag each tile with its kind so the Videos and Music tabs can filter, and count them for the numbers strip.
         try {
             const kindOf = (p) => {
@@ -30635,6 +30646,80 @@ function toggleAgeRange(btn) {
 
         let activeStage = null;
         let activeContext = null;
+        // A contract PDF the artist uploaded in contract review: { name, pages, text, cut, sent }.
+        // Its text goes along with every question until it is removed or the chat closes.
+        let contractDoc = null;
+        const PDFJS_VER = '4.10.38';
+        let _pdfjs = null;
+        async function loadPdfJs() {
+            if (_pdfjs) return _pdfjs;
+            const lib = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@' + PDFJS_VER + '/build/pdf.min.mjs');
+            lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + PDFJS_VER + '/build/pdf.worker.min.mjs';
+            _pdfjs = lib;
+            return lib;
+        }
+        function _escDoc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
+        function renderContractDoc(state, note) {
+            const box = document.getElementById('stageAgentDoc');
+            const btn = document.getElementById('stageAgentAttach');
+            const isContract = !!(activeStage && activeStage.key === 'contract_review');
+            if (btn) btn.style.display = isContract ? '' : 'none';
+            if (!box) return;
+            if (!isContract || (!contractDoc && !state)) { box.style.display = 'none'; box.innerHTML = ''; return; }
+            box.style.display = '';
+            if (state === 'reading') {
+                box.innerHTML = '<div class="sa-doc-chip">' + DOC_ICON + '<div class="sa-doc-t"><b>Reading ' + _escDoc(note || 'your PDF') + '…</b></div></div>';
+                return;
+            }
+            if (state === 'error') {
+                box.innerHTML = '<div class="sa-doc-chip sa-doc-err">' + DOC_ICON + '<div class="sa-doc-t"><b>' + _escDoc(note) + '</b></div><button type="button" class="sa-doc-x" aria-label="Dismiss" onclick="window.aiadContractClear()">&times;</button></div>';
+                return;
+            }
+            const d = contractDoc;
+            box.innerHTML = '<div class="sa-doc-chip">' + DOC_ICON + '<div class="sa-doc-t"><b>' + _escDoc(d.name) + '</b><small>' + d.pages + (d.pages === 1 ? ' page' : ' pages')
+                + (d.cut ? ' · long file, the first part is read' : '') + ' · ' + _escDoc((activeStage && activeStage.name) || 'The agent') + ' reads it with every question</small></div>'
+                + '<button type="button" class="sa-doc-x" aria-label="Remove the PDF" onclick="window.aiadContractClear()">&times;</button></div>';
+        }
+        window.aiadContractClear = function () { contractDoc = null; renderContractDoc(); };
+        window.aiadContractPick = async function (inp) {
+            const f = inp && inp.files && inp.files[0];
+            if (inp) inp.value = '';
+            if (!f) return;
+            if (!/pdf$/i.test(f.type || '') && !/\.pdf$/i.test(f.name || '')) { renderContractDoc('error', 'That file is not a PDF. Pick a PDF, or paste the text.'); return; }
+            if (f.size > 20 * 1024 * 1024) { renderContractDoc('error', 'That PDF is over 20 MB. Paste the parts you want checked instead.'); return; }
+            contractDoc = null;
+            renderContractDoc('reading', f.name);
+            try {
+                const lib = await loadPdfJs();
+                const pdf = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+                const MAX_PAGES = 80, MAX_CHARS = 120000;
+                const n = Math.min(pdf.numPages, MAX_PAGES);
+                let text = '';
+                for (let i = 1; i <= n; i++) {
+                    const page = await pdf.getPage(i);
+                    const tc = await page.getTextContent();
+                    let line = '';
+                    for (const it of tc.items) { line += (it.str || '') + (it.hasEOL ? '\n' : ' '); }
+                    text += '\n--- Page ' + i + ' ---\n' + line.replace(/[ \t]+/g, ' ').trim() + '\n';
+                    if (text.length > MAX_CHARS) break;
+                }
+                const letters = text.replace(/--- Page \d+ ---/g, '').replace(/\s+/g, '').length;
+                if (letters < 200) {
+                    renderContractDoc('error', 'This PDF looks like scanned pictures of pages, so there is no text to read. Paste the text instead.');
+                    return;
+                }
+                const cut = text.length > MAX_CHARS || pdf.numPages > MAX_PAGES;
+                contractDoc = { name: f.name, pages: pdf.numPages, text: text.slice(0, MAX_CHARS), cut, sent: false };
+                renderContractDoc();
+                const input = document.getElementById('stageAgentInput');
+                if (input) { input.placeholder = 'Ask about it, or tap Ask for a full review'; input.focus(); }
+            } catch (e) {
+                console.error('[contract pdf]', e);
+                const locked = e && /password/i.test(String(e.name || '') + String(e.message || ''));
+                renderContractDoc('error', locked ? 'This PDF is locked with a password. Unlock it, or paste the text.' : 'Could not read that PDF. Try again, or paste the text.');
+            }
+        };
 
         function getSession() {
             // Delegate to the shared resolver — it also checks sessionStorage, which the
@@ -30807,6 +30892,8 @@ function toggleAgeRange(btn) {
             activeContext = (typeof context === 'string' && context.trim()) ? context.trim() : null;
             try { window.aiadTrackTool && window.aiadTrackTool('stage:' + key); } catch (e) {}
             activeStage = stage;
+            contractDoc = null;
+            renderContractDoc();
             const iconEl = document.getElementById('stageAgentEmoji');
             iconEl.innerHTML = stage.icon;
             iconEl.style.cssText = 'width:24px;height:24px;color:#fff;display:inline-flex;';
@@ -30854,6 +30941,8 @@ function toggleAgeRange(btn) {
             document.getElementById('stageAgentModal').style.display = 'none';
             activeStage = null;
             activeContext = null;
+            contractDoc = null;
+            renderContractDoc();
         };
 
         // ── AI credits: resolve the Supabase client + REST helpers ──────────────
@@ -31031,7 +31120,8 @@ function toggleAgeRange(btn) {
         window.sendStageAgentMessage = async function () {
             if (!activeStage) return;
             const input = document.getElementById('stageAgentInput');
-            const message = input.value.trim();
+            const doc = (activeStage.key === 'contract_review') ? contractDoc : null;
+            const message = input.value.trim() || (doc ? 'Review this contract for me. Explain the key terms in plain words and flag anything I should push back on or ask to change.' : '');
             if (!message) return;
 
             const sess = getSession();
@@ -31060,6 +31150,12 @@ function toggleAgeRange(btn) {
             const userBubble = document.createElement('div');
             userBubble.style.cssText = 'align-self:flex-end;max-width:85%;background:rgba(0,212,255,0.10);border:1px solid rgba(0,212,255,0.25);border-radius:12px 12px 2px 12px;padding:10px 14px;color:var(--text-primary);font-size:0.88rem;line-height:1.5;';
             userBubble.textContent = message;
+            if (doc && !doc.sent) {
+                const tag = document.createElement('div');
+                tag.className = 'sa-doc-tag';
+                tag.innerHTML = DOC_ICON + '<span>' + _escDoc(doc.name) + '</span>';
+                userBubble.insertBefore(tag, userBubble.firstChild);
+            }
             thread.appendChild(userBubble);
 
             // Loading bubble
@@ -31085,7 +31181,12 @@ function toggleAgeRange(btn) {
                         stage: activeStage.key,
                         user_id: sess.user.id,
                         message,
-                        ...(await (async () => { const c = [activeContext, await aiadOwnCountsContext(sess)].filter(Boolean).join('\n\n'); return c ? { context: c } : {}; })()),
+                        ...(await (async () => {
+                            const docCtx = doc ? ('[Contract the artist uploaded as a PDF: "' + doc.name + '", ' + doc.pages + ' pages'
+                                + (doc.cut ? ', only the first part fits here, so say which sections you could not see' : '') + ']\n' + doc.text) : '';
+                            const c = [activeContext, await aiadOwnCountsContext(sess), docCtx].filter(Boolean).join('\n\n');
+                            return c ? { context: c } : {};
+                        })()),
                     }),
                 });
                 const data = await res.json();
@@ -31105,6 +31206,7 @@ function toggleAgeRange(btn) {
                 agentBubble.style.cssText = 'align-self:flex-start;max-width:96%;background:rgba(255,0,255,0.06);border:1px solid rgba(255,0,255,0.18);border-radius:12px 12px 12px 2px;padding:14px 16px;color:var(--text-secondary);font-size:0.88rem;line-height:1.55;';
                 agentBubble.innerHTML = renderMarkdown(data.response || '');
                 thread.appendChild(agentBubble);
+                if (doc) doc.sent = true;
                 thread.scrollTop = thread.scrollHeight;
             } catch (err) {
                 console.error('[stage-agent]', err);
@@ -50365,13 +50467,9 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
 .aifp-btns .aifp-share{flex:0 0 40px;width:40px;padding:0 !important;display:flex;align-items:center;justify-content:center}
 .aifp-btns .aifp-share svg{width:17px;height:17px}
 #fanArtistTabs{margin:16px 0 12px}
-#fanArtistPosts{gap:4px !important}
-#fanArtistPosts > div{border:0 !important;border-radius:0 !important;aspect-ratio:1 !important}
-#fanArtistPosts > div > div:last-child:not(.fan-grid-hover-counts){display:none !important}
 #fanArtistPosts[data-tab="video"] > *:not([data-kind="video"]){display:none !important}
 #fanArtistPosts[data-tab="audio"] > *:not([data-kind="audio"]){display:none !important}
 @media (max-width:768px){
-  #fanArtistPosts{gap:2px !important}
   #fanArtistView .studio-layout > div:first-child > button:first-child{margin-left:54px !important;min-height:40px}
 }
 @media (min-width:769px){
@@ -50384,6 +50482,288 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   #fanArtistTabs{justify-content:center}
 }
 </style>
+<style id="aiad-contract-pdf">
+.sa-attach{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(143,168,255,.45);background:rgba(143,168,255,.12);color:#c9d4ff;font:600 .8rem var(--font-body);cursor:pointer}
+.sa-attach svg{width:16px;height:16px}
+.sa-attach:hover{background:rgba(143,168,255,.22);color:#fff}
+.sa-doc{padding:10px 16px 0;border-top:1px solid var(--border-default)}
+.sa-doc + .sa-inrow{border-top:0 !important}
+.sa-doc-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(143,168,255,.16),rgba(122,92,255,.12));border:1px solid rgba(143,168,255,.35);color:var(--text-primary)}
+.sa-doc-chip > svg{width:22px;height:22px;flex:0 0 auto;color:#8FA8FF}
+.sa-doc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sa-doc-t b{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-doc-t small{font-size:.72rem;color:var(--text-secondary,#a9a9bb);line-height:1.3}
+.sa-doc-err{background:rgba(255,90,90,.1);border-color:rgba(255,90,90,.4)}
+.sa-doc-err > svg{color:#ff8a8a}
+.sa-doc-err .sa-doc-t b{white-space:normal;font-weight:500}
+.sa-doc-x{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text-primary);font-size:1.1rem;line-height:1;cursor:pointer}
+.sa-doc-x:hover{background:rgba(255,255,255,.18)}
+.sa-doc-tag{display:flex;align-items:center;gap:6px;margin-bottom:6px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.22);font-size:.75rem;font-weight:600}
+.sa-doc-tag svg{width:14px;height:14px;flex:0 0 auto}
+.sa-doc-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){
+ .sa-attach{height:42px;padding:0 10px}
+ .sa-attach span{display:none}
+ .sa-doc{padding:8px 12px 0}
+}
+</style>
+<style id="aiad-fan-page-v2">
+/* Fan artist page, v2: cover band, square grid with designed tiles, Artist Guide panel. Same on phone and desktop. */
+#fanArtistView .aifp-card{padding:96px 16px 16px !important;border-radius:24px !important;background:linear-gradient(165deg,rgba(255,0,255,.13),rgba(123,47,247,.08) 45%,rgba(0,212,255,.12)),#0c0c14 !important;border:1px solid rgba(255,255,255,.09) !important;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#fanArtistView .aifp-cover{position:absolute;left:0;right:0;top:0;height:132px;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#ff2bd6,#7a5cff 50%,#00d4ff)}
+#fanArtistView .aifp-cover::before{content:"";position:absolute;inset:-30px;background:var(--afp-cover,none) center/cover no-repeat;filter:blur(26px) saturate(1.5);opacity:.9;transform:scale(1.1)}
+#fanArtistView .aifp-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,0,255,.18),rgba(12,12,20,0) 35%,rgba(12,12,20,.55) 70%,#0c0c14)}
+#fanArtistView .aipp-glow{display:none}
+#fanArtistView .aipp-head{align-items:flex-end;gap:14px}
+#fanArtistView .aipp-photo{width:92px !important;height:92px !important;border-radius:28px !important;padding:3px !important;transform:none !important;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#fanArtistView .aipp-photo > *{border-radius:25px !important;transform:none !important}
+#fanArtistView .aipp-id{padding-bottom:4px}
+#fanArtistView .aipp-name{font-size:1.4rem !important;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#fanArtistView .aipp-cat{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.08)}
+#fanArtistView .aipp-bio{color:rgba(255,255,255,.86)}
+#fanArtistView .aipp-strip{background:rgba(255,255,255,.04) !important;border-color:rgba(255,255,255,.08) !important;border-radius:16px !important}
+#fanArtistView .aipp-stat b{background:linear-gradient(90deg,#fff,#cfd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fanArtistView .aifp-btns #fanArtistFollowBtn{background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.16) !important;color:#fff !important}
+#fanArtistView .aifp-btns #fanArtistSupportBtn{background:linear-gradient(90deg,#FF00FF,#7B2FF7,#00D4FF) !important;box-shadow:0 8px 24px rgba(123,47,247,.35)}
+#fanArtistView .aifp-btns .aifp-share{background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.16) !important;color:#fff}
+
+/* Grid */
+#fanArtistPosts.afp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.afp-tile{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#14141e;border-radius:4px;isolation:isolate}
+.afp-tile .afp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.afp-tile:hover .afp-img{transform:scale(1.04)}
+.afp-tile .fan-grid-hover-counts{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.4);opacity:0;transition:opacity .15s;pointer-events:none}
+.afp-tile:hover .fan-grid-hover-counts{opacity:1}
+.afp-tile .fan-grid-hover-counts span{display:flex;align-items:center;gap:4px;color:#fff;font-size:.85rem;font-weight:700}
+.afp-tile .fan-grid-hover-counts svg{width:16px;height:16px}
+.afp-grad{background:linear-gradient(135deg,var(--g1,#ff2bd6),var(--g2,#7a5cff))}
+.afp-grad::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.28),transparent 45%),radial-gradient(circle at 10% 100%,rgba(0,0,0,.35),transparent 55%);z-index:0}
+.afp-badge{position:absolute;top:8px;right:8px;z-index:2;width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.afp-badge svg{width:13px;height:13px}
+.afp-tile .aiad-multi-badge{z-index:2}
+.afp-play{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s}
+.afp-play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
+.afp-vid.has-cover .afp-play{opacity:0}
+.afp-vid.has-cover:hover .afp-play{opacity:1}
+.afp-txt{display:flex;flex-direction:column;justify-content:space-between;padding:14px 14px 12px;color:#fff}
+.afp-txt > *{position:relative;z-index:1}
+.afp-q{font-family:Georgia,serif;font-size:2.6rem;line-height:.6;height:22px;opacity:.85}
+.afp-txt p{margin:0;font-weight:700;font-size:.92rem;line-height:1.32;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.afp-txt.afp-short p{font-size:1.15rem;-webkit-line-clamp:4}
+.afp-txt small{font-size:.68rem;font-weight:600;opacity:.75;letter-spacing:.02em}
+.afp-aud .afp-img{filter:brightness(.62) saturate(1.15)}
+.afp-aud .afp-note{position:absolute;left:50%;top:44%;z-index:2;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.afp-aud .afp-note svg{width:24px;height:24px}
+.afp-aud .afp-cap{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media (min-width:601px){
+  #fanArtistPosts.afp-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .afp-tile{border-radius:16px}
+  .afp-txt{padding:18px 18px 14px}
+  .afp-txt p{font-size:1rem}
+  .afp-txt.afp-short p{font-size:1.3rem}
+}
+@media (max-width:420px){
+  .afp-txt{padding:9px 9px 8px}
+  .afp-q{font-size:1.7rem;height:14px}
+  .afp-txt p,.afp-txt.afp-short p{font-size:.72rem;-webkit-line-clamp:4}
+  .afp-txt small{display:none}
+  .afp-play{width:34px;height:34px}
+  .afp-play svg{width:14px;height:14px}
+}
+@media (min-width:769px){
+  #fanArtistView .aifp-card{padding:118px 30px 26px !important}
+  #fanArtistView .aifp-cover{height:170px}
+  #fanArtistView .aipp-photo{width:120px !important;height:120px !important;border-radius:34px !important}
+  #fanArtistView .aipp-photo > *{border-radius:31px !important}
+  #fanArtistView .aipp-name{font-size:2rem !important}
+}
+@media (min-width:1100px){
+  #fanArtistView .aifp-card{padding:128px 36px 30px !important}
+  #fanArtistView .aifp-cover{height:190px}
+  #fanArtistView .aipp-strip{align-self:end !important}
+  #fanArtistView .aipp-photo{width:136px !important;height:136px !important;border-radius:38px !important}
+  #fanArtistView .aipp-photo > *{border-radius:35px !important}
+}
+
+/* Artist Guide */
+#fanArtistView .studio-agent-col.afg-col{border-radius:22px !important;border:1px solid rgba(255,255,255,.09) !important;background:linear-gradient(170deg,rgba(255,0,255,.10),rgba(123,47,247,.05) 40%,rgba(0,212,255,.08)),#0c0c14 !important;box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;order:0 !important}
+#fanArtistView .afg-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px !important;border-bottom:1px solid rgba(255,255,255,.07) !important;background:linear-gradient(90deg,rgba(255,0,255,.16),rgba(0,212,255,.10)) !important}
+#fanArtistView .afg-ico{width:38px;height:38px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF00FF,#7B2FF7,#00D4FF);color:#fff;box-shadow:0 6px 18px rgba(123,47,247,.4)}
+#fanArtistView .afg-ico svg{width:20px;height:20px}
+#fanArtistView .afg-titles{display:flex;flex-direction:column;min-width:0}
+#fanArtistView .afg-titles .studio-agent-name{font-size:.98rem !important;font-weight:800 !important;color:#fff !important;letter-spacing:-.01em;text-transform:none !important}
+#fanArtistView .afg-titles small{font-size:.76rem;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fanArtistView .afg-tips{display:flex;flex-direction:column;gap:8px;padding:14px 14px 4px}
+#fanArtistView .afg-tips .aiad-obs-item{margin:0 !important;padding:10px 12px !important;border-radius:14px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.07) !important}
+#fanArtistView .afg-tips .aiad-obs-item p{margin:0 !important;font-size:.78rem !important;line-height:1.45 !important;color:rgba(255,255,255,.78) !important}
+#fanArtistView .studio-agent-chips{padding:12px 14px 6px !important;display:flex;flex-wrap:wrap;gap:6px;border:0 !important}
+#fanArtistView .studio-agent-chips-label{width:100%;font-size:.68rem !important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45) !important;margin-bottom:2px}
+#fanArtistView .studio-agent-chip{border-radius:99px !important;padding:7px 12px !important;font-size:.76rem !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,0,255,.35) !important;color:#fff !important;margin:0 !important;cursor:pointer}
+#fanArtistView .studio-agent-chip:hover{background:rgba(255,0,255,.12) !important}
+#fanArtistView .studio-agent-messages{display:flex;flex-direction:column;gap:8px;padding:12px 14px !important;min-height:120px;max-height:46vh;overflow-y:auto}
+#fanArtistView .studio-agent-messages > div{margin:0 !important;max-width:88%;font-size:.8rem !important;line-height:1.5 !important;padding:10px 13px !important}
+#fanArtistView .studio-agent-msg.agent,#fanArtistView .studio-agent-messages > div:not([style*="flex-end"]){align-self:flex-start;background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:16px 16px 16px 4px !important;color:rgba(255,255,255,.86) !important}
+#fanArtistView .studio-agent-messages > div[style*="flex-end"]{background:linear-gradient(90deg,#c21fd6,#6a3cf0) !important;border:0 !important;border-radius:16px 16px 4px 16px !important;color:#fff !important}
+#fanArtistView .studio-agent-input-row{display:flex;align-items:center;gap:8px;margin:6px 12px 12px !important;padding:5px 5px 5px 14px !important;border-radius:22px !important;background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.12) !important}
+#fanArtistView .studio-agent-input{flex:1;min-height:0 !important;height:36px;max-height:120px;background:none !important;border:0 !important;padding:8px 0 !important;color:#fff !important;font-size:.84rem;resize:none;outline:none;box-shadow:none !important}
+#fanArtistView .studio-agent-send{flex-shrink:0;width:34px !important;height:34px !important;border-radius:99px !important;border:0 !important;background:linear-gradient(135deg,#FF00FF,#00D4FF) !important;color:#fff !important;display:flex;align-items:center;justify-content:center}
+#fanArtistView .studio-agent-send svg{width:15px;height:15px}
+@media (max-width:1000px){ #fanArtistView .studio-agent-col.afg-col{margin-top:18px} }
+</style>
+<script id="aiad-fan-page-v2-js">
+(function () {
+    var GR = [['#ff2bd6', '#7a5cff'], ['#00b8ff', '#7a5cff'], ['#ff7a59', '#ff2bd6'], ['#18c98f', '#0091ff']];
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function okUrl(u) { return !!u && (String(u).indexOf('http') === 0 || String(u).indexOf('data:image') === 0); }
+    var PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+    var NOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    var VBADGE = '<span class="afp-badge"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 6a2 2 0 012-2h9a2 2 0 012 2v3l4-2.5v11L17 15v3a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg></span>';
+    var ABADGE = '<span class="afp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>';
+
+    function kindOf(p, items) {
+        var t = String(p.media_type || '').toLowerCase(), u = String(p.media_url || '').toLowerCase();
+        var first = items && items[0];
+        if (first && first.type === 'video') return 'video';
+        if (first && first.type === 'audio') return 'audio';
+        if (t === 'video' || p.post_type === 'video' || /\.(mp4|mov|webm|avi|m4v)(\?|$)/.test(u)) return 'video';
+        if (t === 'audio' || p.post_type === 'music' || /\.(mp3|wav|ogg|m4a|aac)(\?|$)/.test(u)) return 'audio';
+        if (first && first.url) return 'photo';
+        return u ? 'photo' : 'text';
+    }
+
+    function counts(p) {
+        var lc = p._likeCount || 0, cc = p._commentCount || 0;
+        if (!lc && !cc) return '';
+        var h = '<div class="fan-grid-hover-counts">';
+        if (lc) h += '<span><svg viewBox="0 0 24 24" fill="#fff"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>' + lc + '</span>';
+        if (cc) h += '<span><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>' + cc + '</span>';
+        return h + '</div>';
+    }
+
+    // One square tile for the artist page grid. idx is the post's place in _fanFeedData.
+    window._afpTile = function (p, idx, av) {
+        var items = [];
+        try { items = (window.aiadPostMedia ? window.aiadPostMedia(p) : []) || []; } catch (e) {}
+        var kind = kindOf(p, items);
+        var g = GR[idx % GR.length];
+        var gv = ' style="--g1:' + g[0] + ';--g2:' + g[1] + '"';
+        var multi = ''; try { multi = window.aiadMultiBadge ? window.aiadMultiBadge(p) : ''; } catch (e) {}
+        var inner = '', cls = 'afp-tile';
+        var text = String(p.content || '').trim();
+        if (kind === 'photo') {
+            var src = (items[0] && items[0].url) || p.media_url;
+            inner = '<img class="afp-img" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.add(\'afp-grad\')">';
+        } else if (kind === 'video') {
+            var v = null;
+            for (var i = 0; i < items.length; i++) { if (items[i] && items[i].type === 'video') { v = items[i]; break; } }
+            var vsrc = (v && (v.play_url || v.url)) || p.media_url || '';
+            var poster = (v && v.poster_url) || '';
+            cls += ' afp-vid afp-grad' + (poster ? ' has-cover' : '');
+            inner = (poster ? '<img class="afp-img" src="' + esc(poster) + '" alt="" loading="lazy">' : '')
+                + '<span class="afp-play">' + PLAY + '</span>' + VBADGE;
+            return '<div class="' + cls + '"' + gv.slice(0, -1) + '" data-src="' + esc(vsrc) + '" data-poster="' + esc(poster) + '" onclick="_openFanPost(' + idx + ')">' + inner + multi + counts(p) + '</div>';
+        } else if (kind === 'audio') {
+            var art = null;
+            for (var j = 0; j < items.length; j++) {
+                if (!items[j]) continue;
+                if (items[j].type === 'photo' && items[j].url) { art = items[j].url; break; }
+                if (!art && items[j].poster_url) art = items[j].poster_url;
+            }
+            if (!okUrl(art)) art = okUrl(av) ? av : null;
+            cls += ' afp-aud afp-grad';
+            var cap = text ? text.split('\n')[0] : 'Listen';
+            inner = (art ? '<img class="afp-img" src="' + esc(art) + '" alt="" loading="lazy">' : '')
+                + '<span class="afp-note">' + NOTE + '</span><span class="afp-cap">' + esc(cap) + '</span>' + ABADGE;
+        } else {
+            cls += ' afp-txt afp-grad' + (text.length <= 70 ? ' afp-short' : '');
+            var when = ''; try { when = p.created_at ? _fanTimeAgo(new Date(p.created_at)) : ''; } catch (e) {}
+            var shown = text.length > 220 ? text.slice(0, 220) + '…' : text;
+            inner = '<span class="afp-q">“</span><p>' + esc(shown || 'New post') + '</p><small>' + esc(when) + '</small>';
+        }
+        return '<div class="' + cls + '"' + gv + ' onclick="_openFanPost(' + idx + ')">' + inner + multi + counts(p) + '</div>';
+    };
+
+    // Video tiles: use the stored cover only when it is not black; otherwise grab a
+    // bright frame from the clip itself. Anything that fails keeps the coloured tile.
+    var cache = {};
+    function lumaOf(src) {
+        try {
+            var c = document.createElement('canvas'); c.width = 24; c.height = 24;
+            var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, 24, 24);
+            var d = x.getImageData(0, 0, 24, 24).data, s = 0;
+            for (var i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+            return s / (d.length / 4);
+        } catch (e) { return -1; }
+    }
+    function posterLuma(url) {
+        return new Promise(function (res) {
+            var im = new Image(); im.crossOrigin = 'anonymous';
+            var t = setTimeout(function () { res(-1); }, 6000);
+            im.onload = function () { clearTimeout(t); res(lumaOf(im)); };
+            im.onerror = function () { clearTimeout(t); res(-1); };
+            im.src = url;
+        });
+    }
+    function grabFrame(url) {
+        return new Promise(function (res) {
+            var vd = document.createElement('video'), done = false, tries = [], best = null, bestL = -1;
+            vd.crossOrigin = 'anonymous'; vd.muted = true; vd.playsInline = true; vd.preload = 'auto';
+            function finish(r) { if (done) return; done = true; clearTimeout(t); try { vd.removeAttribute('src'); vd.load(); } catch (e) {} res(r); }
+            var t = setTimeout(function () { finish(best); }, 9000);
+            function shot() {
+                try {
+                    var w = vd.videoWidth || 320, h = vd.videoHeight || 320, sc = Math.min(1, 480 / Math.max(w, h));
+                    var c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+                    c.getContext('2d').drawImage(vd, 0, 0, c.width, c.height);
+                    var L = lumaOf(c);
+                    if (L < 0) return finish(null);
+                    if (L > bestL) { bestL = L; best = L >= 12 ? c.toDataURL('image/jpeg', 0.8) : best; }
+                    if (L >= 30) return finish(best);
+                } catch (e) { return finish(null); }
+                next();
+            }
+            function next() { if (!tries.length) return finish(best); vd.currentTime = tries.shift(); }
+            vd.onloadedmetadata = function () {
+                var dur = isFinite(vd.duration) && vd.duration > 0 ? vd.duration : 10;
+                tries = [1, 2, 4, dur * 0.15, dur * 0.3, dur * 0.5].filter(function (x, i, a) { return x < dur - 0.05 && a.indexOf(x) === i; });
+                if (!tries.length) tries = [0];
+                next();
+            };
+            vd.onseeked = shot;
+            vd.onerror = function () { finish(null); };
+            vd.src = url;
+        });
+    }
+    function setCover(tile, url) {
+        var im = tile.querySelector('.afp-img');
+        if (!im) { im = document.createElement('img'); im.className = 'afp-img'; im.alt = ''; tile.insertBefore(im, tile.firstChild); }
+        im.src = url; tile.classList.add('has-cover');
+    }
+    window.aiadSmartCovers = function (root) {
+        var tiles = Array.prototype.slice.call((root || document).querySelectorAll('.afp-vid')).slice(0, 30);
+        (async function () {
+            for (var i = 0; i < tiles.length; i++) {
+                var tile = tiles[i], src = tile.getAttribute('data-src'), poster = tile.getAttribute('data-poster');
+                if (!tile.isConnected) continue;
+                var key = src || poster;
+                if (key && cache[key] !== undefined) { if (cache[key]) setCover(tile, cache[key]); else { var o = tile.querySelector('.afp-img'); if (o) o.remove(); tile.classList.remove('has-cover'); } continue; }
+                var L = -1;
+                if (poster) {
+                    L = await posterLuma(poster);
+                    // L < 0 means the picture could not be measured: keep it rather than guess.
+                    if (L >= 30 || L < 0) { cache[key] = poster; continue; }
+                }
+                var url = src ? await grabFrame(src) : null;
+                if (!url && poster && L >= 12) url = poster;
+                cache[key] = url || null;
+                if (!tile.isConnected) continue;
+                if (url) setCover(tile, url);
+                else { var old = tile.querySelector('.afp-img'); if (old) old.remove(); tile.classList.remove('has-cover'); }
+            }
+        })();
+    };
+})();
+</script>
 <script id="aiad-posts-profile-js">
 (function () {
     function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -50656,6 +51036,18 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
 .crew-face-sm{width:40px;height:40px}.crew-face-sm b{font-size:1rem}
 .crew-face-md{width:52px;height:52px}.crew-face-md b{font-size:1.3rem}
 .crew-face-lg{width:100%;height:100%;border-radius:22px}.crew-face-lg b{font-size:3rem}
+.crew-lex{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:20px;width:100%;padding:14px 24px 14px 14px;border-radius:24px;
+  background:radial-gradient(120% 160% at 0% 50%,color-mix(in srgb,var(--crew) 22%,transparent),transparent 62%),rgba(255,255,255,.03);
+  border:1px solid color-mix(in srgb,var(--crew) 34%,transparent);transition:transform .15s ease,box-shadow .15s ease}
+.crew-lex:hover{transform:translateY(-3px);box-shadow:0 14px 40px color-mix(in srgb,var(--crew) 26%,transparent)}
+.crew-lex .crew-lex-face{width:104px;height:104px;border-radius:20px;flex-shrink:0}
+.crew-lex .crew-lex-face b{font-size:1.6rem}
+.crew-lex-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;text-align:left}
+.crew-lex-name{font-weight:800;font-size:1.25rem;color:var(--text-primary,#fff)}
+.crew-lex-name em{font-style:normal;font-weight:600;font-size:.78rem;color:var(--crew);margin-left:6px}
+.crew-lex-line{font-size:.88rem;color:var(--text-muted);line-height:1.35}
+#artistAgentsView .crew-lex .crew-talk,.crew-lex .crew-talk{flex-shrink:0;align-self:center;margin-top:0}
+@media (max-width:600px){.crew-lex{gap:12px;padding:10px 12px 10px 10px}.crew-lex .crew-lex-face{width:72px;height:72px;border-radius:16px}.crew-lex-name{font-size:1.05rem}.crew-lex-line{font-size:.8rem}.crew-lex .crew-talk{display:none}}
 
 #artistAgentsView .specialized-agent-card[data-crew]{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:12px !important;
   padding:12px 12px 16px !important;border-radius:24px !important;text-align:left !important;
@@ -50735,7 +51127,11 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
     strategy_team:    { name: 'Compass', role: 'Career strategy',     hex: '#FF5C9E', img: 'compass',
       line: 'Plays the long game with you.',
       hello: "Compass here. Where do you want to be in three years? Let's map the way.",
-      voice: 'a wise mentor. Big picture, calm and steady, asks the one question that matters.' }
+      voice: 'a wise mentor. Big picture, calm and steady, asks the one question that matters.' },
+    contract_review:  { name: 'Lex',     role: 'Contract review',     hex: '#8FA8FF', img: 'lex',
+      line: "Reads every line of the fine print so you don't sign blind.",
+      hello: "Lex here. Paste the contract, or the clause that worries you, and I'll walk you through it in plain words.",
+      voice: 'a calm, sharp entertainment lawyer. Plain-spoken, thorough, points out what to push back on, and notes once, briefly, that this is not legal advice.' }
   };
   window.aiadCrew = CREW;
   var IMG = function (c) { return '/assets/agents/' + c.img + '.webp'; };
@@ -50830,8 +51226,24 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
     }).observe(t, { childList: true });
   }
 
+  // The contract button below the grid: Lex, the crew's lawyer, who floats across every stage.
+  function dressContract() {
+    var c = CREW.contract_review;
+    document.querySelectorAll('button[onclick*="openStageAgent(\'contract_review\')"]:not([data-crew])').forEach(function (b) {
+      b.setAttribute('data-crew', 'contract_review');
+      b.className = 'crew-lex';
+      b.removeAttribute('style');
+      b.style.setProperty('--crew', c.hex);
+      b.innerHTML = face(c, 'crew-lex-face')
+        + '<span class="crew-lex-meta"><span class="crew-lex-name">' + esc(c.name) + ' <em>' + esc(c.role) + '</em></span>'
+        + '<span class="crew-lex-line">' + esc(c.line) + '</span></span>'
+        + '<span class="crew-talk">Talk to ' + esc(c.name) + '</span>';
+    });
+  }
+
   function boot() {
     dressCards();
+    dressContract();
     watchThread();
     var grid = document.getElementById('aiadStageGrid');
     if (grid && !grid.__crewObs) { grid.__crewObs = true; new MutationObserver(dressCards).observe(grid, { childList: true }); }
