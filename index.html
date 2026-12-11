@@ -4211,16 +4211,25 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <div style="padding:40px;text-align:center;color:var(--text-muted);font-size:0.875rem;">Loading&hellip;</div>
                     </div>
                     </div> <!-- /main -->
-                    <div class="studio-agent-col" id="planAiadPanel" style="position:sticky;top:24px;">
-                        <div class="studio-agent-header">
-                            <div class="studio-agent-dot"></div>
-                            <span class="studio-agent-name">AIAD &middot; Planning</span>
-                        </div>
+                    <div class="studio-agent-col crew-adv" id="planAiadPanel" style="position:sticky;top:24px;--crew:#FF7AB8">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/press.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Press</span><small>Your release advisor</small></div>
+                </div>
+                <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
+                    <div class="aiad-obs-item"><p>Set your release date 4 to 6 weeks out so stores and playlists have time to plan around it.</p></div>
+                    <div class="aiad-obs-item"><p>Singles about 4 to 6 weeks apart keep people listening between drops.</p></div>
+                    <div class="aiad-obs-item"><p>Have your release-week posts ready before the song comes out.</p></div>
+                </div>
+                <div class="studio-agent-chips">
+                    <div class="studio-agent-chips-label">Quick prompts</div>
+                    <button class="studio-agent-chip" onclick="studioAgentChip('plan',this)">Plan my next release</button><button class="studio-agent-chip" onclick="studioAgentChip('plan',this)">Build a release timeline</button><button class="studio-agent-chip" onclick="studioAgentChip('plan',this)">When should I drop next?</button><button class="studio-agent-chip" onclick="studioAgentChip('plan',this)">What to do release week</button>
+                </div>
                         <div class="studio-agent-messages" id="planAgentMsgs">
                             <div class="studio-agent-msg agent">Ask me about sequencing a release, or what to line up next.</div>
                         </div>
                         <div class="studio-agent-input-row">
-                            <textarea class="studio-agent-input" id="planAgentInput" placeholder="Ask about planning your next release..." rows="1"
+                            <textarea class="studio-agent-input" id="planAgentInput" placeholder="Ask Press about planning your next release..." rows="1"
                                 onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('plan');}"></textarea>
                             <button class="studio-agent-send" onclick="studioAgentSend('plan')">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -4254,10 +4263,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="projectsAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Project Advisor</span>
+            <div class="studio-agent-col crew-adv" id="projectsAiadPanel" style="position:sticky;top:24px;--crew:#FF5C9E">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/compass.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Compass</span><small>Your career advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Projects with defined milestones tend to actually reach release.</p></div>
@@ -4272,7 +4281,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about project advisor.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="projectsAgentInput" placeholder="Ask about project planning, timelines..." rows="1"
+                    <textarea class="studio-agent-input" id="projectsAgentInput" placeholder="Ask Compass about project planning, timelines..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('projects');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('projects')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -4539,10 +4548,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div><!-- /an-two -->
 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="analyticsAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">Ask AIAD</span>
+            <div class="studio-agent-col crew-adv" id="analyticsAiadPanel" style="position:sticky;top:24px;--crew:#19E3C0">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/scout.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Scout</span><small>Your numbers advisor</small></div>
                 </div>
                 <div class="studio-agent-chips">
                     <button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">What metrics matter most</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">How to read save rate</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">Improve stream-to-follow ratio</button><button class="studio-agent-chip" onclick="studioAgentChip('analytics',this)">Understand my audience</button>
@@ -4551,7 +4560,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about your numbers.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="analyticsAgentInput" placeholder="Ask about your numbers..." rows="1"
+                    <textarea class="studio-agent-input" id="analyticsAgentInput" placeholder="Ask Scout about your numbers..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('analytics');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('analytics')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -4811,10 +4820,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="supportersAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Supporter Insights</span>
+            <div class="studio-agent-col crew-adv" id="supportersAiadPanel" style="position:sticky;top:24px;--crew:#4FC9FF">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/mile.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Mile</span><small>Your fans advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Long-term supporters engage more with behind-the-scenes content than finished releases.</p></div>
@@ -4829,7 +4838,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about supporter insights.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="supportersAgentInput" placeholder="Ask about supporters, retention, tiers..." rows="1"
+                    <textarea class="studio-agent-input" id="supportersAgentInput" placeholder="Ask Mile about supporters, retention, tiers..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('supporters');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('supporters')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5125,10 +5134,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="scheduleAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Release Strategy</span>
+            <div class="studio-agent-col crew-adv" id="scheduleAiadPanel" style="position:sticky;top:24px;--crew:#FF7AB8">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/press.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Press</span><small>Your release advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Shorter focused sessions tend to beat marathon ones for creative output.</p></div>
@@ -5143,7 +5152,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about release strategy.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="scheduleAgentInput" placeholder="Ask about your schedule, sessions, deadlines..." rows="1"
+                    <textarea class="studio-agent-input" id="scheduleAgentInput" placeholder="Ask Press about your schedule, sessions, deadlines..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('schedule');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('schedule')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5184,10 +5193,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="collaboratorsAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Collab Advisor</span>
+            <div class="studio-agent-col crew-adv" id="collaboratorsAiadPanel" style="position:sticky;top:24px;--crew:#9B5CFF">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/vault.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Vault</span><small>Your splits and credits advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Clear upfront agreements prevent most collaboration disputes.</p></div>
@@ -5202,7 +5211,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about collab advisor.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="collaboratorsAgentInput" placeholder="Ask about collaborations, credits, workflow..." rows="1"
+                    <textarea class="studio-agent-input" id="collaboratorsAgentInput" placeholder="Ask Vault about collaborations, credits, workflow..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('collaborators');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('collaborators')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5383,10 +5392,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>  <!-- /main col -->
                     
             <!-- Studio Agent -->
-            <div class="studio-agent-col" id="musicProdAgent">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Beat Advisor</span>
+            <div class="studio-agent-col crew-adv" id="musicProdAgent" style="--crew:#19E3C0">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/scout.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Scout</span><small>Your A&R</small></div>
                 </div>
                 <div class="studio-agent-chips">
                     <div class="studio-agent-chips-label">Quick prompts</div>
@@ -5399,7 +5408,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about beat advisor — ideas, direction, feedback, or what's working in the industry right now.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="musicProdAgentInput" placeholder="Ask about beats, BPM, vibes, sounds..." rows="1"
+                    <textarea class="studio-agent-input" id="musicProdAgentInput" placeholder="Ask Scout about beats, BPM, vibes, sounds..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('musicProd');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('musicProd')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5468,10 +5477,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>  <!-- /main col -->
                     
             <!-- Studio Agent -->
-            <div class="studio-agent-col" id="songwritingAgent">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Songwriting Coach</span>
+            <div class="studio-agent-col crew-adv" id="songwritingAgent" style="--crew:#FF4FD8">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/forge.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Forge</span><small>Your creative director</small></div>
                 </div>
                 <div class="studio-agent-chips">
                     <div class="studio-agent-chips-label">Quick prompts</div>
@@ -5481,7 +5490,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about songwriting coach — ideas, direction, feedback, or what's working in the industry right now.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="songwritingAgentInput" placeholder="Ask about topics, titles, lyrics..." rows="1"
+                    <textarea class="studio-agent-input" id="songwritingAgentInput" placeholder="Ask Forge about topics, titles, lyrics..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('songwriting');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('songwriting')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5571,10 +5580,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>  <!-- /main col -->
                     
             <!-- Studio Agent -->
-            <div class="studio-agent-col" id="mixMediaAgent">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Visual Director</span>
+            <div class="studio-agent-col crew-adv" id="mixMediaAgent" style="--crew:#FF4FD8">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/forge.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Forge</span><small>Your visual director</small></div>
                 </div>
                 <div class="studio-agent-chips">
                     <div class="studio-agent-chips-label">Quick prompts</div>
@@ -5587,7 +5596,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about visual director — ideas, direction, feedback, or what's working in the industry right now.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="mixMediaAgentInput" placeholder="Ask about visual direction, aesthetics..." rows="1"
+                    <textarea class="studio-agent-input" id="mixMediaAgentInput" placeholder="Ask Forge about visual direction, aesthetics..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('mixMedia');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('mixMedia')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -5835,11 +5844,11 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                      </div>  <!-- /main col -->
 
                      <!-- Merch Agent -->
-                     <div class="studio-agent-col" id="merchAgent">
-                         <div class="studio-agent-header">
-                             <div class="studio-agent-dot"></div>
-                             <span class="studio-agent-name">AIAD · Merch Strategist</span>
-                         </div>
+                     <div class="studio-agent-col crew-adv" id="merchAgent" style="--crew:#D9A3FF">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/bridge.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Bridge</span><small>Your brand advisor</small></div>
+                </div>
                          <div class="studio-agent-chips">
                              <div class="studio-agent-chips-label">Quick prompts</div>
                              <button id="merchPromptRefresh" type="button" title="Show different prompts"
@@ -5851,7 +5860,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                              <div class="studio-agent-msg agent">Ask me anything about merch — products, pricing, drop strategy, or what fans actually buy.</div>
                          </div>
                          <div class="studio-agent-input-row">
-                             <textarea class="studio-agent-input" id="merchAgentInput" placeholder="Ask about merch ideas, pricing, drops..." rows="1"
+                             <textarea class="studio-agent-input" id="merchAgentInput" placeholder="Ask Bridge about merch ideas, pricing, drops..." rows="1"
                                  onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('merch');}"></textarea>
                              <button class="studio-agent-send" onclick="studioAgentSend('merch')">
                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -6499,10 +6508,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
 
                 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="inboxAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Communication Coach</span>
+            <div class="studio-agent-col crew-adv" id="inboxAiadPanel" style="position:sticky;top:24px;--crew:#D9A3FF">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/bridge.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Bridge</span><small>Your outreach advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Fans who get a personal response tend to stay supporters longer.</p></div>
@@ -6517,7 +6526,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about communication coach.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="inboxAgentInput" placeholder="Ask about fan communication..." rows="1"
+                    <textarea class="studio-agent-input" id="inboxAgentInput" placeholder="Ask Bridge about fan communication..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('inbox');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('inbox')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -6670,10 +6679,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="milestonesAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Goal Coach</span>
+            <div class="studio-agent-col crew-adv" id="milestonesAiadPanel" style="position:sticky;top:24px;--crew:#FF5C9E">
+                <div class="studio-agent-header crew-adv-head">
+                    <img class="crew-adv-img" src="/assets/agents/compass.webp" alt="">
+                    <div class="crew-adv-titles"><span class="studio-agent-name">Compass</span><small>Your goals advisor</small></div>
                 </div>
                 <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
                     <div class="aiad-obs-item"><p>Writing a goal down makes it likelier to happen.</p></div>
@@ -6688,7 +6697,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     <div class="studio-agent-msg agent">Ask me anything about goal coach.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="milestonesAgentInput" placeholder="Ask about goals, milestones, progress..." rows="1"
+                    <textarea class="studio-agent-input" id="milestonesAgentInput" placeholder="Ask Compass about goals, milestones, progress..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('milestones');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('milestones')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -50656,6 +50665,193 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   #fanArtistTabs{justify-content:center}
 }
 </style>
+<style id="aiad-crew-advisors">
+/* Each artist page gets its crew member as advisor, like Count on Money (H, Dec 11 2026). */
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv{display:flex !important;flex-direction:column !important;border-radius:22px !important;border:1px solid rgba(255,255,255,.09) !important;background:radial-gradient(90% 60% at 0% 0%,color-mix(in srgb,var(--crew) 16%,transparent),transparent 62%),radial-gradient(80% 60% at 100% 100%,rgba(123,47,247,.10),transparent 60%),#0c0c14 !important;box-shadow:0 18px 50px rgba(0,0,0,.35) !important;overflow:hidden !important;padding:0 !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .crew-adv-head{order:0;display:flex !important;align-items:center !important;gap:12px !important;padding:16px !important;border:0 !important;border-bottom:1px solid rgba(255,255,255,.07) !important;background:linear-gradient(90deg,color-mix(in srgb,var(--crew) 16%,transparent),transparent) !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .crew-adv-img{width:44px;height:44px;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 2px color-mix(in srgb,var(--crew) 70%,transparent)}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .crew-adv-titles{display:flex;flex-direction:column;min-width:0}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .crew-adv-titles .studio-agent-name{font-size:1rem !important;font-weight:800 !important;letter-spacing:-.01em !important;text-transform:none !important;color:#fff !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .crew-adv-titles small{font-size:.76rem;color:rgba(255,255,255,.62)}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv > div[style*="padding:11px 13px"]{order:1;display:flex !important;flex-direction:column;gap:8px;padding:14px 14px 4px !important;border:0 !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .aiad-obs-item{margin:0 !important;padding:10px 12px !important;border-radius:14px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.07) !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .aiad-obs-item p{margin:0 !important;font-size:.78rem !important;line-height:1.45 !important;color:rgba(255,255,255,.78) !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-messages{order:2;border:0 !important;padding:8px 14px !important;min-height:0 !important;max-height:340px;gap:8px !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-messages:has(> .studio-agent-msg.agent:only-child){display:none !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-msg.agent{align-self:flex-start;max-width:92%;background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:16px 16px 16px 4px !important;color:rgba(255,255,255,.86) !important;padding:9px 12px !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips{order:3;display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;gap:6px !important;padding:12px 14px 2px !important;border:0 !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips:not(:has(.studio-agent-chip)){display:none !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips{align-content:flex-start}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-input::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips-label{display:none !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chip{margin:0 !important;width:auto !important;flex:0 0 auto !important;white-space:nowrap;border-radius:999px !important;padding:7px 12px !important;font-size:.76rem !important;line-height:1.2 !important;background:rgba(255,255,255,.04) !important;border:1px solid color-mix(in srgb,var(--crew) 45%,transparent) !important;color:#fff !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chip:hover{background:color-mix(in srgb,var(--crew) 14%,transparent) !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-input-row{order:4;display:flex !important;align-items:center !important;gap:8px !important;margin:12px 12px 14px !important;padding:5px 5px 5px 14px !important;border-radius:24px !important;background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.12) !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-input{flex:1;min-width:0;background:transparent !important;border:0 !important;outline:none !important;box-shadow:none !important;padding:8px 0 !important;min-height:0 !important;height:auto;resize:none !important;font-size:.88rem !important;line-height:1.35 !important;color:#fff !important}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-send{width:36px !important;height:36px !important;min-width:36px !important;max-width:36px !important;min-height:36px !important;max-height:36px !important;padding:0 !important;align-self:center !important;display:flex !important;align-items:center !important;justify-content:center !important;border-radius:999px !important;border:0 !important;background:linear-gradient(135deg,#FF00FF,#7B2FF7,#00D4FF) !important;color:#fff !important;box-shadow:0 6px 18px rgba(123,47,247,.4) !important;flex-shrink:0}
+body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-send svg{width:16px;height:16px;stroke:#fff !important}
+@media (max-width:600px){
+  body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px !important}
+  body:not(.streaming-theme) #artistDashboard .studio-agent-col.crew-adv .studio-agent-chips::-webkit-scrollbar{display:none}
+}
+</style>
+<style id="aiad-pages-v2">
+/* Page redesign v2 (Dec 11 2026, H: "redesign every other pages"): same look as Money. */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x){font-family:var(--font-body)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-header,.inbox-page-header,.milestones-page-header){display:flex !important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px;margin:0 0 22px !important;padding:0 !important;border:0 !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-header,.inbox-page-header,.milestones-page-header) > div:first-child:not([style]){min-width:0;flex:1 1 320px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-title,.inbox-page-title,.milestones-page-title){font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 8px !important;line-height:1.2 !important;-webkit-text-fill-color:currentColor !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-subtitle,.inbox-page-subtitle,.milestones-page-subtitle){-webkit-text-fill-color:#fff !important;background:none !important;font-size:clamp(1.35rem,3.2vw,1.7rem) !important;font-weight:600 !important;letter-spacing:-.025em !important;line-height:1.2 !important;color:#fff !important;margin:0 !important;max-width:640px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .primary-btn{display:inline-flex !important;align-items:center;gap:8px;min-height:40px;padding:0 18px !important;border-radius:999px !important;border:0 !important;font-family:inherit;font-size:.84rem !important;font-weight:600 !important;color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 8px 22px rgba(123,47,247,.35) !important;white-space:nowrap}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .primary-btn[style*="transparent"]{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.14) !important;box-shadow:none !important;color:rgba(255,255,255,.85) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .primary-btn svg{width:15px;height:15px}
+/* pill tab groups */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-filters,.projects-filters,.inbox-filters),body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs{display:inline-flex !important;flex-wrap:nowrap;gap:4px;padding:4px !important;margin:0 0 18px !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:999px !important;background:rgba(255,255,255,.03) !important;max-width:100%;overflow-x:auto;scrollbar-width:none}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-filters,.projects-filters,.inbox-filters)::-webkit-scrollbar{display:none}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-filter,.filter-btn,.inbox-filter),body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs > .agent-tab{border:0 !important;border-radius:999px !important;padding:8px 16px !important;margin:0 !important;font-family:inherit;font-size:.82rem !important;font-weight:600 !important;color:rgba(255,255,255,.6) !important;background:none !important;white-space:nowrap;flex:0 0 auto}
+body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs > .agent-tab::after{display:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-filter,.filter-btn,.inbox-filter).active,body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs > .agent-tab.active{color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.35)}
+/* search fields */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-search{position:relative;margin:0 0 6px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-search-input,#collaboratorSearch){width:100%;box-sizing:border-box;min-height:44px;border-radius:999px !important;border:1px solid rgba(255,255,255,.12) !important;background:rgba(255,255,255,.04) !important;color:#fff !important;font-size:.88rem !important;outline:none}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-search-input{padding:10px 18px 10px 42px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) #collaboratorSearch{padding:10px 18px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:rgba(255,255,255,.45)}
+/* hero + hairline stats (Supporters) */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-overview{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;gap:0 20px;margin:0 0 8px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card{background:none !important;border:0 !important;border-top:1px solid rgba(255,255,255,.1) !important;border-radius:0 !important;padding:16px 0 14px !important;box-shadow:none !important;min-width:0}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card::before,body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card::after{display:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child{grid-column:1 / -1;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08) !important;border-radius:24px !important;padding:26px 28px 24px !important;margin:0 0 10px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(70% 90% at 12% 0%,rgba(255,0,255,.38),transparent 60%),radial-gradient(70% 90% at 95% 100%,rgba(0,212,255,.30),transparent 60%),linear-gradient(135deg,rgba(123,47,247,.18),rgba(12,12,20,0)),#0c0c14 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-label{font-size:.82rem !important;font-weight:400 !important;letter-spacing:0 !important;text-transform:none !important;color:var(--text-secondary) !important;order:2;margin-top:6px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card{display:flex;flex-direction:column}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-value{font-size:1.75rem !important;font-weight:600 !important;letter-spacing:-.02em;line-height:1 !important;color:#fff !important;order:1;font-variant-numeric:tabular-nums;-webkit-text-fill-color:#fff !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-detail{font-size:.62rem !important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted) !important;order:3;margin-top:6px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-trend{display:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child .community-stat-label{order:0;margin:0 0 8px;font-size:.92rem !important;color:rgba(255,255,255,.82) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child .community-stat-value{font-size:clamp(3.4rem,12vw,5rem) !important;font-weight:700 !important;letter-spacing:-.04em;line-height:.95 !important;margin:0 0 10px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child .community-stat-detail{color:var(--teal-light,#00D4FF) !important;margin:0}
+/* sections */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-section,.communication-panel,.perks-reference,.upcoming-events,.milestone-category-section){background:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;margin:34px 0 0 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-section-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 12px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-section-header .supporter-filters{margin:0 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-section-title,.communication-title,.perks-title,.section-title,.milestone-category-name){font-size:1.2rem !important;font-weight:600 !important;letter-spacing:-.02em !important;color:var(--text-primary) !important;margin:0 0 10px !important;text-transform:none !important;padding:0 !important;border:0 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-section-title,.communication-title,.perks-title,.section-title)::before{display:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .perks-subtitle{font-size:.8rem !important;color:var(--text-muted) !important;margin:-4px 0 12px !important}
+/* hairline rows */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-card,.perk-item,.milestone-row,.message-item,#planTimeline .event-card,#scheduleEventsList .event-card){display:flex !important;align-items:center;gap:14px;padding:14px 2px !important;margin:0 !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;background:none !important;box-shadow:none !important;transform:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-list,.perks-list,.milestones-list,.message-list,#planTimeline > div,#scheduleEventsList){display:flex !important;flex-direction:column !important;gap:0 !important;border-bottom:1px solid rgba(255,255,255,.08)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-list,.message-list,#planTimeline > div,#scheduleEventsList):not(:has(.supporter-card,.message-item,.event-card)){border-bottom:0}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-card,.message-item,.milestone-row,#planTimeline .event-card):hover{background:rgba(255,255,255,.025) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-card > div:first-child,body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .message-avatar{width:42px !important;height:42px !important;border-radius:14px !important;flex-shrink:0;background:linear-gradient(135deg,rgba(255,0,255,.55),rgba(0,212,255,.45)) !important;color:#fff !important;font-weight:700}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-info,body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .message-content{flex:1;min-width:0}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-name,.message-sender,.milestone-title,.event-title,.perk-tier-name){font-size:.92rem !important;font-weight:500 !important;color:var(--text-primary) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-meta,.message-preview,.milestone-description,.perk-utilization){font-size:.78rem !important;color:var(--text-muted) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-meta{display:flex;gap:8px;flex-wrap:wrap}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .supporter-meta-item + .supporter-meta-item::before{content:"·";margin-right:8px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-tier,.perk-tier-price,.event-type){display:inline-block;padding:3px 10px !important;border-radius:999px !important;font-size:.72rem !important;font-weight:700 !important;color:#fff !important;background:linear-gradient(90deg,rgba(255,0,255,.55),rgba(0,212,255,.45)) !important;border:0 !important;text-transform:none !important;letter-spacing:0 !important;white-space:nowrap}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .perk-item{justify-content:space-between}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .perk-item > div{display:flex;align-items:center;gap:10px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .perk-tier-price{background:rgba(255,255,255,.06) !important;color:rgba(255,255,255,.8) !important;font-weight:600 !important}
+/* buttons in sections */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .communication-options{display:flex !important;flex-wrap:wrap;gap:8px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .communication-btn{display:inline-flex !important;align-items:center;gap:8px;min-height:40px;padding:0 16px !important;border-radius:999px !important;border:1px solid rgba(255,255,255,.14) !important;background:rgba(255,255,255,.04) !important;color:rgba(255,255,255,.88) !important;font-family:inherit;font-size:.84rem !important;font-weight:600 !important;width:auto !important;flex:0 0 auto}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .communication-btn:first-child{border:0 !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;color:#fff !important;box-shadow:0 8px 22px rgba(123,47,247,.35)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .communication-btn svg{width:15px;height:15px}
+/* event rows (Plan, Schedule) */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .event-date-badge{width:52px !important;height:56px !important;flex-shrink:0;border-radius:16px !important;display:flex !important;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,0,255,.35),rgba(0,212,255,.25)) !important;border:1px solid rgba(255,255,255,.1) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .event-day{font-size:1.25rem !important;font-weight:700 !important;color:#fff !important;line-height:1 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .event-month{font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .event-content{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .event-type{font-size:.64rem !important;padding:2px 9px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .project-card-progress{width:100%;max-width:280px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .progress-bar{height:6px !important;border-radius:999px !important;background:rgba(255,255,255,.08) !important;overflow:hidden}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .progress-fill{border-radius:999px !important;background:linear-gradient(90deg,#FF00FF,#00D4FF) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .progress-label{font-size:.72rem !important;color:var(--text-muted) !important}
+/* cards (Collaborators, Projects) */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.collaborators-grid,.projects-grid){display:grid !important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr)) !important;gap:14px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.collaborator-card,.project-card){border-radius:22px !important;border:1px solid rgba(255,255,255,.09) !important;background:radial-gradient(80% 70% at 0% 0%,rgba(255,0,255,.12),transparent 60%),radial-gradient(80% 70% at 100% 100%,rgba(0,212,255,.10),transparent 60%),#0c0c14 !important;padding:18px !important;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .collaborator-card :is(img,div[style*="border-radius:50%"]){border-radius:14px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .artist-action-btn{min-height:38px;border-radius:999px !important;font-family:inherit;font-size:.8rem !important;font-weight:600 !important;border:1px solid rgba(255,255,255,.14) !important;background:rgba(255,255,255,.04) !important;color:#fff !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .artist-action-btn.primary{border:0 !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .project-card.add-project{border-style:dashed !important;border-color:rgba(255,255,255,.16) !important;background:none !important;box-shadow:none}
+/* Inbox note */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .inbox-philosophy{display:flex;gap:12px;align-items:flex-start;border-radius:18px !important;border:1px solid rgba(255,255,255,.08) !important;background:linear-gradient(90deg,rgba(255,0,255,.08),rgba(0,212,255,.06)) !important;padding:14px 16px !important;margin:0 0 20px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .inbox-philosophy-icon{color:#00D4FF !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .inbox-philosophy-text{font-size:.84rem !important;line-height:1.5;color:rgba(255,255,255,.78) !important}
+/* Milestones */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(70% 90% at 12% 0%,rgba(255,0,255,.38),transparent 60%),radial-gradient(70% 90% at 95% 100%,rgba(0,212,255,.30),transparent 60%),linear-gradient(135deg,rgba(123,47,247,.18),rgba(12,12,20,0)),#0c0c14;padding:26px 28px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-hero-label{font-size:.92rem;color:rgba(255,255,255,.82)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-big{font-size:clamp(3.4rem,12vw,5rem);font-weight:700;letter-spacing:-.04em;line-height:.95;color:#fff;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-big small{font-size:.4em;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:-.01em;margin-left:6px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;max-width:420px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FF00FF,#00D4FF)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-category-header{display:flex !important;align-items:center;gap:10px;margin:0 0 6px !important;padding:0 !important;border:0 !important;background:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-category-header .milestone-category-name{margin:0 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-category-icon{width:32px !important;height:32px !important;border-radius:11px !important;display:flex !important;align-items:center;justify-content:center}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-category-icon svg{width:16px;height:16px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-row{cursor:pointer}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-checkbox{width:26px !important;height:26px !important;flex-shrink:0;border-radius:999px !important;border:1.5px solid rgba(255,255,255,.25) !important;background:none !important;display:flex !important;align-items:center;justify-content:center}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-checkbox svg{width:14px;height:14px;opacity:0;color:#fff}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-row.completed .milestone-checkbox{border:0 !important;background:linear-gradient(135deg,#FF00FF,#7B2FF7,#00D4FF) !important;box-shadow:0 4px 14px rgba(123,47,247,.4)}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-row.completed .milestone-checkbox svg{opacity:1}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-row.completed .milestone-title{color:#fff !important;text-decoration:none !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-info{flex:1;min-width:0}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .milestone-date-completed{font-size:.62rem !important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-light,#00D4FF) !important;white-space:nowrap}
+/* empty states */
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(#supporterList,#scheduleEventsList,#artistInboxList,#collaboratorsGrid) > div[style*="text-align:center"]{border:1px dashed rgba(255,255,255,.14) !important;border-radius:16px !important;padding:22px 18px !important;color:var(--text-secondary) !important;font-size:.85rem;margin-top:6px}
+
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.inbox-page-header,.milestones-page-header),body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .view-header:not(:has(>div)){display:block !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .view-header:not(:has(>div))>.primary-btn{margin-top:16px}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(#artistSystemInbox,#artistInboxList) div[style*="border-radius:14px;margin-bottom:12px"]{border-radius:18px !important;border:1px solid rgba(255,255,255,.08) !important;background:radial-gradient(80% 70% at 0% 0%,rgba(255,0,255,.10),transparent 60%),#0c0c14 !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(#artistSystemInbox,#artistInboxList) div[style*="solid var(--teal)"][style*="border-radius:14px"]{border-color:rgba(0,212,255,.45) !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(#artistSystemInbox,#artistInboxList) div[style*="border-radius:14px;margin-bottom:12px"]>img{border-radius:14px !important}
+body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .artist-action-btn{white-space:nowrap;padding:0 12px !important}
+/* advisor under the page on phone and narrow screens */
+@media (max-width:1000px){
+  body:not(.streaming-theme) #artistDashboard body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .studio-agent-col.crew-adv{position:static !important;margin-top:34px;order:1 !important}
+}
+@media (max-width:600px){
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .view-header>div{flex-basis:auto !important}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-overview{grid-template-columns:1fr 1fr !important;column-gap:18px !important}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child{grid-column:1/-1 !important}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:not(:first-child){grid-column:auto !important}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-header,.inbox-page-header,.milestones-page-header) .primary-btn{flex:1 1 auto;justify-content:center}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.view-header) > div[style*="display:flex"]{width:100%}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .community-stat-card:first-child{min-height:160px;padding:22px 20px 20px !important;border-radius:22px !important}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .pv2-hero{min-height:150px;padding:22px 20px 20px;border-radius:22px}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) :is(.supporter-filters,.projects-filters,.inbox-filters),body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs{display:flex !important;width:100%}
+  body:not(.streaming-theme) #artistDashboard #artistCollaboratorsView > .agent-tabs > .agent-tab{flex:1 !important;text-align:center}
+  body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .collaborators-grid,body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCollaboratorsView,#artistPlanView,#artistMilestonesView,#artistInboxView,#artistProjectsView,#artistScheduleView):not(#pv2x) .projects-grid{grid-template-columns:1fr !important}
+}
+
+</style>
+<script id="aiad-pages-v2-js">
+(function(){
+  function ms(){
+    var v=document.getElementById('artistMilestonesView'); if(!v) return;
+    var rows=v.querySelectorAll('.milestone-row'); if(!rows.length) return;
+    var done=v.querySelectorAll('.milestone-row.completed').length, all=rows.length;
+    var h=document.getElementById('pv2MsHero');
+    if(!h){
+      var head=v.querySelector('.milestones-page-header'); if(!head) return;
+      h=document.createElement('div'); h.className='pv2-hero'; h.id='pv2MsHero';
+      h.innerHTML='<div class="pv2-hero-label">Milestones reached</div><div class="pv2-big"><span id="pv2MsDone">0</span><small>of <span id="pv2MsAll">0</span></small></div><div class="pv2-bar"><i id="pv2MsBar"></i></div>';
+      head.insertAdjacentElement('afterend',h);
+    }
+    document.getElementById('pv2MsDone').textContent=done;
+    document.getElementById('pv2MsAll').textContent=all;
+    document.getElementById('pv2MsBar').style.width=Math.round(done/all*100)+'%';
+  }
+  function start(){
+    ms();
+    var v=document.getElementById('artistMilestonesView');
+    if(v&&window.MutationObserver) new MutationObserver(ms).observe(v,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+  window.aiadPv2Milestones=ms;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+
+</script>
 <style id="aiad-memory-panel">
 .agent-rail .aiad-mem{flex:0 0 auto;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(160deg,rgba(255,0,255,.08),rgba(0,212,255,.06)),rgba(12,12,20,.6);padding:10px 10px 8px;transition:box-shadow .3s}
 .aiad-mem.flash{animation:aiadMemFlash 1.2s ease}
