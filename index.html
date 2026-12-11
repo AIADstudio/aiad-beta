@@ -51150,6 +51150,39 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   window.aiadInboxRender = render;
 })();
 </script>
+<style id="aiad-bridge-motion">
+@keyframes bmBreathe{0%,100%{transform:translateY(0) scale(1.02) rotate(0deg)}25%{transform:translateY(-1.2%) scale(1.035) rotate(.7deg)}50%{transform:translateY(-.4%) scale(1.03) rotate(0deg)}75%{transform:translateY(-1%) scale(1.035) rotate(-.7deg)}}
+@keyframes bmBlink{0%,93%,100%{transform:scaleY(0)}95.5%,97%{transform:scaleY(1)}}
+html.aiad-bm .crew-face.bm>img,html.aiad-bm .crew-face.bm>.bm-eyes{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
+html.aiad-bm .crew-face.bm>.bm-eyes{position:absolute;inset:0;pointer-events:none;z-index:1}
+html.aiad-bm .bm-lid{position:absolute;top:38.3%;width:11.5%;height:5.6%;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;
+  background:linear-gradient(to bottom,#d49886 0,#c98a78 72%,#3a1c1f 86%,#3a1c1f 100%);animation:bmBlink 4.6s linear infinite}
+html.aiad-bm .bm-lid.l{left:35.4%}html.aiad-bm .bm-lid.r{left:53.5%}
+html.aiad-bm img.crew-adv-img[src$="bridge.webp"]{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
+@media (prefers-reduced-motion:reduce){html.aiad-bm .crew-face.bm>img,html.aiad-bm .crew-face.bm>.bm-eyes,html.aiad-bm .bm-lid,html.aiad-bm img.crew-adv-img{animation:none}}
+</style>
+<script id="aiad-bridge-motion-js">
+(function () {
+  'use strict';
+  // Bridge sample: gentle breathing, small head turn, blink. Preview only (?bm=1).
+  function on() { return /[?&]bm=1/.test(location.search); }
+  if (!on()) return;
+  document.documentElement.classList.add('aiad-bm');
+  function dress() {
+    document.querySelectorAll('.crew-face:not(.bm)').forEach(function (f) {
+      var img = f.querySelector('img');
+      if (!img || !/\/bridge\.webp$/.test(img.getAttribute('src') || '')) return;
+      f.classList.add('bm');
+      var e = document.createElement('span');
+      e.className = 'bm-eyes';
+      e.innerHTML = '<i class="bm-lid l"></i><i class="bm-lid r"></i>';
+      f.appendChild(e);
+    });
+  }
+  dress();
+  new MutationObserver(function () { dress(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 <style id="aiad-release-sheet">
 .lbx-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .lbx-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text-primary,#fff);font-size:.8rem;font-weight:500;cursor:pointer;font-family:inherit}
