@@ -42392,7 +42392,9 @@ window.AIAD_PROMPTS = [
         explain: explain,
         saveRights: saveRights,
         submit: submit, startAnother: startAnother, downloadSheet: downloadSheet,
-        openDoc: openDoc, showSpecs: showSpecs, hideSpecs: hideSpecs
+        openDoc: openDoc, showSpecs: showSpecs, hideSpecs: hideSpecs,
+        _rs: function () { return RS; }, _render: render, _minGoLive: minGoLive, _floor: releaseFloorCents,
+        _minTrack: MIN_TRACK_CENTS, _genres: GENRES, _langs: LANGUAGES, _dists: DISTRIBUTORS, _origins: ORIGINS
     };
 
     if (document.readyState === 'loading') {
@@ -51003,6 +51005,682 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
     var t = d.textContent; var c = t.replace(/\*\*|__|^#+\s*|\s#+\s|---+/g, ' ').replace(/[*]/g, '').replace(/\s{2,}/g, ' ').trim(); if (c !== t) d.textContent = c; }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+</script>
+<style id="aiad-press-guide">
+.pg-card{position:relative;margin:0 0 22px;border-radius:22px;border:1px solid rgba(255,122,184,.28);background:radial-gradient(120% 90% at 0% 0%,rgba(255,0,255,.10),transparent 55%),radial-gradient(120% 90% at 100% 100%,rgba(0,212,255,.08),transparent 55%),#0c0c14;color:#fff;font-family:Inter,-apple-system,sans-serif;overflow:hidden}
+.pg-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pg-av{width:44px;height:44px;border-radius:14px;object-fit:cover;border:1.5px solid #FF7AB8;flex:none;background:#1a1a22}
+.pg-titles{flex:1;min-width:0}
+.pg-name{font-weight:700;font-size:1rem;line-height:1.2}
+.pg-role{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:2px;line-height:1.35}
+.pg-off{background:transparent;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);border-radius:999px;padding:7px 12px;font-size:.74rem;cursor:pointer;white-space:nowrap;flex:none}
+.pg-off:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pg-log{display:flex;flex-direction:column;gap:9px;padding:16px 18px 6px;max-height:440px;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.pg-msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:.9rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.pg-bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:6px}
+.pg-me{align-self:flex-end;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF);border-bottom-right-radius:6px;font-weight:600}
+.pg-warn{border-color:rgba(255,180,80,.45);background:rgba(255,160,60,.08)}
+.pg-help{display:inline-block;margin-top:6px;font-size:.76rem;color:#7fe3ff;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pg-typing{align-self:flex-start;font-size:.8rem;color:rgba(255,255,255,.55);padding:4px 6px}
+.pg-zone{padding:10px 18px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-chip{background:rgba(255,255,255,.04);border:1px solid rgba(255,122,184,.45);color:#fff;border-radius:999px;padding:9px 15px;font-size:.86rem;cursor:pointer;line-height:1.25;text-align:left}
+.pg-chip:hover{background:rgba(255,122,184,.12)}
+.pg-chip small{display:block;font-size:.72rem;color:rgba(255,255,255,.55);margin-top:2px;font-weight:400}
+.pg-chip.pg-wide{border-radius:16px;width:100%}
+.pg-go{background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF);border:0;color:#fff;font-weight:700;border-radius:999px;padding:10px 18px;font-size:.88rem;cursor:pointer;box-shadow:0 6px 22px rgba(255,0,255,.25)}
+.pg-go[disabled]{opacity:.5;cursor:default}
+.pg-ghost{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);border-radius:999px;padding:9px 15px;font-size:.84rem;cursor:pointer}
+.pg-in{flex:1 1 220px;min-width:0;background:#08080e;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 14px;color:#fff;font-size:16px;font-family:inherit;outline:none}
+.pg-in:focus{border-color:#FF7AB8}
+textarea.pg-in{min-height:96px;resize:vertical;flex-basis:100%}
+select.pg-in{appearance:auto}
+.pg-sum{width:100%;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);padding:14px 16px}
+.pg-sum h4{margin:0 0 10px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+.pg-row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
+.pg-row:first-of-type{border-top:0}
+.pg-row span{color:rgba(255,255,255,.6)}
+.pg-row b{font-weight:600;text-align:right;word-break:break-word}
+.pg-decl{font-size:.78rem;color:rgba(255,255,255,.65);line-height:1.5;margin:12px 0 8px}
+.pg-check{display:flex;gap:9px;align-items:center;font-size:.86rem;margin:8px 0 12px;cursor:pointer}
+.pg-check input{width:18px;height:18px;accent-color:#FF00FF}
+.pg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pg-mini{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 14px;border-radius:999px;border:1px dashed rgba(255,122,184,.45);background:rgba(255,122,184,.05);color:#fff;font-size:.84rem;cursor:pointer;width:fit-content;max-width:100%}
+.pg-mini img{width:26px;height:26px;border-radius:9px;object-fit:cover}
+#aiadUpModal .pg-card{margin:0 0 4px;border-radius:18px}
+#aiadUpModal .pg-log{max-height:46vh}
+@media (max-width:600px){
+ .pg-head{padding:14px}
+ .pg-off{padding:6px 10px;font-size:.7rem}
+ .pg-log{padding:14px 14px 4px;max-height:52vh}
+ .pg-zone{padding:8px 14px 14px}
+ .pg-msg{max-width:92%;font-size:.88rem}
+ .pg-chip{padding:9px 13px}
+}
+
+</style>
+<script id="aiad-press-guide-js">
+(function () {
+  'use strict';
+  if (!/[?&]pu=1/.test(location.search)) return;
+  var OFF_KEY = 'aiadPressGuide';
+  var AV = '/assets/agents/press.webp';
+  function isOff() { try { return localStorage.getItem(OFF_KEY) === 'off'; } catch (e) { return false; } }
+  function setOff(v) { try { if (v) localStorage.setItem(OFF_KEY, 'off'); else localStorage.removeItem(OFF_KEY); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function $(id) { return document.getElementById(id); }
+  function Stop() { this.stopped = true; }
+
+  // ── The chat ────────────────────────────────────────────────────────────
+  function Chat(host, intro, onHide) {
+    var self = this;
+    self.dead = false;
+    host.innerHTML = '<div class="pg-card">' +
+      '<div class="pg-head"><img class="pg-av" src="' + AV + '" alt="">' +
+      '<div class="pg-titles"><div class="pg-name">Press is here to help</div>' +
+      '<div class="pg-role">' + esc(intro) + '</div></div>' +
+      '<button type="button" class="pg-off">I know what I’m doing, hide Press</button></div>' +
+      '<div class="pg-log"></div><div class="pg-zone"></div></div>';
+    self.log = host.querySelector('.pg-log');
+    self.zone = host.querySelector('.pg-zone');
+    host.querySelector('.pg-off').onclick = function () { self.kill(); onHide(); };
+  }
+  Chat.prototype.kill = function () { this.dead = true; if (this._reject) this._reject(new Stop()); };
+  Chat.prototype.scroll = function () { var l = this.log; setTimeout(function () { l.scrollTop = l.scrollHeight; }, 30); };
+  Chat.prototype.say = function (text, cls) {
+    if (this.dead) return;
+    var d = document.createElement('div');
+    d.className = 'pg-msg ' + (cls || 'pg-bot');
+    d.textContent = text;
+    this.log.appendChild(d);
+    this.scroll();
+    return d;
+  };
+  Chat.prototype.me = function (text) { return this.say(text, 'pg-me'); };
+  Chat.prototype.wait = function (text) {
+    this.zone.innerHTML = '<div class="pg-typing">' + esc(text || 'One sec…') + '</div>';
+  };
+  Chat.prototype.clear = function () { this.zone.innerHTML = ''; };
+  // q: { text, help, kind, choices:[{l,v,d}], ph, skip, check, accept, min, max, opts:[], pick:fn }
+  Chat.prototype.ask = function (q) {
+    var self = this;
+    if (self.dead) return Promise.reject(new Stop());
+    var b = self.say(q.text);
+    if (q.help) {
+      var h = document.createElement('span');
+      h.className = 'pg-help'; h.textContent = 'What does that mean?';
+      h.onclick = function () { h.remove(); self.say(q.help); };
+      b.appendChild(document.createElement('br')); b.appendChild(h);
+    }
+    return new Promise(function (resolve, reject) {
+      self._reject = reject;
+      var z = self.zone; z.innerHTML = '';
+      function done(v, label) {
+        self._reject = null;
+        z.innerHTML = '';
+        if (label != null && label !== '') self.me(label);
+        resolve(v);
+      }
+      function chip(c, wide) {
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'pg-chip' + (wide ? ' pg-wide' : '');
+        x.innerHTML = esc(c.l) + (c.d ? '<small>' + esc(c.d) + '</small>' : '');
+        x.onclick = function () { done(c.v, c.l); };
+        z.appendChild(x);
+      }
+      function skipBtn() {
+        if (!q.skip) return;
+        var s = document.createElement('button');
+        s.type = 'button'; s.className = 'pg-ghost'; s.textContent = q.skip;
+        s.onclick = function () { done('', q.skip); };
+        z.appendChild(s);
+      }
+      var k = q.kind || 'choice';
+      if (k === 'choice') {
+        var wide = (q.choices || []).some(function (c) { return c.d; });
+        (q.choices || []).forEach(function (c) { chip(c, wide); });
+      } else if (k === 'text' || k === 'area' || k === 'date' || k === 'select') {
+        var inp;
+        if (k === 'area') { inp = document.createElement('textarea'); }
+        else if (k === 'select') {
+          inp = document.createElement('select');
+          inp.innerHTML = '<option value="">Choose…</option>' + q.opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('');
+        } else { inp = document.createElement('input'); inp.type = k === 'date' ? 'date' : 'text'; }
+        inp.className = 'pg-in';
+        if (q.ph) inp.placeholder = q.ph;
+        if (q.val) inp.value = q.val;
+        if (q.min) inp.min = q.min;
+        if (q.max) inp.max = q.max;
+        (q.choices || []).forEach(function (c) { chip(c); });
+        z.appendChild(inp);
+        var go = document.createElement('button');
+        go.type = 'button'; go.className = 'pg-go'; go.textContent = k === 'select' ? 'OK' : 'Send';
+        function submit() {
+          var v = String(inp.value || '').trim();
+          if (!v) { inp.focus(); return; }
+          var err = q.check ? q.check(v) : '';
+          if (err) { self.say(err, 'pg-bot pg-warn'); return; }
+          var label = v;
+          if (k === 'date') { try { label = new Date(v + 'T12:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {} }
+          done(v, label);
+        }
+        go.onclick = submit;
+        if (k !== 'area') inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
+        z.appendChild(go);
+        skipBtn();
+        if (k !== 'select' && window.matchMedia && window.matchMedia('(pointer:fine)').matches) setTimeout(function () { inp.focus(); }, 60);
+      } else if (k === 'file') {
+        var f = document.createElement('button');
+        f.type = 'button'; f.className = 'pg-go'; f.textContent = q.btn || 'Choose file';
+        f.onclick = function () {
+          var input = q.input ? q.input() : null;
+          if (!input) { input = document.createElement('input'); input.type = 'file'; if (q.accept) input.accept = q.accept; }
+          input.addEventListener('change', function once() {
+            input.removeEventListener('change', once);
+            var file = input.files && input.files[0];
+            if (file) done(file, file.name);
+          });
+          input.click();
+        };
+        z.appendChild(f);
+        skipBtn();
+      } else if (k === 'button') {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.className = 'pg-go'; bt.textContent = q.btn;
+        bt.onclick = function () { done(true, q.btn); };
+        z.appendChild(bt);
+        skipBtn();
+      }
+      self.scroll();
+    });
+  };
+  Chat.prototype.card = function (html, wire) {
+    var self = this;
+    return new Promise(function (resolve, reject) {
+      self._reject = reject;
+      self.zone.innerHTML = '<div class="pg-sum">' + html + '</div>';
+      wire(self.zone, function (v) { self._reject = null; resolve(v); });
+      self.scroll();
+    });
+  };
+  function rowsHtml(rows) {
+    return rows.filter(function (r) { return r && r[1] !== '' && r[1] != null; }).map(function (r) {
+      return '<div class="pg-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+    }).join('');
+  }
+
+  // ── Mount helpers ───────────────────────────────────────────────────────
+  function mountMini(host, start) {
+    host.innerHTML = '<div class="pg-mini"><img src="' + AV + '" alt=""><span>Want help? Press can fill this in with you.</span></div>';
+    host.querySelector('.pg-mini').onclick = function () { setOff(false); start(); };
+  }
+
+  // ════════════════════════════════════════════════════════════════════════
+  // 1. Distribute (the release form)
+  // ════════════════════════════════════════════════════════════════════════
+  var relHost = null, relChat = null, relRunning = false;
+
+  function relReady() {
+    var A = window.AIADRelease;
+    if (!A || !A._rs) return false;
+    var v = $('artistDistributeView');
+    return !!(v && v.offsetParent && A._rs().ready);
+  }
+  function relEnsureHost() {
+    if (relHost && document.body.contains(relHost)) return relHost;
+    var steps = $('rwSteps');
+    if (!steps) return null;
+    relHost = document.createElement('div');
+    relHost.id = 'pgRelease';
+    steps.parentNode.insertBefore(relHost, steps);
+    return relHost;
+  }
+  function relStart() {
+    var host = relEnsureHost();
+    if (!host) return;
+    if (isOff()) { mountMini(host, relStart); return; }
+    relChat = new Chat(host, 'I’ll ask you a few questions and fill in the form for you.', function () { setOff(true); relRunning = false; mountMini(host, relStart); });
+    relRunning = true;
+    runRelease(relChat).catch(function (e) {
+      if (!(e instanceof Stop)) { console.warn('[Press guide]', e); try { relChat.say('Something went wrong on my side. You can keep going with the form below.', 'pg-bot pg-warn'); relChat.clear(); } catch (x) {} }
+    }).then(function () { relRunning = false; });
+  }
+  setInterval(function () {
+    if (relRunning) return;
+    if (!relReady()) return;
+    var host = relEnsureHost();
+    if (host && !host.firstChild) relStart();
+  }, 900);
+
+  async function runRelease(chat) {
+    var A = window.AIADRelease, RS = A._rs();
+    var ans = {};
+    function bannerText() { var b = $('rwError'); return b && b.style.display !== 'none' ? (b.innerText || '').trim() : ''; }
+    async function idle() { await sleep(120); while (RS.busy) await sleep(200); }
+    async function until(fn) { while (!fn()) { if (chat.dead) throw new Stop(); await sleep(500); } }
+    function setVal(id, v) {
+      var e = $(id); if (!e || v == null) return;
+      e.value = v;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function fake(file) { return { files: [file], value: '' }; }
+    function goStep(n) { if (RS.step !== n) A.goto(n); }
+    async function retry(saveFn, wantStep, why) {
+      for (;;) {
+        await saveFn(); await idle();
+        if (RS.step === wantStep) return;
+        var t = bannerText();
+        chat.say((why || 'A few things need fixing before we move on.') + (t ? '\n\n' + t : ''), 'pg-bot pg-warn');
+        await chat.ask({ text: 'Fix them in the form below, then tap here.', kind: 'choice', choices: [{ l: 'I fixed it, keep going', v: 1 }] });
+      }
+    }
+    function applyRelease() {
+      if (RS.step !== 1 || !$('rwTitle')) return;
+      if (ans.title != null) setVal('rwTitle', ans.title);
+      if (ans.featured != null) setVal('rwFeatured', ans.featured);
+      if (ans.type) setVal('rwType', ans.type);
+      if (ans.upc != null) setVal('rwUpc', ans.upc);
+      if (ans.origDate) setVal('rwOrigDate', ans.origDate);
+      if (ans.goLive) setVal('rwGoLive', ans.goLive);
+      if (ans.genre) setVal('rwGenre1', ans.genre);
+      if (ans.lang) setVal('rwLang', ans.lang);
+      if (ans.advisory) setVal('rwAdvisory', ans.advisory);
+    }
+    function niceDate(d) { return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
+    function ymd(d) { var p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+
+    chat.say('I’m going to ask you a few questions about your release. You answer, I fill in the form below.');
+
+    // License: the artist signs this themselves.
+    if (RS.step === 0) {
+      chat.say('First, the agreement below. Read it, type your full legal name and tick both boxes. Signing has to be you, so I’ll wait right here.');
+      chat.wait('Waiting for you to sign…');
+      await until(function () { return RS.step >= 1; });
+      chat.say('Signed. Let’s go.');
+    }
+    if (RS.submissionRef) return;
+    if (RS.release && RS.release.title) chat.say('You have a draft called “' + RS.release.title + '”. Your answers will update it.');
+    goStep(1);
+
+    // ── Release ──
+    ans.out = await chat.ask({ text: 'Is this song already out? On Spotify, Apple Music or anywhere else.', choices: [{ l: 'Yes, it’s out', v: true }, { l: 'No, it’s new', v: false }] });
+    var t0 = await chat.ask({ kind: 'text', text: 'What’s the title of the song?', ph: 'Song title', val: RS.release.title || '',
+      help: 'Just the name of the song. Leave out “feat.” and things like “(Official Audio)”. I’ll ask about featured artists next.' });
+    var feat = '';
+    var m = t0.match(/\s*[\(\[]?\s*(?:feat\.?|ft\.?|featuring)\s+([^\)\]]+)[\)\]]?\s*$/i);
+    if (m) { feat = m[1].trim(); t0 = t0.slice(0, m.index).trim(); }
+    t0 = t0.replace(/\s*[\(\[](official (audio|video|music video)|lyrics?|hd|prod\.?[^\)\]]*)[\)\]]/ig, '').trim();
+    ans.title = t0;
+    if (feat) { ans.featured = feat; chat.say('I put ' + feat + ' in featured artists, so the title stays clean: “' + t0 + '”.'); }
+    applyRelease();
+
+    if (ans.out) {
+      var D = (A._dists || ['DistroKid', 'TuneCore', 'CD Baby', 'UnitedMasters', 'Symphonic', 'Believe', 'Other']);
+      var dist = await chat.ask({ text: 'Which distributor put it out?', choices: D.map(function (d) { return { l: d, v: d }; }) });
+      ans.dist = dist;
+      if (dist === 'Other') ans.distOther = await chat.ask({ kind: 'text', text: 'What’s the distributor called?', ph: 'Distributor name' });
+      var hasUpc = await chat.ask({ text: 'Do you have the UPC code?', help: 'The UPC is the barcode number for the release. Your distributor gave it to you. You can find it in their dashboard, on the release page.',
+        choices: [{ l: 'Yes, I have it', v: true }, { l: 'No, or not sure', v: false }] });
+      if (hasUpc) {
+        ans.upc = await chat.ask({ kind: 'text', text: 'Type the UPC. It’s 12 or 13 numbers.', ph: '012345678905', check: function (v) { return /^\d{12,13}$/.test(v.replace(/\s/g, '')) ? '' : 'That doesn’t look right. A UPC is 12 or 13 numbers, nothing else.'; } });
+        ans.upc = ans.upc.replace(/\s/g, '');
+      } else { ans.upc = ''; chat.say('No problem. I’ll leave it empty and AIAD gives it one.'); }
+      ans.origDate = await chat.ask({ kind: 'date', text: 'When did it first come out?', max: ymd(new Date()) });
+    } else { ans.upc = ''; }
+    applyRelease();
+
+    if (!ans.featured) {
+      var hasFeat = await chat.ask({ text: 'Is anyone featured on it?', choices: [{ l: 'No', v: false }, { l: 'Yes', v: true }] });
+      ans.featured = hasFeat ? await chat.ask({ kind: 'text', text: 'Who? Put commas between names.', ph: 'Artist name, Artist name' }) : '';
+    }
+    ans.type = await chat.ask({ text: 'Is it one song, or a project with more songs?', choices: [
+      { l: 'One song', v: 'single' }, { l: 'EP (4 to 6 songs)', v: 'ep' }, { l: 'Album (7 or more)', v: 'album' }] });
+    ans.count = 1;
+    if (ans.type !== 'single') {
+      var lo = ans.type === 'ep' ? 4 : 7, hi = ans.type === 'ep' ? 6 : 40;
+      ans.count = parseInt(await chat.ask({ kind: 'text', text: 'How many songs are on it?', ph: String(lo), check: function (v) {
+        var n = parseInt(v, 10); return n >= lo && n <= hi ? '' : (ans.type === 'ep' ? 'An EP has 4 to 6 songs.' : 'An album has 7 songs or more.'); } }), 10);
+    }
+    applyRelease();
+
+    var G = A._genres || [];
+    var gq = await chat.ask({ text: 'What kind of music is it?', choices: ['Hip-Hop', 'R&B / Soul', 'Pop', 'Dance', 'Latin', 'World'].filter(function (g) { return G.indexOf(g) !== -1; })
+      .map(function (g) { return { l: g, v: g }; }).concat([{ l: 'Something else', v: '' }]) });
+    ans.genre = gq || await chat.ask({ kind: 'select', text: 'Pick the closest one.', opts: G });
+    ans.advisory = await chat.ask({ text: 'Is there cursing or explicit lyrics in it?', choices: [{ l: 'Yes', v: 'explicit' }, { l: 'No, it’s clean', v: 'clean' }] });
+    var L = A._langs || ['English'];
+    var lq = await chat.ask({ text: 'What language is it in?', choices: [{ l: 'English', v: 'English' }, { l: 'Spanish', v: 'Spanish' }, { l: 'French', v: 'French' },
+      { l: 'Another language', v: '?' }, { l: 'No words, it’s instrumental', v: '_inst' }] });
+    ans.instrumental = lq === '_inst';
+    ans.lang = lq === '?' ? await chat.ask({ kind: 'select', text: 'Which one?', opts: L }) : (lq === '_inst' ? 'Other' : lq);
+    applyRelease();
+
+    var minD = A._minGoLive ? A._minGoLive() : new Date(Date.now() + 5 * 864e5);
+    var when = await chat.ask({ text: 'When do you want it live on AIAD? The earliest is ' + niceDate(minD) + ', because our team checks every release first.',
+      choices: [{ l: 'As soon as possible', v: 'asap' }, { l: 'Pick a date', v: 'pick' }] });
+    var goDay = minD;
+    if (when === 'pick') {
+      var ds = await chat.ask({ kind: 'date', text: 'Which day?', min: ymd(minD), check: function (v) { return new Date(v + 'T12:00') >= minD ? '' : 'The earliest is ' + niceDate(minD) + '.'; } });
+      goDay = new Date(ds + 'T12:00');
+    }
+    ans.goLive = ymd(goDay) + 'T12:00';
+    if (!ans.out) ans.origDate = ymd(goDay);
+    applyRelease();
+
+    for (;;) {
+      if (RS.release.artwork_url && !ans.artAsked) {
+        var keep = await chat.ask({ text: 'You already have cover art on this draft. Keep it?', choices: [{ l: 'Keep it', v: true }, { l: 'Upload new art', v: false }] });
+        ans.artAsked = true;
+        if (keep) break;
+      }
+      var art = await chat.ask({ kind: 'file', accept: 'image/jpeg,image/png', btn: 'Choose cover art',
+        text: 'Now the cover art. It has to be square, at least 3000 by 3000 pixels, JPG or PNG.',
+        help: 'Stores turn down cover art with links, social handles or logos on it, or art that is blurry or stretched. Keep it clean.' });
+      applyRelease();
+      chat.wait('Checking your cover art…');
+      var before = RS.release.artwork_url;
+      await A.uploadArtwork(fake(art)); await idle();
+      chat.clear();
+      if (RS.release.artwork_url && RS.release.artwork_url !== before) { chat.say('Looks good. Cover art is in.'); break; }
+      chat.say((bannerText() || 'That one didn’t work.') + ' Try another file.', 'pg-bot pg-warn');
+    }
+    applyRelease();
+    chat.wait('Saving…');
+    await retry(function () { return A.saveRelease(true); }, 2);
+    chat.clear();
+
+    // ── Tracks ──
+    goStep(2);
+    while (RS.tracks.length < ans.count) A.addTrack();
+    var legal = (RS.rights && RS.rights.signed_legal_name) || '';
+    var artistName = (RS.release && RS.release.primary_artist_name) || '';
+    legal = await chat.ask({ kind: 'text', text: 'What’s your full legal name? Songwriters get paid under their real name, not their artist name.',
+      choices: legal ? [] : [], val: legal, ph: 'First and last name' });
+    var firstWriters = null;
+    for (var i = 0; i < ans.count; i++) {
+      var t = RS.tracks[i];
+      var tid = t.localId;
+      var title = ans.count === 1 ? ans.title : await chat.ask({ kind: 'text', text: 'What’s song ' + (i + 1) + ' called?', ph: 'Song ' + (i + 1) + ' title', val: t.title || '' });
+      A.setT(tid, 'title', title);
+      A.setT(tid, 'track_number', String(i + 1));
+      A.setT(tid, 'explicit', ans.advisory === 'explicit');
+      A.setT(tid, 'lyrics_language', ans.instrumental ? 'Instrumental' : ans.lang);
+
+      if (!t.storage_path) {
+        for (;;) {
+          var audio = await chat.ask({ kind: 'file', accept: '.wav,.flac,audio/wav,audio/x-wav,audio/flac', btn: 'Choose song file',
+            text: 'Upload the song file for “' + title + '”. It has to be WAV or FLAC, the full-quality version.',
+            help: 'WAV and FLAC are the full-quality files you get from your engineer or your music app when you export. MP3 files are not accepted because they lose quality.' });
+          chat.wait('Uploading “' + title + '”. Big files take a minute…');
+          await A.uploadAudio(tid, fake(audio)); await idle();
+          while (t.uploading) await sleep(400);
+          chat.clear();
+          if (t.storage_path) { chat.say('Got it. “' + title + '” is uploaded.'); break; }
+          chat.say((bannerText() || 'That upload didn’t finish.') + ' Try again.', 'pg-bot pg-warn');
+        }
+      }
+      if (ans.out) {
+        var hasIsrc = await chat.ask({ text: 'Do you have the ISRC for “' + title + '”?', help: 'The ISRC is the code that identifies this one recording. Your distributor gave it to you, next to the UPC.',
+          choices: [{ l: 'Yes', v: true }, { l: 'No, or not sure', v: false }] });
+        if (hasIsrc) {
+          var isrc = await chat.ask({ kind: 'text', text: 'Type the ISRC. It looks like USABC2400001.', ph: 'USABC2400001', check: function (v) {
+            return /^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(v.toUpperCase().replace(/[^A-Z0-9]/g, '')) ? '' : 'That doesn’t look right. It’s 2 letters, 3 letters or numbers, then 7 numbers.'; } });
+          A.setT(tid, 'isrc', isrc.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+        }
+      }
+
+      var writers;
+      var wq = await chat.ask({ text: 'Who wrote “' + title + '”?', choices: [{ l: 'Just me', v: 'me' }, { l: 'Me and other people', v: 'many' }]
+        .concat(firstWriters ? [{ l: 'Same writers as song 1', v: 'same' }] : []) });
+      if (wq === 'me') writers = [{ n: legal, p: 100, me: true }];
+      else if (wq === 'same') writers = firstWriters;
+      else {
+        var txt = await chat.ask({ kind: 'area', text: 'Type every writer’s real name and their share, one per line. Include yourself.\nLike this:\n' + legal + ' 50\nJane Doe 50',
+          help: 'The share is how much of the song each person wrote. All the shares have to add up to 100.',
+          check: function (v) {
+            var rows = v.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+            var sum = 0, bad = false;
+            rows.forEach(function (l) { var mm = l.match(/^(.+?)[\s,:-]+(\d+(?:\.\d+)?)\s*%?$/); if (!mm) bad = true; else sum += parseFloat(mm[2]); });
+            if (bad || !rows.length) return 'Put one writer per line: their name, then their share. Like: Jane Doe 50';
+            if (Math.abs(sum - 100) > 0.01) return 'The shares add up to ' + sum + '. They have to add up to 100.';
+            return '';
+          } });
+        writers = txt.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+          var mm = l.match(/^(.+?)[\s,:-]+(\d+(?:\.\d+)?)\s*%?$/); return { n: mm[1].trim(), p: parseFloat(mm[2]) };
+        });
+      }
+      if (i === 0) firstWriters = writers;
+      // Write songwriters into the track's own rows.
+      var sw = t.contributors.filter(function (c) { return c.role === 'songwriter'; });
+      while (sw.length < writers.length) { A.addContrib(tid, 'songwriter'); sw = t.contributors.filter(function (c) { return c.role === 'songwriter'; }); }
+      writers.forEach(function (w, j) {
+        var c = sw[j];
+        c.legal_name = w.n; c.share_percent = String(w.p);
+        if (w.n === legal && artistName) c.stage_name = artistName;
+        if (!c.publisher_name) c.publisher_name = 'Self-published';
+      });
+      sw.slice(writers.length).forEach(function (c) { A.removeContrib(tid, c.localId); });
+
+      var prod = await chat.ask({ kind: 'text', text: 'Who produced it? Their real name.', ph: 'Producer’s name', choices: [{ l: 'I did', v: legal }], skip: 'Skip for now' });
+      var pr = t.contributors.filter(function (c) { return c.role === 'producer'; })[0];
+      if (prod && pr) { pr.legal_name = prod; if (prod === legal && artistName) pr.stage_name = artistName; }
+
+      var smp = await chat.ask({ text: 'Does it use a sample from another song?', help: 'A sample is a piece of someone else’s recording inside yours. Replaying someone else’s melody counts too.',
+        choices: [{ l: 'No', v: false }, { l: 'Yes', v: true }] });
+      A.setT(tid, 'contains_sample', smp);
+      var cov = await chat.ask({ text: 'Is it a cover of someone else’s song?', choices: [{ l: 'No', v: false }, { l: 'Yes', v: true }] });
+      A.setT(tid, 'is_cover', cov);
+      if (cov) A.setT(tid, 'cover_original_writers', await chat.ask({ kind: 'text', text: 'Who wrote the original? Add their publisher if you know it.', ph: 'Name (Publisher)' }));
+    }
+    A._render();
+    chat.wait('Saving your songs…');
+    await retry(function () { return A.saveTracks(true); }, 3);
+    chat.clear();
+
+    // ── Rights ──
+    goStep(3);
+    var own = await chat.ask({ text: 'Do you own the recording yourself?', help: 'If you paid for it or made it yourself and nobody else has a deal on it, you own it. If a label paid for it, the label usually owns it.',
+      choices: [{ l: 'Yes, it’s mine', v: 'yes' }, { l: 'No, a label or someone else owns it', v: 'no' }] });
+    A.setRights('owns_master', own);
+    if (own === 'no') {
+      var auth = await chat.ask({ kind: 'file', btn: 'Upload the paper', text: 'Upload the paper from the owner that says you can put it out.' });
+      chat.wait('Uploading…'); await A.uploadRightsDoc('master_authorization_url', fake(auth)); await idle(); chat.clear();
+    }
+    var deal = await chat.ask({ text: 'Are you signed to a deal that says only they can put out your music?', choices: [{ l: 'No', v: 'no' }, { l: 'Yes', v: 'yes' }] });
+    A.setRights('exclusive_conflict', deal);
+    if (deal === 'yes') {
+      var cons = await chat.ask({ kind: 'file', btn: 'Upload their OK', text: 'Then I need their written OK. Upload it here.' });
+      chat.wait('Uploading…'); await A.uploadRightsDoc('conflict_consent_url', fake(cons)); await idle(); chat.clear();
+    }
+    var multi = RS.tracks.some(function (t) { return t.contributors.filter(function (c) { return c.role === 'songwriter' && (c.legal_name || '').trim(); }).length > 1; });
+    if (multi && !RS.rights.split_sheet_url) {
+      var ss = await chat.ask({ kind: 'file', btn: 'Upload split sheet', text: 'More than one person wrote it, so upload the split sheet signed by every writer.',
+        help: 'A split sheet is one page that lists every writer and their share, signed by all of them.' });
+      chat.wait('Uploading…'); await A.uploadRightsDoc('split_sheet_url', fake(ss)); await idle(); chat.clear();
+    }
+    for (var s2 = 0; s2 < RS.tracks.length; s2++) {
+      var ts = RS.tracks[s2];
+      if (ts.contains_sample && !ts.sample_clearance_url) {
+        var cl = await chat.ask({ kind: 'file', btn: 'Upload the clearance', text: '“' + ts.title + '” has a sample, so upload the signed OK from whoever owns it.' });
+        chat.wait('Uploading…'); await A.uploadTrackDoc(ts.localId, fake(cl)); await idle(); chat.clear();
+      }
+    }
+    var O = A._origins || [];
+    var lockedAll = RS.tracks.every(function (t) { return t.origin_locked; });
+    if (!lockedAll) {
+      var org = await chat.ask({ text: RS.tracks.length > 1 ? 'How was the music made? This counts for all the songs.' : 'How was the music made?',
+        help: 'Be honest here. Only music made by people can go in the Sync Library for film and TV.',
+        choices: O.map(function (o) { return { l: o.l, d: o.d, v: o.v }; }) });
+      RS.tracks.forEach(function (t) { if (!t.origin_locked) A.setT(t.localId, 'origin', org); });
+    }
+    await chat.ask({ kind: 'button', btn: 'I confirm', text: 'Last thing on this part. Can you confirm nothing in your songs breaks the law or attacks people for who they are?' });
+    A.setRights('content_lawful_confirmed', true);
+    A._render();
+    chat.wait('Saving…');
+    await retry(function () { return A.saveRights(true); }, 4);
+    chat.clear();
+
+    // ── Where it goes ──
+    goStep(4);
+    A.setDest('aiad_streaming', true);
+    if (ans.out) {
+      A.setDest('external_distributor', true);
+      A.setDest('external_name', ans.dist);
+      if (ans.dist === 'Other' && ans.distOther) A.setDest('external_other', ans.distOther);
+      var url = await chat.ask({ kind: 'text', text: 'Paste a link to the song on Spotify, Apple Music or YouTube, so we can see it’s out.', ph: 'https://open.spotify.com/…',
+        check: function (v) { return /^https?:\/\/\S+\.\S+/.test(v) ? '' : 'Paste the full link, starting with https://'; } });
+      A.setDest('external_url', url);
+    } else {
+      var pack = await chat.ask({ text: 'Do you also want a ready-to-upload pack for your distributor? You upload it to them yourself.',
+        choices: [{ l: 'Yes', v: true }, { l: 'No', v: false }] });
+      A.setDest('aiad_distribution', pack);
+    }
+    chat.say('It goes on AIAD Streaming, and it stays on every other platform too.');
+    chat.wait('Saving…');
+    await retry(function () { return A.saveDestinations(true); }, 5);
+    chat.clear();
+
+    // ── Price ──
+    goStep(5);
+    var floor = A._floor ? A._floor() : 0, minT = A._minTrack || 200;
+    function money(c) { return '$' + (c / 100).toFixed(2); }
+    var sell = await chat.ask({ text: 'Should fans be able to buy it as a download too? Streaming is separate and already covered.',
+      choices: [{ l: 'Yes, at the lowest price (' + money(RS.tracks.length > 1 ? floor : minT) + ')', v: 'low' }, { l: 'Yes, I’ll set my price', v: 'own' }, { l: 'No', v: 'no' }] });
+    if (sell === 'no') {
+      A.setPrice('release', null, 'purchasable', false);
+      RS.tracks.forEach(function (t) { A.setPrice('track', t.localId, 'purchasable', false); });
+    } else {
+      var relCents = Math.max(floor, RS.tracks.length > 1 ? floor : minT);
+      if (sell === 'own') {
+        var p = await chat.ask({ kind: 'text', text: 'How much, in dollars? The lowest you can pick is ' + money(relCents) + '.', ph: (relCents / 100).toFixed(2),
+          check: function (v) { var n = parseFloat(v.replace(/[^0-9.]/g, '')); return n * 100 >= relCents ? '' : 'The lowest you can pick is ' + money(relCents) + '.'; } });
+        relCents = Math.round(parseFloat(p.replace(/[^0-9.]/g, '')) * 100);
+      }
+      A.setPrice('release', null, 'purchasable', true);
+      A.setPrice('release', null, 'min_price_cents', String(relCents / 100));
+      RS.tracks.forEach(function (t) {
+        A.setPrice('track', t.localId, 'purchasable', true);
+        A.setPrice('track', t.localId, 'min_price_cents', String(Math.max(minT, RS.tracks.length === 1 ? relCents : minT) / 100));
+      });
+    }
+    A._render();
+    chat.wait('Saving…');
+    await retry(function () { return A.savePricing(true); }, 6);
+    chat.clear();
+
+    // ── Last look ──
+    goStep(6);
+    var r = RS.release;
+    var declP = document.querySelector('#rwBody .rw-declaration p');
+    var declText = declP ? declP.innerText : '';
+    for (;;) {
+      var html = '<h4>Last look</h4>' + rowsHtml([
+        ['Title', r.title], ['Artist', r.primary_artist_name], ['Featured', (r.featured_artists || []).join(', ')],
+        ['Type', { single: 'Single', ep: 'EP', album: 'Album' }[r.release_type] || r.release_type],
+        ['Already out', ans.out ? 'Yes, through ' + (ans.dist === 'Other' ? (ans.distOther || 'another distributor') : ans.dist) : 'No'],
+        ['UPC', r.upc || 'AIAD gives it one'],
+        ['Live on AIAD', r.go_live_at ? new Date(r.go_live_at).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : ''],
+        ['Genre', r.primary_genre], ['Explicit', r.parental_advisory === 'explicit' ? 'Yes' : 'No'], ['Language', ans.instrumental ? 'Instrumental' : r.language]
+      ].concat(RS.tracks.map(function (t, i) {
+        var w = t.contributors.filter(function (c) { return c.role === 'songwriter' && (c.legal_name || '').trim(); })
+          .map(function (c) { return c.legal_name + ' ' + c.share_percent + '%'; }).join(', ');
+        return ['Song ' + (i + 1), (t.title || '') + (w ? ' · ' + w : '')];
+      }))) +
+        (declText ? '<div class="pg-decl">' + esc(declText) + '</div>' : '') +
+        '<input class="pg-in" id="pgDeclName" placeholder="Your full legal name" value="' + esc(legal) + '" style="width:100%">' +
+        '<label class="pg-check"><input type="checkbox" id="pgDeclAgree"> I agree</label>' +
+        '<div class="pg-actions"><button type="button" class="pg-go" id="pgSubmit">Submit</button>' +
+        '<button type="button" class="pg-ghost" id="pgForm">Change something in the form</button></div>';
+      chat.say('Here’s everything. Have a last look, sign, and tap Submit.');
+      var act = await chat.card(html, function (z, fin) {
+        z.querySelector('#pgSubmit').onclick = function () {
+          var nm = z.querySelector('#pgDeclName').value.trim(), ok = z.querySelector('#pgDeclAgree').checked;
+          if (!nm || !ok) { chat.say('Type your full legal name and tick “I agree” first.', 'pg-bot pg-warn'); return; }
+          fin({ nm: nm, ok: ok });
+        };
+        z.querySelector('#pgForm').onclick = function () { fin('form'); };
+      });
+      chat.clear();
+      if (act === 'form') {
+        try { $('rwSteps').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+        await chat.ask({ text: 'Change what you need in the form below. Come back here when you’re done.', choices: [{ l: 'Done, show me the last look', v: 1 }] });
+        goStep(6); r = RS.release; continue;
+      }
+      chat.me('Submit');
+      if ($('rwDeclName')) $('rwDeclName').value = act.nm;
+      if ($('rwDeclAgree')) $('rwDeclAgree').checked = true;
+      chat.wait('Sending it to our team…');
+      await A.submit(); await idle();
+      chat.clear();
+      if (RS.submissionRef) {
+        chat.say('Done. “' + r.title + '” is with our team. They check it in 1 to 3 business days, and you’ll hear back either way. Your number is ' + RS.submissionRef + '.');
+        return;
+      }
+      chat.say('It didn’t go through yet.' + (bannerText() ? '\n\n' + bannerText() : ''), 'pg-bot pg-warn');
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════════════════
+  // 2. Library: "Upload a track"
+  // ════════════════════════════════════════════════════════════════════════
+  function upMount(modal) {
+    if (modal.__pg) return; modal.__pg = true;
+    var box = modal.firstElementChild;
+    if (!box || !$('aiadUpFile')) return;
+    var kids = Array.prototype.slice.call(box.children, 1);   // keep the "Upload a track" heading
+    var host = document.createElement('div');
+    box.insertBefore(host, kids[0] || null);
+    function showForm(on) { kids.forEach(function (k) { k.style.display = on ? '' : 'none'; }); }
+    function start() {
+      if (isOff()) { showForm(true); mountMini(host, function () { showForm(false); start(); }); return; }
+      showForm(false);
+      var chat = new Chat(host, 'I’ll ask you a few questions and fill this in for you.', function () { setOff(true); showForm(true); mountMini(host, function () { showForm(false); start(); }); });
+      runUpload(chat, showForm).catch(function (e) { if (!(e instanceof Stop)) { console.warn('[Press guide]', e); showForm(true); } });
+    }
+    start();
+  }
+  async function runUpload(chat, showForm) {
+    function setChk(id, v) { var e = $(id); if (e) e.checked = !!v; }
+    chat.say('I’m going to ask you a few questions about your song. You answer, I fill in the form.');
+    var file = await chat.ask({ kind: 'file', btn: 'Choose your song', text: 'First, pick the song from your phone or computer.', input: function () { return $('aiadUpFile'); } });
+    var guess = file.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var title = await chat.ask({ kind: 'text', text: 'What’s the song called?', ph: 'Song title', choices: guess ? [{ l: 'Use “' + guess + '”', v: guess }] : [] });
+    if (title && title.indexOf('Use “') === 0) title = guess;
+    $('aiadUpTitle').value = title;
+    var g = await chat.ask({ text: 'What kind of music is it?', choices: ['Hip-Hop', 'R&B', 'Pop', 'Afrobeats', 'Dancehall', 'Electronic'].map(function (x) { return { l: x, v: x }; })
+      .concat([{ l: 'Something else', v: '?' }, { l: 'Skip', v: '' }]) });
+    if (g === '?') g = await chat.ask({ kind: 'text', text: 'Type it in.', ph: 'Genre' });
+    $('aiadUpGenre').value = g || '';
+    var cov = await chat.ask({ kind: 'file', btn: 'Choose cover art', skip: 'Not now', text: 'Got cover art for it?', input: function () { return $('aiadUpCover'); } });
+    if (cov) { var ci = $('aiadUpCover'); if (ci && ci.onchange) ci.onchange.call(ci); }
+    var O = window.AIAD_ORIGIN_OPTS || [];
+    var org = await chat.ask({ text: 'How was it made? You can’t change this later, so pick the true one.', choices: O.map(function (o) { return { l: o.label, d: o.help, v: o.value }; }) });
+    var radio = document.querySelector('input[name="aiadUpOrigin"][value="' + org + '"]'); if (radio) radio.checked = true;
+    var pub = await chat.ask({ text: 'Who can hear it?', choices: [{ l: 'Everyone', v: true }, { l: 'Only me', v: false }] });
+    setChk('aiadUpPublic', pub);
+    var sync = false;
+    if (org === 'human') {
+      sync = await chat.ask({ text: 'Should music people from film and TV be able to find it in the Sync Library? They only hear a short, marked preview.',
+        choices: [{ l: 'Yes', v: true }, { l: 'No', v: false }] });
+    }
+    setChk('aiadUpSync', sync);
+    var oname = (O.filter(function (o) { return o.value === org; })[0] || {}).label || org;
+    var act = await chat.card('<h4>Last look</h4>' + rowsHtml([
+      ['Song', file.name], ['Title', title], ['Genre', g || ''], ['Cover art', cov ? cov.name : 'None'],
+      ['Made', oname], ['Who can hear it', pub ? 'Everyone' : 'Only you'], ['Sync Library', sync ? 'Yes' : 'No']]) +
+      '<div class="pg-actions"><button type="button" class="pg-go" id="pgUp">Upload</button><button type="button" class="pg-ghost" id="pgUpForm">Change something</button></div>',
+      function (z, fin) { z.querySelector('#pgUp').onclick = function () { fin('go'); }; z.querySelector('#pgUpForm').onclick = function () { fin('form'); }; });
+    chat.clear();
+    showForm(true);
+    if (act === 'go') { chat.me('Upload'); chat.say('Uploading now. You can watch it below.'); var go = $('aiadUpGo'); if (go) go.click(); }
+    else chat.say('Everything is filled in below. Change what you need, then tap Upload.');
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.id === 'aiadUpModal') setTimeout(function () { upMount(n); }, 30); }); });
+  }).observe(document.body || document.documentElement, { childList: true });
+})();
+
 </script>
 <style id="aiad-memory-panel">
 .agent-rail .aiad-mem{flex:0 0 auto;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(160deg,rgba(255,0,255,.08),rgba(0,212,255,.06)),rgba(12,12,20,.6);padding:10px 10px 8px;transition:box-shadow .3s}
