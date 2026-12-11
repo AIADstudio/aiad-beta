@@ -4288,88 +4288,97 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
 
                     <div class="agent-tabpanel active" data-agent-panel="revenue" id="artistRevenueView">
-                    <div class="studio-layout">
-                    <div> <!-- main -->
-                    <div class="view-header">
-                        <h1 class="view-title">Revenue</h1>
-                        <p class="view-subtitle">Track your earnings and understand your income streams</p>
-                    </div>
+                    <!-- Redesigned Dec 11 2026 (H: "lets fix money now layout is the old one").
+                         Same style as My Stats: one big number, a few smaller ones on hairlines,
+                         plain lists, and Count from the crew as the money advisor. Every id the
+                         loaders write to is kept. -->
+                    <div class="studio-layout mny-layout">
+                    <div class="mny-main"> <!-- main -->
+                    <div class="mny-eyebrow"><h1>Money</h1><span id="mnyDate"></span></div>
 
-                    <div class="revenue-summary">
-                        <div class="revenue-card primary">
-                            <div class="revenue-card-label">This Month</div>
-                            <div class="revenue-card-value" id="revenueThisMonth">$0</div>
-                            <div class="revenue-card-change positive" id="revenueChange" style="display:none;"></div>
-                        </div>
-                        <div class="revenue-card">
-                            <div class="revenue-card-label">Monthly Recurring</div>
-                            <div class="revenue-card-value" id="revenueMonthly">$0</div>
-                            <div class="revenue-card-subtext" id="revenueFromSupporters">—</div>
-                        </div>
-                        <div class="revenue-card">
-                            <div class="revenue-card-label">One-time</div>
-                            <div class="revenue-card-value" id="revenueOneTime">$0</div>
-                            <div class="revenue-card-subtext">Tips & purchases</div>
-                        </div>
-                        <div class="revenue-card">
-                            <div class="revenue-card-label">Year to Date</div>
-                            <div class="revenue-card-value" id="revenueYTD">$0</div>
-                            <div class="revenue-card-subtext">Since Jan 1, 2026</div>
-                        </div>
-                    </div>
-
-                    <div class="revenue-breakdown">
-                        <div class="breakdown-panel">
-                            <h3 class="breakdown-title">Revenue by Tier</h3>
-                            <div class="tier-breakdown" id="revenueTierBreakdown">
-                                <div style="color:var(--text-muted);font-size:0.8rem;padding:12px 0;">No revenue data yet — tiers will appear when fans subscribe.</div>
-                            </div>
-                        </div>
-
-                        <div class="breakdown-panel">
-                            <h3 class="breakdown-title">Recent Transactions</h3>
-                            <div class="transactions-list" id="revenueTransactionsList">
-                                <div style="color:var(--text-muted);font-size:0.85rem;padding:20px 0;text-align:center;">No transactions yet — transactions will appear when fans subscribe.</div>
+                    <div class="mny-hero">
+                        <div class="mny-hero-glow" aria-hidden="true"></div>
+                        <div class="mny-hero-in">
+                            <div class="mny-hero-label">Earned this month</div>
+                            <div class="mny-big" id="revenueThisMonth">$0</div>
+                            <div class="mny-hero-sub">
+                                <span class="mny-src mny-live">Live · Stripe</span>
+                                <div class="mny-change revenue-card-change positive" id="revenueChange" style="display:none;"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="breakdown-panel" id="aiadEarningsSection" style="margin-top:20px;">
-                        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div class="mny-stats">
+                        <div class="mny-stat">
+                            <div class="mny-stat-n" id="revenueMonthly">$0</div>
+                            <div class="mny-stat-l">Monthly recurring</div>
+                            <div class="mny-src" id="revenueFromSupporters">—</div>
+                        </div>
+                        <div class="mny-stat">
+                            <div class="mny-stat-n" id="revenueOneTime">$0</div>
+                            <div class="mny-stat-l">One-time</div>
+                            <div class="mny-src">Tips &amp; purchases</div>
+                        </div>
+                        <div class="mny-stat">
+                            <div class="mny-stat-n" id="revenueYTD">$0</div>
+                            <div class="mny-stat-l">Year to date</div>
+                            <div class="mny-src">Since Jan 1, 2026</div>
+                        </div>
+                    </div>
+
+                    <div class="mny-two">
+                        <section class="mny-sec">
+                            <div class="mny-sec-head"><h3 class="mny-sec-title">Where it comes from</h3></div>
+                            <div class="mny-list" id="revenueTierBreakdown">
+                                <div class="mny-empty">No revenue data yet. Your tiers show up here when fans subscribe.</div>
+                            </div>
+                        </section>
+                        <section class="mny-sec">
+                            <div class="mny-sec-head"><h3 class="mny-sec-title">Recent</h3></div>
+                            <div class="mny-list transactions-list" id="revenueTransactionsList">
+                                <div class="mny-empty">No transactions yet. Payments show up here as they come in.</div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="mny-sec" id="aiadEarningsSection">
+                        <div class="mny-sec-head">
                             <div>
-                                <h3 class="breakdown-title" style="margin:0;">Imported earnings</h3>
-                                <p style="font-size:0.76rem;color:var(--text-muted);margin:4px 0 0;">Royalties from your distributor statements.</p>
+                                <h3 class="mny-sec-title">Royalties from your distributor</h3>
+                                <p class="mny-sec-sub">Upload a statement and see earnings by store, country and track.</p>
                             </div>
-                            <button onclick="aiadOpenImport()" style="display:flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9px;background:transparent;border:1px solid var(--teal);color:var(--teal);font-size:0.8rem;font-weight:500;cursor:pointer;font-family:var(--font-body);">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <button class="mny-btn" onclick="aiadOpenImport()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 Import statement
                             </button>
                         </div>
-                        <div id="aiadEarningsBody">
+                        <div id="aiadEarningsBody" class="mny-earn">
                             <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">Loading…</p>
                         </div>
-                    </div>
+                    </section>
 
                     </div> <!-- /main -->
-            <div class="studio-agent-col" id="revenueAiadPanel" style="position:sticky;top:24px;">
-                <div class="studio-agent-header">
-                    <div class="studio-agent-dot"></div>
-                    <span class="studio-agent-name">AIAD · Revenue Advisor</span>
+            <div class="studio-agent-col mny-count" id="revenueAiadPanel">
+                <div class="studio-agent-header mny-count-head">
+                    <img class="mny-count-img" src="/assets/agents/count.webp" alt="">
+                    <div class="mny-count-titles">
+                        <span class="studio-agent-name">Count</span>
+                        <small>Your money advisor</small>
+                    </div>
                 </div>
-                <div style="padding:11px 13px;border-bottom:1px solid var(--border-default);">
-                    <div class="aiad-obs-item"><p>Fan support recurring revenue is more stable than one-time purchases.</p></div>
-                    <div class="aiad-obs-item"><p>Artists earning from several sources tend to do better than those relying on one.</p></div>
-                    <div class="aiad-obs-item"><p>Sync licensing often yields the highest per-placement revenue.</p></div>
+                <div class="mny-tips">
+                    <div class="aiad-obs-item"><p>Monthly fan support is steadier than one-time sales.</p></div>
+                    <div class="aiad-obs-item"><p>Artists with several income streams tend to do better than those relying on one.</p></div>
+                    <div class="aiad-obs-item"><p>Sync licensing often pays the most per placement.</p></div>
                 </div>
                 <div class="studio-agent-chips">
-                    <div class="studio-agent-chips-label">Quick prompts</div>
                     <button class="studio-agent-chip" onclick="studioAgentChip('revenue',this)">How to price tiers</button><button class="studio-agent-chip" onclick="studioAgentChip('revenue',this)">Add a revenue stream</button><button class="studio-agent-chip" onclick="studioAgentChip('revenue',this)">Sync licensing basics</button><button class="studio-agent-chip" onclick="studioAgentChip('revenue',this)">Grow monthly recurring</button>
                 </div>
                 <div class="studio-agent-messages" id="revenueAgentMsgs">
-                    <div class="studio-agent-msg agent">Ask me anything about revenue advisor.</div>
+                    <div class="studio-agent-msg agent">Ask me anything about your money.</div>
                 </div>
                 <div class="studio-agent-input-row">
-                    <textarea class="studio-agent-input" id="revenueAgentInput" placeholder="Ask about revenue, pricing, streams..." rows="1"
+                    <textarea class="studio-agent-input" id="revenueAgentInput" placeholder="Ask Count about pricing, payouts, income..." rows="1"
                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();studioAgentSend('revenue');}"></textarea>
                     <button class="studio-agent-send" onclick="studioAgentSend('revenue')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -4379,12 +4388,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div> <!-- /studio-layout --></div>
 
                     <div class="agent-tabpanel" data-agent-panel="payouts" id="artistPayoutsView">
-                    <div class="view-header">
-                        <div>
-                            <h1 class="view-title">Payouts</h1>
-                            <p class="view-subtitle">Stripe holds your money and pays it out. AIAD takes 10% of each sale and never touches the rest.</p>
-                        </div>
-                    </div>
+                    <div class="mny-eyebrow"><h1>Payouts</h1></div>
+                    <p class="mny-lead">Stripe holds your money and pays it out to your bank. AIAD takes 10% of each sale and never touches the rest.</p>
                     <div id="payoutsBody"></div>
                 </div>
 
@@ -50623,6 +50628,77 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   #fanArtistTabs{justify-content:center}
 }
 </style>
+<style id="aiad-money-v2">
+#artistMoneyView{font-family:var(--font-body)}
+#artistMoneyView > .agent-tabs{display:inline-flex !important;gap:4px;padding:4px !important;margin:0 0 22px !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:999px !important;background:rgba(255,255,255,.03) !important}
+#artistMoneyView > .agent-tabs > .agent-tab{border:0 !important;border-radius:999px !important;padding:8px 18px !important;margin:0 !important;font-weight:600;color:rgba(255,255,255,.6) !important;background:none !important}
+#artistMoneyView > .agent-tabs > .agent-tab::after{display:none !important}
+#artistMoneyView > .agent-tabs > .agent-tab.active{color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.35)}
+#artistMoneyView .mny-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin:0 0 12px}
+#artistMoneyView .mny-eyebrow h1{font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0;color:var(--text-primary)}
+#artistMoneyView .mny-lead{font-size:.9rem;color:var(--text-secondary);margin:0 0 18px;max-width:620px;line-height:1.5}
+#artistMoneyView .mny-hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:#0c0c14;min-height:200px;display:flex;align-items:flex-end}
+#artistMoneyView .mny-hero-glow{position:absolute;inset:0;background:radial-gradient(70% 90% at 12% 0%,rgba(255,0,255,.38),transparent 60%),radial-gradient(70% 90% at 95% 100%,rgba(0,212,255,.30),transparent 60%),linear-gradient(135deg,rgba(123,47,247,.18),rgba(12,12,20,0))}
+#artistMoneyView .mny-hero-in{position:relative;padding:26px 28px 24px}
+#artistMoneyView .mny-hero-label{font-size:.92rem;color:rgba(255,255,255,.82)}
+#artistMoneyView .mny-big{font-size:clamp(3.4rem,12vw,5rem);font-weight:700;letter-spacing:-.04em;line-height:.95;color:#fff;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+#artistMoneyView .mny-hero-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#artistMoneyView .mny-change{font-size:.78rem;padding:3px 10px;border-radius:999px;background:rgba(92,255,200,.12);color:#5CFFC8}
+#artistMoneyView .mny-src{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-top:6px}
+#artistMoneyView .mny-hero .mny-src{margin:0}
+#artistMoneyView .mny-src.mny-live{color:var(--teal-light,#00D4FF)}
+#artistMoneyView .mny-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;margin:10px 4px 0}
+#artistMoneyView .mny-stat{border-top:1px solid rgba(255,255,255,.1);padding:16px 0 14px;min-width:0}
+#artistMoneyView .mny-stat-n{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+#artistMoneyView .mny-stat-l{font-size:.82rem;color:var(--text-secondary);margin-top:6px}
+#artistMoneyView .mny-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#artistMoneyView .mny-sec{margin:34px 0 0}
+#artistMoneyView .mny-sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+#artistMoneyView .mny-sec-title{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;color:var(--text-primary);margin:0}
+#artistMoneyView .mny-sec-sub{font-size:.8rem;color:var(--text-muted);margin:4px 0 0}
+#artistMoneyView .mny-empty{border:1px dashed rgba(255,255,255,.14);border-radius:16px;padding:18px;color:var(--text-secondary);font-size:.85rem;line-height:1.5}
+#artistMoneyView .mny-list .tier-row,#artistMoneyView .mny-list .transaction-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px !important;margin:0 !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;background:none !important}
+#artistMoneyView .mny-list .tier-row:last-child,#artistMoneyView .mny-list .transaction-item:last-child{border-bottom:1px solid rgba(255,255,255,.08) !important}
+#artistMoneyView .mny-list .tier-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;color:#fff;background:linear-gradient(90deg,rgba(255,0,255,.55),rgba(0,212,255,.45));margin-right:10px}
+#artistMoneyView .mny-list .tier-name,#artistMoneyView .mny-list .transaction-name{font-size:.92rem;font-weight:500;color:var(--text-primary)}
+#artistMoneyView .mny-list .tier-stats{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#artistMoneyView .mny-list .tier-count,#artistMoneyView .mny-list .transaction-type{font-size:.76rem;color:var(--text-muted)}
+#artistMoneyView .mny-list .tier-revenue{font-size:.92rem;font-weight:600;color:#fff}
+#artistMoneyView .mny-list .transaction-amount{font-weight:600;color:#5CFFC8}
+#artistMoneyView .mny-list .transaction-avatar{background:linear-gradient(135deg,#FF00FF,#00D4FF) !important;color:#fff !important}
+#artistMoneyView .mny-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:.84rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF);box-shadow:0 8px 22px rgba(123,47,247,.35)}
+#artistMoneyView .mny-btn svg{width:15px;height:15px}
+#artistMoneyView .mny-earn{border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+body:not(.streaming-theme) #artistDashboard #artistMoneyView .studio-agent-col.mny-count{position:sticky;top:24px;border-radius:22px !important;border:1px solid rgba(255,255,255,.09) !important;background:linear-gradient(170deg,rgba(92,255,200,.10),rgba(123,47,247,.06) 42%,rgba(0,212,255,.08)),#0c0c14 !important;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+#artistMoneyView .mny-count-head{display:flex !important;align-items:center;gap:12px;padding:16px !important;border-bottom:1px solid rgba(255,255,255,.07) !important;background:linear-gradient(90deg,rgba(92,255,200,.14),rgba(0,212,255,.08)) !important}
+#artistMoneyView .mny-count-img{width:44px;height:44px;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 2px rgba(92,255,200,.55)}
+#artistMoneyView .mny-count-titles{display:flex;flex-direction:column;min-width:0}
+#artistMoneyView .mny-count-titles .studio-agent-name{font-size:1rem !important;font-weight:800 !important;color:#fff !important;text-transform:none !important;letter-spacing:-.01em !important}
+#artistMoneyView .mny-count-titles small{font-size:.76rem;color:rgba(255,255,255,.62)}
+#artistMoneyView .mny-tips{display:flex;flex-direction:column;gap:8px;padding:14px 14px 4px}
+#artistMoneyView .mny-tips .aiad-obs-item{margin:0 !important;padding:10px 12px !important;border-radius:14px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.07) !important}
+#artistMoneyView .mny-tips .aiad-obs-item p{margin:0 !important;font-size:.78rem !important;line-height:1.45 !important;color:rgba(255,255,255,.78) !important}
+#artistMoneyView .mny-count .studio-agent-chips{display:flex !important;flex-wrap:wrap !important;flex-direction:row !important;gap:6px !important}
+#artistMoneyView .mny-count .studio-agent-chip{border-radius:999px !important;font-size:.78rem !important;padding:6px 12px !important;width:auto !important;flex:0 0 auto !important;max-width:100% !important}
+body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-agent-send{border-radius:999px !important;background:linear-gradient(135deg,#FF00FF,#7B2FF7,#00D4FF) !important;color:#fff !important;border:0 !important}
+#artistMoneyView #payoutsBody > div{border-radius:22px !important;border:1px solid rgba(255,255,255,.09) !important;background:radial-gradient(70% 100% at 0% 0%,rgba(255,0,255,.16),transparent 60%),radial-gradient(70% 100% at 100% 100%,rgba(0,212,255,.14),transparent 60%),#0c0c14 !important;padding:26px !important}
+@media (max-width:1000px){
+  body:not(.streaming-theme) #artistDashboard #artistMoneyView .studio-agent-col.mny-count{position:static !important;margin-top:34px;order:1 !important}
+}
+@media (max-width:600px){
+  #artistMoneyView > .agent-tabs{display:flex !important;width:100%}
+  #artistMoneyView > .agent-tabs > .agent-tab{flex:1;text-align:center}
+  #artistMoneyView .mny-hero{min-height:170px;border-radius:22px}
+  #artistMoneyView .mny-hero-in{padding:22px 20px 20px}
+  #artistMoneyView .mny-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #artistMoneyView .mny-stat:last-child{grid-column:1 / -1}
+  #artistMoneyView .mny-two{grid-template-columns:1fr;gap:0}
+  #artistMoneyView .mny-sec-head .mny-btn{width:100%;justify-content:center}
+}
+</style>
+<script>
+(function(){function d(){var e=document.getElementById('mnyDate');if(e)e.textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',d);else d();})();
+</script>
 <style id="aiad-share-menu">
 .aiad-share-menu{position:fixed;z-index:10050;width:236px;background:#15151d;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:8px;opacity:0;transform:translateY(4px) scale(.98);transition:opacity .14s ease,transform .14s ease;font-family:var(--font-body)}
 .aiad-share-menu.open{opacity:1;transform:none}
