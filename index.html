@@ -51152,35 +51152,45 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
 </script>
 <style id="aiad-bridge-motion">
 @keyframes bmBreathe{0%,100%{transform:translateY(0) scale(1.02) rotate(0deg)}25%{transform:translateY(-1.2%) scale(1.035) rotate(.7deg)}50%{transform:translateY(-.4%) scale(1.03) rotate(0deg)}75%{transform:translateY(-1%) scale(1.035) rotate(-.7deg)}}
-@keyframes bmBlink{0%,93%,100%{transform:scaleY(0)}95.5%,97%{transform:scaleY(1)}}
-html.aiad-bm .crew-face.bm>img,html.aiad-bm .crew-face.bm>.bm-eyes{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
-html.aiad-bm .crew-face.bm>.bm-eyes{position:absolute;inset:0;pointer-events:none;z-index:1}
-html.aiad-bm .bm-lid{position:absolute;top:38.3%;width:11.5%;height:5.6%;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;
-  background:linear-gradient(to bottom,#d49886 0,#c98a78 72%,#3a1c1f 86%,#3a1c1f 100%);animation:bmBlink 4.6s linear infinite}
-html.aiad-bm .bm-lid.l{left:35.4%}html.aiad-bm .bm-lid.r{left:53.5%}
-html.aiad-bm img.crew-adv-img[src$="bridge.webp"]{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
-@media (prefers-reduced-motion:reduce){html.aiad-bm .crew-face.bm>img,html.aiad-bm .crew-face.bm>.bm-eyes,html.aiad-bm .bm-lid,html.aiad-bm img.crew-adv-img{animation:none}}
+html.aiad-bm .crew-face>img,html.aiad-bm img.crew-adv-img{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
+html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
+.bm-vid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 12px}
+.bm-vid video{width:176px;height:176px;border-radius:24px;object-fit:cover;background:#0e0816;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--crew,#D9A3FF) 70%,transparent),0 18px 40px color-mix(in srgb,var(--crew,#D9A3FF) 25%,transparent)}
+.bm-vid button{border:0;border-radius:99px;padding:6px 14px;font-size:.78rem;font-weight:700;cursor:pointer;color:#0b0612;background:var(--crew,#D9A3FF)}
+@media (max-width:600px){.bm-vid video{width:148px;height:148px;border-radius:20px}}
+@media (prefers-reduced-motion:reduce){html.aiad-bm .crew-face>img,html.aiad-bm img.crew-adv-img{animation:none}}
 </style>
 <script id="aiad-bridge-motion-js">
 (function () {
   'use strict';
-  // Bridge sample: gentle breathing, small head turn, blink. Preview only (?bm=1).
-  function on() { return /[?&]bm=1/.test(location.search); }
-  if (!on()) return;
+  // Crew sample: portraits breathe and turn a little; opening an agent plays their hello clip. Preview only (?bm=1).
+  if (!/[?&]bm=1/.test(location.search)) return;
   document.documentElement.classList.add('aiad-bm');
-  function dress() {
-    document.querySelectorAll('.crew-face:not(.bm)').forEach(function (f) {
-      var img = f.querySelector('img');
-      if (!img || !/\/bridge\.webp$/.test(img.getAttribute('src') || '')) return;
-      f.classList.add('bm');
-      var e = document.createElement('span');
-      e.className = 'bm-eyes';
-      e.innerHTML = '<i class="bm-lid l"></i><i class="bm-lid r"></i>';
-      f.appendChild(e);
-    });
+  var BASE = 'https://uapiytquwuhtewqieegx.supabase.co/storage/v1/object/public/artist-media/agents/';
+  var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
+    brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
+  function show(key) {
+    var t = document.getElementById('stageAgentThread');
+    var name = CLIP[key];
+    if (!t || !name) return;
+    var old = t.querySelector('.bm-vid'); if (old) old.remove();
+    var box = document.createElement('div');
+    box.className = 'bm-vid';
+    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + BASE + name + '.mp4"></video><button type="button" hidden>Play again</button>';
+    t.insertBefore(box, t.firstChild);
+    var v = box.querySelector('video'), b = box.querySelector('button');
+    v.onended = function () { b.hidden = false; };
+    b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
+    v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
   }
-  dress();
-  new MutationObserver(function () { dress(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('.specialized-agent-card[data-crew]');
+    if (!card) return;
+    var key = card.getAttribute('data-crew');
+    var m = document.getElementById('stageAgentModal');
+    if (m && m.getAttribute('data-crew') === key) show(key);
+  });
 })();
 </script>
 <style id="aiad-release-sheet">
