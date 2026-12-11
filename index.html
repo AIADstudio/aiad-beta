@@ -30819,6 +30819,37 @@ function toggleAgeRange(btn) {
             setTimeout(() => document.getElementById('stageAgentInput').focus(), 50);
         };
 
+        // The artist's own counts, for the crew. Spotify doesn't share monthly listeners
+        // (or followers, popularity, top tracks) with apps, so the only real Spotify
+        // numbers are the ones the artist typed in. Without this line the agents saw
+        // Spotify's empty answer and treated it as zero.
+        async function aiadOwnCountsContext(sess) {
+            try {
+                if (!window.db || !sess) return '';
+                const { data } = await window.db.from('artist_stats')
+                    .select('self_reported,spotify_stats').eq('user_id', sess.user.id).maybeSingle();
+                if (!data) return '';
+                const canon = data.self_reported || {};
+                const legacy = (data.spotify_stats && data.spotify_stats.self_reported) || {};
+                const n = (...v) => v.find((x) => typeof x === 'number' && x >= 0);
+                const rows = [
+                    ['Spotify monthly listeners', n(canon.spotify_monthly_listeners, legacy.monthly_listeners)],
+                    ['Spotify followers',         n(canon.spotify_followers, legacy.spotify_followers)],
+                    ['Instagram followers',       n(canon.instagram_followers, legacy.instagram_followers)],
+                    ['TikTok followers',          n(canon.tiktok_followers, legacy.tiktok_followers)],
+                    ['YouTube subscribers',       n(canon.youtube_subscribers, legacy.youtube_subscribers)],
+                ].filter(([, v]) => typeof v === 'number');
+                const when = canon.updated_at || legacy._updated_at;
+                const date = when ? new Date(when).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+                const lines = rows.map(([k, v]) => '- ' + k + ': ' + v.toLocaleString());
+                return '[Artist\'s own counts, typed in by the artist' + (date ? ' on ' + date : '') + ']\n'
+                    + (lines.length ? lines.join('\n') + '\n' : 'None entered yet.\n')
+                    + 'Spotify does not share monthly listeners, followers, popularity or top tracks with apps. '
+                    + 'A missing or empty Spotify figure in the artist data means Spotify did not share it, not that it is zero. '
+                    + 'Use the monthly listeners above as the artist\'s Spotify number.';
+            } catch (e) { return ''; }
+        }
+
         window.closeStageAgent = function () {
             document.getElementById('stageAgentModal').style.display = 'none';
             activeStage = null;
@@ -31054,7 +31085,7 @@ function toggleAgeRange(btn) {
                         stage: activeStage.key,
                         user_id: sess.user.id,
                         message,
-                        ...(activeContext ? { context: activeContext } : {}),
+                        ...(await (async () => { const c = [activeContext, await aiadOwnCountsContext(sess)].filter(Boolean).join('\n\n'); return c ? { context: c } : {}; })()),
                     }),
                 });
                 const data = await res.json();
@@ -31337,7 +31368,7 @@ function toggleAgeRange(btn) {
             };
             const rowScanned = rowFetched ? rowFetched.toLocaleDateString() : null;
             return {
-                spotify:   of(sp, 'Spotify', typeof sp.followers === 'number' && typeof sp.popularity === 'number'),
+                spotify:   of(sp, 'Spotify', typeof sp.followers === 'number' && sp.followers > 0 && typeof sp.popularity === 'number'),
                 youtube:   of(yt, 'YouTube', typeof yt.subscribers === 'number'),
                 instagram: of((row && row.instagram_stats) || {}, 'Instagram', typeof ((row && row.instagram_stats) || {}).followers === 'number'),
                 tiktok:    { kind: 'none', label: 'TikTok',    fresh: false, scanned: rowScanned },
@@ -31385,7 +31416,14 @@ function toggleAgeRange(btn) {
                     const premiumWait = p.key === 'spotify' && /premium/i.test(String(err))
                         ? ' If Premium was just turned on, Spotify can take a few hours to allow it.' : '';
                     html = `<span style="color:#f59e0b;">${dot('#f59e0b')}Didn’t respond on the last scan: ${escHtml(err)}${premiumWait}</span>`;
-                } else if (src.kind === 'api' || (p.key === 'spotify' && on && sp.name)) {
+                } else if (p.key === 'spotify' && on && src.kind !== 'api' && src.kind !== 'third') {
+                    // Spotify answers with the artist's name and photo only. Say plainly that the
+                    // numbers are the artist's own, so the page found never reads as Live data.
+                    const srAll = Object.assign({}, sp.self_reported || {}, row.self_reported || {});
+                    const hasOwn = typeof srAll.spotify_monthly_listeners === 'number' || (srAll.monthly_listeners !== undefined && srAll.monthly_listeners !== null && srAll.monthly_listeners !== '');
+                    const found = sp.name ? `Found your page: ${escHtml(sp.name)}. ` : 'Saved. ';
+                    html = `${dot('#64748b')}${found}Spotify doesn’t share monthly listeners with apps, so ${hasOwn ? 'the numbers above are yours.' : 'type yours above from Spotify for Artists.'}`;
+                } else if (src.kind === 'api') {
                     const fresh = src.kind === 'api' && src.fresh;
                     const lead = fresh ? `<span style="color:#22c55e;">${dot('#22c55e')}Live</span>`
                                        : `${dot('#64748b')}via ${escHtml(src.label)}${src.scanned ? ' · last scanned ' + escHtml(src.scanned) : ''}`;
@@ -50846,8 +50884,11 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   #artistAgentsView .agent-panel-header .agent-panel-info{display:none !important}
   #artistAgentsView .hero-stack{padding-left:12px;min-width:0}
   #artistAgentsView .agent-panel-header{gap:8px !important}
-  #artistAgentsView .hero-stack .crew-face{width:27px;height:27px;border-width:1.5px}
-  #artistAgentsView .hero-stack button{margin-left:-12px}
+  #artistAgentsView .hero-stack .crew-face{width:23px;height:23px;border-width:1.5px}
+  #artistAgentsView .hero-stack button{margin-left:-11px}
+  #artistAgentsView .agent-panel-header{flex-wrap:nowrap !important;min-width:0}
+  #artistAgentsView .agent-panel-header > *{min-width:0}
+  #artistAgentsView .agent-panel-header .credits-value,#artistAgentsView .agent-panel-header [class*=credit]{padding-left:8px !important;padding-right:8px !important}
   #artistAgentsView .agent-panel-header #agentExportBtn{font-size:0 !important;padding:7px 11px !important;margin-left:auto !important}
   #artistAgentsView .agent-panel-header #agentExportBtn::after{content:"PDF";font-size:.74rem}
   #artistAgentsView .agent-context-summary.hero-slim{display:block !important}
