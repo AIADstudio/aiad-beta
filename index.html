@@ -50919,7 +50919,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .studio-agent-col.crew-adv{position:static !important;margin-top:34px;order:1 !important;max-height:none !important}
 }
 @media (max-width:600px){
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-grid{grid-template-columns:1fr !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field{padding:10px 12px !important}
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .control-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt){min-height:130px !important;height:130px !important;padding:16px 18px !important}
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicGenerateBtn,.pv3-go){width:100%}
@@ -50932,6 +50932,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
 html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick label{font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
 html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick select{background:transparent !important;border:0 !important;padding:2px 0 !important;font-size:.92rem !important;border-radius:0 !important}
 html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#songwritingHistoryList,#mixmediaHistoryList,#merchHistoryList) > div{border-radius:18px !important;background:rgba(255,255,255,.03) !important;border-color:rgba(255,255,255,.08) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-tabs:has(> #musicTabCreate){margin-bottom:4px !important}
 /* collapsed side menu: keep the Creative Studio list closed until the menu opens */
 @media (hover:hover) and (pointer:fine){
   html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-submenu.open{max-height:0 !important}
