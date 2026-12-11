@@ -32610,6 +32610,8 @@ function toggleAgeRange(btn) {
                     const txt = (el.textContent || '').trim().toLowerCase();
                     if (txt.length < 3 || txt.length > 60) return;
                     if (_verifiedNames.has(txt)) {
+                        // A card that already shows its own check next to the name keeps just that one.
+                        if (el.parentElement && el.parentElement.querySelector(':scope > [title="Verified"], :scope > .aiad-verified')) { el.__badged = true; return; }
                         el.insertAdjacentHTML('beforeend', BADGE);
                         el.__badged = true;
                     }
