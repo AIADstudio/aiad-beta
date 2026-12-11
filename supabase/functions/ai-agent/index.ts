@@ -12,7 +12,9 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? SERVICE_KEY;
 // Opus, to match the answer quality of the seeded demo rows (which all record
 // claude-opus-4-6). max_tokens was 1000, which truncated real strategy answers
 // mid-thought; 4000 lets a full rollout plan land.
-const MODEL = 'claude-opus-4-6';
+// Set by the ANTHROPIC_MODEL secret (shared with stage-agent and specialized-agent),
+// so one secret switches every agent together. Falls back to the earlier model.
+const MODEL = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-opus-4-6';
 const MAX_TOKENS = 4000;
 
 // The credit the client spends before calling us, so a failure can hand it back.
