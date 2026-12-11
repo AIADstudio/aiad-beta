@@ -41585,6 +41585,7 @@ window.AIAD_PROMPTS = [
 
     function setDest(key, value) {
         var D = RS.dest;
+        if (key === 'aiad_distribution' && (window.aiadRS1 && aiadRS1())) value = false;
         if (key === 'aiad_distribution' || key === 'external_distributor') {
             // Independent: a pack is something the artist uploads, not a delivery, so
             // it does not contend with a release that is already out somewhere.
@@ -41654,10 +41655,10 @@ window.AIAD_PROMPTS = [
                      'No threshold, no pro-rata pool, no cut of your masters or publishing.' +
                    '</div>' +
                    '<div class="rw-dest-meta">Free — included in your subscription.</div>') +
-          destCard('aiad_distribution', 'Prepare for your distributor',
+          ((window.aiadRS1 && aiadRS1()) ? '' : destCard('aiad_distribution', 'Prepare for your distributor',
                    'Get a ready-to-upload pack — WAV masters, 3000×3000 artwork, and a metadata sheet in your ' +
                    'distributor’s field order. You upload it there; AIAD never delivers to DSPs on your behalf.',
-                   D.aiad_distribution, false, distInner) +
+                   D.aiad_distribution, false, distInner)) +
           destCard('external_distributor', 'Already distributed elsewhere',
                    'Keep your current distributor. AIAD links to the release rather than delivering it.',
                    D.external_distributor, false, extInner) +
@@ -41701,7 +41702,7 @@ window.AIAD_PROMPTS = [
         // 'prepared', not 'pending': nothing is queued and nothing is owed. The row
         // records that the artist wants a pack, and distributor-pack stamps it with
         // provider_ref and delivered_at once one is actually built.
-        if (D.aiad_distribution) wanted.aiad_distribution = { status: 'prepared' };
+        if (D.aiad_distribution && !(window.aiadRS1 && aiadRS1())) wanted.aiad_distribution = { status: 'prepared' };
         if (D.external_distributor) {
             wanted.external_distributor = {
                 status: 'delivered',
@@ -42042,10 +42043,11 @@ window.AIAD_PROMPTS = [
             row('Split sheet', R.split_sheet_url ? docLabel(R.split_sheet_url) : (multiWriterTracks().length ? 'REQUIRED' : 'Not required')) +
           '</div>' +
           '<h4 class="rw-h4">Tracks</h4><div class="rw-review">' + tracks + '</div>' +
+          ((window.aiadRS1 && aiadRS1()) ? aiadSheet.sheetBlock('review') :
           '<h4 class="rw-h4">Your distributor</h4>' +
           '<p class="rw-sub">AIAD does not deliver to DSPs. Download the pack and upload it yourself — ' +
             'you can do this now or any time after QC.</p>' +
-          '<div id="rwPackHost" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;"></div>' +
+          '<div id="rwPackHost" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;"></div>') +
           '<div class="rw-declaration">' +
             '<h4 class="rw-h4">Declaration</h4>' +
             '<p>I confirm that the information in this submission is accurate and complete, that I own or control all rights necessary to grant AIAD the license in the AIAD Streaming License Agreement, that all samples and interpolations are cleared, and that my origin declaration is truthful. I understand AIAD relies on these statements and that false statements may result in removal of my catalog and termination of my account.</p>' +
@@ -42070,12 +42072,13 @@ window.AIAD_PROMPTS = [
           '<p class="rw-sub">“' + esc(RS.release.title || '') + '” is with QC.</p>' +
           '<div class="rw-ref">' + esc(RS.submissionRef) + '</div>' +
           '<p class="rw-sub">QC review takes 1–3 business days. AIAD checks audio, artwork, metadata, splits, and clearances. If something fails you get the specific reason and the specific fix, not a generic rejection. Then it goes live on your go-live date.</p>' +
+          ((window.aiadRS1 && aiadRS1()) ? aiadSheet.sheetBlock('done') :
           '<h4 class="rw-h4">Your distributor</h4>' +
           '<p class="rw-sub">QC is AIAD\u2019s own check. Delivery to DSPs is still yours — download the pack ' +
             'and upload it to your distributor whenever you\u2019re ready.</p>' +
-          '<div id="rwPackHost" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;"></div>' +
+          '<div id="rwPackHost" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;"></div>') +
           '<div class="rw-actions">' +
-            '<button class="rw-btn rw-btn-primary" onclick="AIADRelease.downloadSheet()">Download submission sheet</button>' +
+            ((window.aiadRS1 && aiadRS1()) ? '' : '<button class="rw-btn rw-btn-primary" onclick="AIADRelease.downloadSheet()">Download submission sheet</button>') +
             '<button class="rw-btn" onclick="AIADRelease.startAnother()">Start another release</button>' +
           '</div>' +
         '</div>';
@@ -42327,6 +42330,7 @@ window.AIAD_PROMPTS = [
             banner('Nothing to download yet — fill in the release information first.');
             return;
         }
+        if (window.aiadSheet && aiadSheet.on()) { aiadSheet.save(aiadSheet.fromRS(RS)); return; }
         var name = 'AIAD-' + (RS.submissionRef || (RS.release.title || 'release').replace(/[^A-Za-z0-9]+/g, '-')) + '.txt';
         var blob = new Blob([buildSheet()], { type: 'text/plain;charset=utf-8' });
         var url = URL.createObjectURL(blob);
@@ -44855,7 +44859,7 @@ body.aiad-demo .rv-embed{display:none !important}
     }
 
     function destChips(relId) {
-        var d = LS.dests[relId] || [];
+        var d = (LS.dests[relId] || []).filter(function (x) { return !(x.destination === 'aiad_distribution' && (window.aiadRS1 && aiadRS1())); });
         if (!d.length) return '';
         return d.map(function (x) {
             var name = x.destination === 'aiad_streaming' ? 'AIAD Streaming'
@@ -44886,6 +44890,7 @@ body.aiad-demo .rv-embed{display:none !important}
               '</div>' +
             '</div>' + notes +
             '<div class="lb-tracks">' + ts.map(function (t) { return trackRow(t); }).join('') + '</div>' +
+            (window.aiadSheet ? aiadSheet.cardBits(r.id) : '') +
         '</div>';
     }
 
@@ -44901,7 +44906,7 @@ body.aiad-demo .rv-embed{display:none !important}
 
     function viewReleases() {
         var withRel = LS.releases;
-        if (!withRel.length) return empty('No releases yet. Distribute is where they start.');
+        if (!withRel.length) return empty((window.aiadRS1 && aiadRS1()) ? 'No releases yet. Release info is where they start.' : 'No releases yet. Distribute is where they start.');
         var buckets = {};
         withRel.forEach(function (r) { (buckets[releaseGroup(r)] = buckets[releaseGroup(r)] || []).push(r); });
         return GROUP_ORDER.filter(function (g) { return buckets[g]; }).map(function (g) {
@@ -51005,6 +51010,192 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
+<style id="aiad-release-sheet">
+.lbx-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.lbx-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text-primary,#fff);font-size:.8rem;font-weight:500;cursor:pointer;font-family:inherit}
+.lbx-btn:hover{border-color:rgba(255,255,255,.3)}
+.lbx-btn svg{width:14px;height:14px}
+.lbx-dl{border:none;background:linear-gradient(90deg,#ff2bd6,#22b8ff);color:#fff}
+.lbx-cred{display:none;margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.lbx-cred.open{display:block}
+.lbx-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.lbx-fact{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;min-width:0}
+.lbx-fact span{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted,rgba(255,255,255,.5))}
+.lbx-fact b{display:block;font-size:.82rem;font-weight:500;color:var(--text-primary,#fff);overflow-wrap:anywhere;margin-top:2px}
+.lbx-song{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.lbx-song-t{font-size:.86rem;font-weight:600;color:var(--text-primary,#fff);margin-bottom:6px}
+.lbx-cr{display:flex;gap:10px;font-size:.78rem;line-height:1.5;padding:2px 0}
+.lbx-cr span{flex:0 0 96px;color:var(--text-muted,rgba(255,255,255,.5))}
+.lbx-cr b{font-weight:400;color:var(--text-secondary,rgba(255,255,255,.85));overflow-wrap:anywhere;min-width:0}
+.lbx-none{font-size:.78rem;color:var(--text-muted,rgba(255,255,255,.5))}
+@media (max-width:600px){.lbx-facts{grid-template-columns:1fr 1fr}.lbx-cr span{flex-basis:80px}.lbx-btn{flex:1 1 auto;justify-content:center}}
+</style>
+<script id="aiad-release-sheet-js">
+(function () {
+  'use strict';
+  /* Release sheet + credits (Dec 11 2026, H): AIAD does not distribute yet, so the
+     release flow captures every detail and hands the artist a spreadsheet to load
+     into their own distributor. The same details show on each song in Library. */
+  function on() { return /[?&]rs=1/.test(location.search); }
+  window.aiadRS1 = on;
+  function db() { return window.db; }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function ymd(v) { if (!v) return ''; var s = String(v); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : ''; }
+  function yn(b) { return b ? 'Yes' : 'No'; }
+  function niceDate(v) { var s = ymd(v); if (!s) return ''; var d = new Date(s + 'T12:00:00'); return d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function dur(s) { s = Number(s) || 0; if (!s) return ''; return Math.floor(s / 60) + ':' + ('0' + Math.round(s % 60)).slice(-2); }
+  var WRITER = { songwriter: 1, composer: 1, lyricist: 1 };
+  var PROD = { producer: 1, co_producer: 1, additional_production: 1 };
+  var FEAT = { featured: 1, featured_performer: 1 };
+  var ROLE_LABEL = { songwriter: 'Writer', producer: 'Producer', co_producer: 'Co-producer', additional_production: 'Additional production',
+    mixing_engineer: 'Mixing engineer', mastering_engineer: 'Mastering engineer', featured_performer: 'Featured', musician: 'Musician' };
+  function roleOf(c) { return String(c.role || '').toLowerCase(); }
+  function named(c) { return (c.stage_name || c.legal_name || '').trim(); }
+  var ORIGIN = { human: 'Made by people', ai_assisted: 'Made with AI help', ai_generated: 'Made by AI' };
+
+  // ── Data: { rel, tracks: [track + contributors[]], outThrough, outUrl } ──
+  async function load(releaseId) {
+    var c = db(); if (!c || !releaseId) throw new Error('Sign in first.');
+    var r = await c.from('releases').select('*').eq('id', releaseId).maybeSingle();
+    if (r.error || !r.data) throw new Error('Could not read that release.');
+    var t = await c.from('tracks').select('*').eq('release_id', releaseId);
+    if (t.error) throw new Error('Could not read the songs.');
+    var tracks = (t.data || []).slice().sort(function (a, b) { return (a.track_number || 0) - (b.track_number || 0); });
+    var by = {};
+    if (tracks.length) {
+      var k = await c.from('track_contributors').select('*').in('track_id', tracks.map(function (x) { return x.id; }));
+      if (k.error) throw new Error('Could not read the credits.');
+      (k.data || []).forEach(function (x) { (by[x.track_id] = by[x.track_id] || []).push(x); });
+    }
+    tracks.forEach(function (x) { x.contributors = by[x.id] || []; });
+    var d = await c.from('release_destinations').select('destination,external_distributor,external_release_url').eq('release_id', releaseId);
+    var ext = (d.data || []).filter(function (x) { return x.destination === 'external_distributor'; })[0] || {};
+    return { rel: r.data, tracks: tracks, outThrough: ext.external_distributor || '', outUrl: ext.external_release_url || '' };
+  }
+  function fromRS(RS) {
+    var D = RS.dest || {};
+    return { rel: RS.release || {}, tracks: (RS.tracks || []).map(function (t, i) {
+        var o = {}; for (var k in t) o[k] = t[k]; if (!o.track_number) o.track_number = i + 1;
+        o.contributors = (t.contributors || []).filter(function (c) { return (c.legal_name || '').trim() || (c.stage_name || '').trim(); });
+        return o; }),
+      outThrough: D.external_distributor ? (D.external_name === 'Other' ? D.external_other : D.external_name) || '' : '',
+      outUrl: D.external_distributor ? D.external_url || '' : '' };
+  }
+
+  function shape(t) {
+    var cs = t.contributors || [];
+    var w = cs.filter(function (c) { return WRITER[roleOf(c)]; });
+    var pick = function (set) { return cs.filter(function (c) { return set[roleOf(c)]; }).map(function (c) {
+      var r = roleOf(c); return named(c) + (r === 'co_producer' ? ' (co-producer)' : r === 'additional_production' ? ' (additional)' : ''); }).filter(Boolean); };
+    var other = cs.filter(function (c) { var r = roleOf(c); return !WRITER[r] && !PROD[r] && !FEAT[r]; })
+      .map(function (c) { return (ROLE_LABEL[roleOf(c)] || c.role) + ': ' + named(c) + (c.instrument ? ' (' + c.instrument + ')' : ''); });
+    return {
+      writers: w.map(function (c) { return (c.legal_name || named(c)) + ' ' + (Number(c.share_percent) || 0) + '%'; }),
+      publishers: w.map(function (c) { return c.publisher_name ? (c.legal_name || named(c)) + ': ' + c.publisher_name : ''; }).filter(Boolean),
+      pros: w.map(function (c) { return c.pro ? (c.legal_name || named(c)) + ': ' + c.pro + (c.ipi_cae ? ' (IPI ' + c.ipi_cae + ')' : '') : ''; }).filter(Boolean),
+      producers: pick(PROD), featured: pick(FEAT), other: other
+    };
+  }
+
+  // ── The sheet: one row per song, opens in Excel, Numbers and Google Sheets ──
+  var HEADER = ['Release Title', 'Release Version', 'Release Type', 'Primary Artist', 'Featured Artists', 'Label', 'UPC',
+    'Release Date', 'Original Release Date', 'Already Out Through', 'Link To Release', 'Primary Genre', 'Secondary Genre',
+    'Language', 'Explicit (release)', 'Territories', '℗ Line', '© Line',
+    'Track #', 'Track Title', 'Track Version', 'ISRC', 'Track Explicit', 'Lyrics Language', 'Duration',
+    'Songwriters (legal name and split)', 'Publishers', 'PRO and IPI', 'Producers', 'Featured on Track', 'Other Credits',
+    'Cover Song', 'Original Writers (if cover)', 'Contains a Sample', 'How It Was Made'];
+  function cell(v) { var s = String(v == null ? '' : v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function csv(data) {
+    var r = data.rel || {}, L = [HEADER.map(cell).join(',')];
+    var terr = r.territory_mode === 'excluded' ? 'Worldwide except ' + (r.excluded_territories || []).join(', ') : 'Worldwide';
+    (data.tracks.length ? data.tracks : [{ contributors: [] }]).forEach(function (t) {
+      var s = shape(t);
+      L.push([r.title, r.version_subtitle, r.release_type, r.primary_artist_name, (r.featured_artists || []).join(', '), r.label_name, r.upc,
+        ymd(r.go_live_at), ymd(r.original_release_date), data.outThrough, data.outUrl, r.primary_genre, r.secondary_genre,
+        r.language, yn(r.parental_advisory === 'explicit'), terr, r.p_line, r.c_line,
+        t.track_number, t.title, t.version_subtitle, t.isrc, t.title ? yn(t.explicit) : '', t.lyrics_language, dur(t.duration_seconds),
+        s.writers.join('; '), s.publishers.join('; '), s.pros.join('; '), s.producers.join('; '), s.featured.join('; '), s.other.join('; '),
+        t.title ? yn(t.is_cover) : '', t.is_cover ? t.cover_original_writers : '', t.title ? yn(t.contains_sample) : '', ORIGIN[t.origin] || ''
+      ].map(cell).join(','));
+    });
+    return '﻿' + L.join('\r\n') + '\r\n';
+  }
+  function save(data) {
+    var name = ((data.rel && data.rel.title) || 'release').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'release';
+    var blob = new Blob([csv(data)], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name + '-sheet.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    try { if (window.showToast) showToast('Sheet downloaded. Open it in Excel or Google Sheets.'); } catch (e) {}
+  }
+  async function download(releaseId) {
+    try { save(await load(releaseId)); }
+    catch (e) { try { showToast(e.message || 'Could not build the sheet.'); } catch (x) {} }
+  }
+
+  // ── Credits on each song in Library ──
+  function factRow(k, v) { return v ? '<div class="lbx-fact"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>' : ''; }
+  function creditsHtml(data) {
+    var r = data.rel || {};
+    var rel = factRow('UPC', r.upc) + factRow('Release date', niceDate(r.go_live_at)) + factRow('First came out', niceDate(r.original_release_date)) +
+      factRow('Out through', data.outThrough) + factRow('Genre', [r.primary_genre, r.secondary_genre].filter(Boolean).join(' / ')) +
+      factRow('Label', r.label_name) + factRow('Language', r.language) + factRow('Explicit', r.parental_advisory ? yn(r.parental_advisory === 'explicit') : '') +
+      factRow('℗', r.p_line) + factRow('©', r.c_line);
+    var songs = data.tracks.map(function (t, i) {
+      var s = shape(t);
+      var line = function (k, arr) { return arr.length ? '<div class="lbx-cr"><span>' + esc(k) + '</span><b>' + esc(arr.join(', ')) + '</b></div>' : ''; };
+      var body = line('Writers', s.writers) + line('Publishers', s.publishers) + line('PRO', s.pros) + line('Producers', s.producers) +
+        line('Featured', s.featured) + line('Other credits', s.other) + line('ISRC', t.isrc ? [t.isrc] : []) +
+        line('Made', ORIGIN[t.origin] ? [ORIGIN[t.origin]] : []) + (t.contains_sample ? line('Sample', ['Yes']) : '') +
+        (t.is_cover ? line('Cover of', [t.cover_original_writers || 'Yes']) : '');
+      return '<div class="lbx-song"><div class="lbx-song-t">' + (i + 1) + '. ' + esc(t.title || 'Untitled') + '</div>' +
+        (body || '<div class="lbx-none">No credits yet.</div>') + '</div>';
+    }).join('');
+    return '<div class="lbx-facts">' + (rel || '<div class="lbx-none">No release details yet.</div>') + '</div>' + songs;
+  }
+  var cache = {};
+  async function toggle(releaseId, btn) {
+    var box = document.getElementById('lbx-' + releaseId);
+    if (!box) return;
+    if (box.classList.contains('open')) { box.classList.remove('open'); if (btn) btn.textContent = 'Credits and details'; return; }
+    box.classList.add('open'); if (btn) btn.textContent = 'Hide credits';
+    box.innerHTML = '<div class="lbx-none">Loading…</div>';
+    try { cache[releaseId] = await load(releaseId); box.innerHTML = creditsHtml(cache[releaseId]); }
+    catch (e) { box.innerHTML = '<div class="lbx-none">' + esc(e.message) + '</div>'; }
+  }
+  function cardBits(releaseId) {
+    if (!on()) return '';
+    var id = esc(releaseId);
+    return '<div class="lbx-actions">' +
+      '<button type="button" class="lbx-btn" onclick="aiadSheet.toggle(\'' + id + '\', this)">Credits and details</button>' +
+      '<button type="button" class="lbx-btn lbx-dl" onclick="aiadSheet.download(\'' + id + '\')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+        'Download the sheet</button></div><div class="lbx-cred" id="lbx-' + id + '"></div>';
+  }
+  function sheetBlock(where) {
+    return '<h4 class="rw-h4">Sheet for your distributor</h4>' +
+      '<p class="rw-sub">AIAD doesn’t send music to Spotify or Apple yet. Download the sheet with every detail and credit, ' +
+        'and load it into your distributor. You can download it again any time from Library.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;' + (where === 'done' ? 'justify-content:center;' : '') + '">' +
+        '<button class="rw-btn rw-btn-primary" onclick="AIADRelease.downloadSheet()">Download the sheet</button></div>';
+  }
+  function relabel() {
+    if (!on()) return;
+    var tab = document.querySelector('#artistCatalogView .agent-tab[data-agent-tab="distribute"]');
+    if (tab && tab.textContent !== 'Release info') tab.textContent = 'Release info';
+    var h = document.querySelector('#artistDistributeView .view-title');
+    if (h && h.textContent !== 'Release info') {
+      h.textContent = 'Release info';
+      var p = h.parentElement.querySelector('.view-subtitle');
+      if (p) p.textContent = 'Put in every detail and credit for a song, whether it’s already out or coming soon. Download the sheet for your distributor, and put it on AIAD Streaming if you want.';
+    }
+    var fab = document.getElementById('aiadReleaseDlBtn');
+    if (fab) { var sp = fab.querySelector('span'); if (sp && sp.textContent !== 'Distributor sheet') { sp.textContent = 'Distributor sheet'; fab.title = 'Download the sheet for your distributor'; } }
+  }
+  if (on()) { setInterval(relabel, 800); }
+  window.aiadSheet = { on: on, load: load, fromRS: fromRS, csv: csv, save: save, download: download, toggle: toggle, cardBits: cardBits, sheetBlock: sheetBlock };
+})();
+</script>
 <style id="aiad-press-guide">
 .pg-card{position:relative;margin:0 0 22px;border-radius:22px;border:1px solid rgba(255,122,184,.28);background:radial-gradient(120% 90% at 0% 0%,rgba(255,0,255,.10),transparent 55%),radial-gradient(120% 90% at 100% 100%,rgba(0,212,255,.08),transparent 55%),#0c0c14;color:#fff;font-family:Inter,-apple-system,sans-serif;overflow:hidden}
 .pg-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -51529,7 +51720,7 @@ select.pg-in{appearance:auto}
       var url = await chat.ask({ kind: 'text', text: 'Paste a link to the song on Spotify, Apple Music or YouTube, so we can see it’s out.', ph: 'https://open.spotify.com/…',
         check: function (v) { return /^https?:\/\/\S+\.\S+/.test(v) ? '' : 'Paste the full link, starting with https://'; } });
       A.setDest('external_url', url);
-    } else {
+    } else if (!(window.aiadRS1 && aiadRS1())) {
       var pack = await chat.ask({ text: 'Do you also want a ready-to-upload pack for your distributor? You upload it to them yourself.',
         choices: [{ l: 'Yes', v: true }, { l: 'No', v: false }] });
       A.setDest('aiad_distribution', pack);
@@ -51589,6 +51780,7 @@ select.pg-in{appearance:auto}
         '<input class="pg-in" id="pgDeclName" placeholder="Your full legal name" value="' + esc(legal) + '" style="width:100%">' +
         '<label class="pg-check"><input type="checkbox" id="pgDeclAgree"> I agree</label>' +
         '<div class="pg-actions"><button type="button" class="pg-go" id="pgSubmit">Submit</button>' +
+        ((window.aiadRS1 && aiadRS1()) ? '<button type="button" class="pg-ghost" id="pgSheet">Download the sheet</button>' : '') +
         '<button type="button" class="pg-ghost" id="pgForm">Change something in the form</button></div>';
       chat.say('Here’s everything. Have a last look, sign, and tap Submit.');
       var act = await chat.card(html, function (z, fin) {
@@ -51598,6 +51790,7 @@ select.pg-in{appearance:auto}
           fin({ nm: nm, ok: ok });
         };
         z.querySelector('#pgForm').onclick = function () { fin('form'); };
+        var sh = z.querySelector('#pgSheet'); if (sh) sh.onclick = function () { A.downloadSheet(); };
       });
       chat.clear();
       if (act === 'form') {
@@ -51613,6 +51806,12 @@ select.pg-in{appearance:auto}
       chat.clear();
       if (RS.submissionRef) {
         chat.say('Done. “' + r.title + '” is with our team. They check it in 1 to 3 business days, and you’ll hear back either way. Your number is ' + RS.submissionRef + '.');
+        if ((window.aiadRS1 && aiadRS1())) {
+          chat.say('Your sheet has every detail and credit, ready to load into your distributor. AIAD doesn’t send music to Spotify or Apple yet.');
+          await chat.card('<div class="pg-actions"><button type="button" class="pg-go" id="pgSheet2">Download the sheet</button></div>', function (z) {
+            z.querySelector('#pgSheet2').onclick = function () { A.downloadSheet(); };
+          });
+        }
         return;
       }
       chat.say('It didn’t go through yet.' + (bannerText() ? '\n\n' + bannerText() : ''), 'pg-bot pg-warn');
