@@ -51010,6 +51010,144 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
+<style id="aiad-inbox2">
+.ib2-sec{margin:0 0 18px}
+.ib2-h{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:0 0 8px}
+.ib2-h .ib2-n{font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-muted)}
+.ib2-empty{padding:14px 16px;border:1px dashed var(--border-default,rgba(255,255,255,.12));border-radius:12px;color:var(--text-muted);font-size:.84rem}
+.ib2-box{background:var(--bg-card);border:1px solid var(--border-default,rgba(255,255,255,.1));border-radius:14px;overflow:hidden}
+.ib2-row{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-top:1px solid var(--border-default,rgba(255,255,255,.08));min-width:0}
+.ib2-row:first-child{border-top:0}
+.ib2-row:hover{background:rgba(255,255,255,.03)}
+.ib2-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.08);color:var(--text-primary)}
+.ib2-av img{width:30px;height:30px;border-radius:50%}
+.ib2-main{flex:1;min-width:0}
+.ib2-t{font-size:.86rem;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib2-p{font-size:.78rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ib2-time{font-size:.72rem;color:var(--text-muted);flex-shrink:0;margin-left:6px}
+.ib2-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.ib2-row.open .ib2-p{white-space:pre-wrap;overflow:visible}
+.ib2-day{padding:6px 14px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);background:rgba(255,255,255,.02);border-top:1px solid var(--border-default,rgba(255,255,255,.08))}
+.ib2-day:first-child{border-top:0}
+.ib2-fold{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.ib2-fold .ib2-chev{margin-left:auto;color:var(--text-muted);transition:transform .2s;font-size:.8rem}
+.ib2-grp.open .ib2-chev{transform:rotate(180deg)}
+.ib2-grp .ib2-list{display:none;border-top:1px solid var(--border-default,rgba(255,255,255,.08))}
+.ib2-grp.open .ib2-list{display:block}
+.ib2-tag{font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-light,var(--teal));border:1px solid var(--teal);border-radius:999px;padding:1px 7px;flex-shrink:0}
+.ib2-new{font-size:.66rem;font-weight:700;color:#000;background:var(--teal);border-radius:999px;padding:1px 7px;flex-shrink:0}
+.ib2-more{display:block;width:100%;padding:10px;background:transparent;border:0;border-top:1px solid var(--border-default,rgba(255,255,255,.08));color:var(--teal-light,var(--teal));font-size:.8rem;font-weight:600;cursor:pointer}
+@media (max-width:600px){.ib2-row{padding:10px 12px}.ib2-fold{padding:12px}}
+</style>
+<script id="aiad-inbox2-js">
+(function () {
+  'use strict';
+  /* Fan Inbox, organized (Dec 11 2026, H: "the list of message can get long").
+     Fan messages and AIAD updates are separate. AIAD updates fold into one row.
+     Only real fan messages (fan_id set) count as fan messages: the artist's own
+     Ask AIAD questions are logged in fan_questions too and belong in Ask AIAD. */
+  function on() { return /[?&]ib=1/.test(location.search); }
+  window.aiadIB2 = on;
+  if (!on()) return;
+  var PAGE = 10;
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function ago(iso) {
+    try { var d = new Date(iso), s = Math.floor((Date.now() - d) / 1000);
+      if (s < 60) return 'now'; var m = Math.floor(s / 60); if (m < 60) return m + 'm';
+      var h = Math.floor(m / 60); if (h < 24) return h + 'h'; var dd = Math.floor(h / 24); if (dd < 7) return dd + 'd';
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); } catch (e) { return ''; }
+  }
+  function dayKey(iso) {
+    var d = new Date(iso), now = new Date();
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((b - a) / 86400000);
+    if (diff <= 0) return 'Today';
+    if (diff === 1) return 'Yesterday';
+    if (diff < 7) return 'This week';
+    if (diff < 31) return 'This month';
+    return 'Earlier';
+  }
+  function grouped(rows, rowHtml) {
+    var out = '', last = null;
+    rows.forEach(function (r) { var k = dayKey(r.created_at); if (k !== last) { out += '<div class="ib2-day">' + k + '</div>'; last = k; } out += rowHtml(r); });
+    return out;
+  }
+  function initials(n) { return String(n || 'F').split(/\s+/).map(function (w) { return w[0] || ''; }).join('').toUpperCase().slice(0, 2); }
+  function fanRow(m) {
+    var name = m._name || 'A fan';
+    return '<div class="ib2-row" data-ib2="fan" data-id="' + esc(m.id) + '">'
+      + (m._unread ? '<span class="ib2-dot"></span>' : '')
+      + '<div class="ib2-av">' + esc(initials(name)) + '</div>'
+      + '<div class="ib2-main"><div class="ib2-t">' + esc(name) + (m.topic && m.topic !== 'Other' ? ' <span class="ib2-n" style="font-weight:500;color:var(--text-muted)">· ' + esc(m.topic) + '</span>' : '') + '</div>'
+      + '<div class="ib2-p">' + esc(m.question || '') + '</div></div>'
+      + '<span class="ib2-time">' + ago(m.created_at) + '</span></div>';
+  }
+  function sysRow(m) {
+    return '<div class="ib2-row" data-ib2="sys">'
+      + (m.read ? '' : '<span class="ib2-dot"></span>')
+      + '<div class="ib2-main"><div class="ib2-t">' + esc(m.subject || 'Update') + '</div>'
+      + '<div class="ib2-p">' + esc(m.body || '') + '</div></div>'
+      + '<span class="ib2-time">' + ago(m.created_at) + '</span></div>';
+  }
+  function render(list, fans, sys) {
+    var avatar = '';
+    try { var mm = /src="([^"]+)"/.exec(window._systemMsgCard ? window._systemMsgCard({ read: true }) : ''); avatar = mm ? mm[1] : ''; } catch (e) {}
+    var html = '';
+    // Fans first: it's the Fan Inbox.
+    html += '<div class="ib2-sec"><div class="ib2-h">From fans <span class="ib2-n">' + (fans.length ? fans.length : '') + '</span></div>';
+    if (!fans.length) html += '<div class="ib2-empty">No fan messages yet. When a fan writes to you, it shows here.</div>';
+    else {
+      var shown = fans.slice(0, PAGE);
+      html += '<div class="ib2-box" id="ib2Fans">' + grouped(shown, fanRow)
+        + (fans.length > PAGE ? '<button type="button" class="ib2-more" data-ib2="more">Show ' + (fans.length - PAGE) + ' more</button>' : '') + '</div>';
+    }
+    html += '</div>';
+    if (sys.length) {
+      var unread = sys.filter(function (m) { return !m.read; }).length;
+      var sorted = sys.slice().sort(function (a, b) { if (a.read !== b.read) return a.read ? 1 : -1; return new Date(b.created_at) - new Date(a.created_at); });
+      var latest = sys[0];
+      html += '<div class="ib2-sec"><div class="ib2-h">From AIAD</div>'
+        + '<div class="ib2-box ib2-grp' + (unread ? ' open' : '') + '" id="ib2Sys">'
+        + '<div class="ib2-fold" data-ib2="fold">'
+        + '<div class="ib2-av">' + (avatar ? '<img alt="" src="' + esc(avatar) + '">' : 'A') + '</div>'
+        + '<div class="ib2-main"><div class="ib2-t">Updates from AIAD <span class="ib2-n" style="font-weight:500;color:var(--text-muted)">· ' + sys.length + '</span></div>'
+        + '<div class="ib2-p">Latest: ' + esc(latest.subject || 'Update') + ' · ' + ago(latest.created_at) + '</div></div>'
+        + (unread ? '<span class="ib2-new">' + unread + ' new</span>' : '')
+        + '<span class="ib2-chev">▾</span></div>'
+        + '<div class="ib2-list">' + grouped(sorted, sysRow) + '</div></div></div>';
+    }
+    list.innerHTML = html;
+    list.onclick = function (e) {
+      var t = e.target.closest('[data-ib2]'); if (!t || !list.contains(t)) return;
+      var k = t.getAttribute('data-ib2');
+      if (k === 'fold') { t.parentElement.classList.toggle('open'); return; }
+      if (k === 'sys') { t.classList.toggle('open'); return; }
+      if (k === 'more') { var box = document.getElementById('ib2Fans'); if (box) { box.innerHTML = grouped(fans, fanRow); } return; }
+      if (k === 'fan') {
+        var m = fans.filter(function (x) { return String(x.id) === t.getAttribute('data-id'); })[0];
+        if (m) t.classList.toggle('open');
+      }
+    };
+  }
+  async function load() {
+    var uid = null; try { uid = window.aiadResolvedUserId && window.aiadResolvedUserId(); } catch (e) {}
+    if (!uid || !window.db) return;
+    var list = document.getElementById('artistInboxList'); if (!list) return;
+    var sysMount = document.getElementById('artistSystemInbox'); if (sysMount) sysMount.innerHTML = '';
+    var sys = [], fans = [];
+    try { var r = await window.db.from('messages').select('id,subject,body,read,created_at,sender_name').eq('recipient_id', uid).order('created_at', { ascending: false }).limit(100); sys = r.data || []; } catch (e) {}
+    try {
+      var f = await window.db.from('fan_questions').select('id,fan_id,question,topic,created_at').eq('artist_id', uid).not('fan_id', 'is', null).order('created_at', { ascending: false }).limit(100);
+      fans = f.data || [];
+    } catch (e) {}
+    render(list, fans, sys);
+    try { await window.db.from('messages').update({ read: true }).eq('recipient_id', uid).eq('read', false); } catch (e) {}
+    setTimeout(function () { if (window._refreshInboxBadge) window._refreshInboxBadge(); }, 400);
+  }
+  window.loadArtistInbox = load;
+  window.aiadInboxRender = render;
+})();
+</script>
 <style id="aiad-release-sheet">
 .lbx-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .lbx-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text-primary,#fff);font-size:.8rem;font-weight:500;cursor:pointer;font-family:inherit}
