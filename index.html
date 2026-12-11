@@ -50926,6 +50926,12 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow{flex-direction:column-reverse !important;align-items:stretch !important}
   html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow > *{width:100% !important}
 }
+/* AI model picker and history cards */
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick{background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:18px !important;padding:12px 14px !important;margin:0 0 10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field .aiad-model-pick{background:none !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;padding:10px 0 0 !important;margin:10px 0 0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick label{font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick select{background:transparent !important;border:0 !important;padding:2px 0 !important;font-size:.92rem !important;border-radius:0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#songwritingHistoryList,#mixmediaHistoryList,#merchHistoryList) > div{border-radius:18px !important;background:rgba(255,255,255,.03) !important;border-color:rgba(255,255,255,.08) !important}
 /* collapsed side menu: keep the Creative Studio list closed until the menu opens */
 @media (hover:hover) and (pointer:fine){
   html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-submenu.open{max-height:0 !important}
@@ -50989,7 +50995,11 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
   function markTabs(){ ['Create','Library','Playlists'].forEach(function(k){ var b = $('musicTab' + k); if (!b) return; var t = $('music' + k + 'Tab'); b.classList.toggle('pv3-on', !!t && t.style.display !== 'none'); }); }
   function wrap(name, after){ var o = window[name]; if (typeof o !== 'function' || o.__pv3) return; var f = function(){ var r = o.apply(this, arguments); try { after(arguments); } catch(e){} return r; }; f.__pv3 = true; window[name] = f; }
   function go(){ try { build(); markTabs(); } catch(e){ console.warn('pv3', e); }
-    wrap('selectMusicType', markType); wrap('switchMusicTab', markTabs); }
+    wrap('selectMusicType', markType); wrap('switchMusicTab', markTabs);
+    wrap('renderStudioHistory', function(a){ if (a[0] === 'songwriting') cleanLyrics(); }); cleanLyrics(); }
+  // History cards showed raw formatting marks (# and **); show plain words instead.
+  function cleanLyrics(){ document.querySelectorAll('#songwritingHistoryList > div > div:last-child').forEach(function(d){
+    var t = d.textContent; var c = t.replace(/\*\*|__|^#+\s*|\s#+\s|---+/g, ' ').replace(/[*]/g, '').replace(/\s{2,}/g, ' ').trim(); if (c !== t) d.textContent = c; }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
