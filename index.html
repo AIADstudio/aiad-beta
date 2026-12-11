@@ -51406,12 +51406,10 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
 })();
 </script>
 <style id="aiad-hero-css">
-/* Header: the crew's faces in place of the plain logo */
-#artistAgentsView .agent-panel-header .agent-panel-icon{display:none !important}
-#artistAgentsView .hero-stack{display:flex;align-items:center;flex-shrink:0;padding-left:8px}
-#artistAgentsView .hero-stack button{all:unset;cursor:pointer;margin-left:-10px;border-radius:50%;transition:transform .15s ease}
-#artistAgentsView .hero-stack button:hover{transform:translateY(-3px) scale(1.08);z-index:2}
-#artistAgentsView .hero-stack .crew-face{width:38px;height:38px;border:2px solid #0e0e16;box-shadow:0 0 0 1px var(--crew),0 4px 14px rgba(0,0,0,.4)}
+/* Ask AIAD top: one general agent. The 8 specialists live once, in the crew grid below. */
+#artistAgentsView .agent-panel-header .agent-panel-icon{width:44px !important;height:44px !important;flex-shrink:0;border-radius:50% !important;border:0 !important;
+  background:var(--ag-mark) center/62% no-repeat,var(--ag-grad) !important;box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 22px rgba(255,0,255,.4)}
+#artistAgentsView .agent-panel-header .agent-panel-icon svg{display:none !important}
 /* Context: one slim muted line */
 #artistAgentsView .agent-context-summary.hero-slim{margin:0 0 6px !important}
 #artistAgentsView .hero-slim .context-summary-title{display:none !important}
@@ -51421,93 +51419,81 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
 #artistAgentsView .hero-slim .context-item-value{font-size:.8rem !important;font-weight:700 !important;color:var(--text-secondary,#cfcfe0) !important}
 #artistAgentsView .hero-slim .context-item-label{font-size:.76rem !important}
 #artistAgentsView .hero-slim .context-item-label:empty{display:none}
-/* New conversation: spotlight + pick your crew */
+/* New conversation: the general agent says hello */
 #artistAgentsView .agent-chat-thread:has(> .hero-empty){max-height:none !important;min-height:0 !important;overflow:visible !important}
 #artistAgentsView .agent-chat-thread > .agent-convo-empty.hero-empty{padding:8px 0 4px !important;text-align:left}
 #artistAgentsView .agent-chat-thread > .agent-convo-empty.hero-empty::before{display:none !important}
-#artistAgentsView .hero-spot{--crew:#FF00FF;display:flex;align-items:center;gap:22px;padding:22px 24px;border-radius:22px;
-  background:radial-gradient(120% 140% at 0% 50%,color-mix(in srgb,var(--crew) 26%,transparent),transparent 60%),rgba(255,255,255,.03);
-  border:1px solid color-mix(in srgb,var(--crew) 40%,transparent);animation:heroIn .35s ease}
+#artistAgentsView .hero-gen{display:flex;align-items:center;gap:22px;padding:24px 26px;border-radius:22px;animation:heroIn .35s ease;
+  background:radial-gradient(120% 160% at 0% 50%,rgba(255,0,255,.2),transparent 55%),radial-gradient(120% 160% at 100% 0%,rgba(0,212,255,.16),transparent 55%),rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.1)}
 @keyframes heroIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#artistAgentsView .hero-spot .crew-face.hero-face-lg{width:128px;height:128px;flex-shrink:0;box-shadow:0 0 0 3px var(--crew),0 0 44px color-mix(in srgb,var(--crew) 55%,transparent)}
-#artistAgentsView .hero-spot-txt{min-width:0}
-#artistAgentsView .hero-name{font-size:1.5rem;font-weight:900;color:var(--crew);line-height:1.1}
-#artistAgentsView .hero-role{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-top:3px}
-#artistAgentsView .hero-hello{margin:12px 0 14px !important;padding:11px 15px;border-radius:4px 16px 16px 16px;background:rgba(255,255,255,.06);font-size:.95rem;line-height:1.45;color:var(--text-primary)}
-#artistAgentsView .hero-talk{border:0;border-radius:99px;padding:10px 20px;font-weight:800;font-size:.88rem;cursor:pointer;color:#0b0b12;background:var(--crew);box-shadow:0 6px 20px color-mix(in srgb,var(--crew) 45%,transparent)}
-#artistAgentsView .hero-pick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
-#artistAgentsView .hero-pick button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;border:1px solid transparent;transition:background .15s,border-color .15s}
-#artistAgentsView .hero-pick button:hover{background:rgba(255,255,255,.05)}
-#artistAgentsView .hero-pick button.on{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
-#artistAgentsView .hero-pick .crew-face{width:54px;height:54px;box-shadow:0 0 0 2px var(--crew)}
-#artistAgentsView .hero-pick button:not(.on) .crew-face{filter:saturate(.75) brightness(.85)}
-#artistAgentsView .hero-pick span{font-size:.76rem;font-weight:700;color:var(--text-secondary,#cfcfe0)}
-#artistAgentsView .hero-note{margin-top:10px;text-align:center;font-size:.78rem;color:var(--text-muted)}
+#artistAgentsView .hero-orb{width:104px;height:104px;flex-shrink:0;border-radius:50%;background:var(--ag-mark) center/62% no-repeat,var(--ag-grad);
+  box-shadow:0 0 0 4px rgba(255,255,255,.06),0 0 40px rgba(255,0,255,.5),0 0 80px rgba(0,212,255,.3);animation:agOrb 6s ease-in-out infinite}
+#artistAgentsView .hero-gen-txt{min-width:0}
+#artistAgentsView .hero-gen-title{font-size:1.45rem;font-weight:900;line-height:1.15;color:var(--text-primary)}
+#artistAgentsView .hero-gen-sub{margin:8px 0 14px !important;font-size:.95rem;line-height:1.5;color:var(--text-secondary,#cfcfe0)}
+#artistAgentsView .hero-gen-crew{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--text-primary);
+  border-radius:99px;padding:6px 14px 6px 6px;font:700 .82rem var(--font-body);cursor:pointer}
+#artistAgentsView .hero-gen-crew:hover{background:rgba(255,255,255,.1)}
+#artistAgentsView .hero-gen-crew .hero-mini{display:flex}
+#artistAgentsView .hero-gen-crew .crew-face{width:24px;height:24px;margin-left:-7px;border:1.5px solid #0e0e16}
+#artistAgentsView .hero-gen-crew .crew-face:first-child{margin-left:0}
 @media (max-width:768px){
-  #artistAgentsView .agent-panel-header .agent-panel-info{display:none !important}
-  #artistAgentsView .hero-stack{padding-left:12px;min-width:0}
-  #artistAgentsView .agent-panel-header{gap:8px !important}
-  #artistAgentsView .hero-stack .crew-face{width:23px;height:23px;border-width:1.5px}
-  #artistAgentsView .hero-stack button{margin-left:-11px}
-  #artistAgentsView .agent-panel-header{flex-wrap:nowrap !important;min-width:0}
+  #artistAgentsView .agent-panel-header{gap:10px !important;flex-wrap:nowrap !important;min-width:0}
   #artistAgentsView .agent-panel-header > *{min-width:0}
+  #artistAgentsView .agent-panel-header .agent-panel-icon{width:34px !important;height:34px !important}
+  #artistAgentsView .agent-panel-header .agent-panel-info p{display:none !important}
+  #artistAgentsView .agent-panel-header .agent-panel-info h2{font-size:1rem !important;white-space:nowrap}
   #artistAgentsView .agent-panel-header .credits-value,#artistAgentsView .agent-panel-header [class*=credit]{padding-left:8px !important;padding-right:8px !important}
   #artistAgentsView .agent-panel-header #agentExportBtn{font-size:0 !important;padding:7px 11px !important;margin-left:auto !important}
   #artistAgentsView .agent-panel-header #agentExportBtn::after{content:"PDF";font-size:.74rem}
   #artistAgentsView .agent-context-summary.hero-slim{display:block !important}
   #artistAgentsView .hero-slim .context-items{flex-wrap:wrap !important;overflow:visible !important;margin:0 !important;padding:0 !important;row-gap:3px !important}
   #artistAgentsView .hero-slim .context-item + .context-item::before{margin:0 7px}
-  #artistAgentsView .hero-spot{gap:14px;padding:14px;align-items:flex-start}
-  #artistAgentsView .hero-spot .crew-face.hero-face-lg{width:84px;height:84px}
-  #artistAgentsView .hero-name{font-size:1.25rem}
-  #artistAgentsView .hero-hello{margin:8px 0 10px !important;padding:9px 12px;font-size:.86rem}
-  #artistAgentsView .hero-talk{padding:8px 16px;font-size:.82rem}
-  #artistAgentsView .hero-pick{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:10px}
-  #artistAgentsView .hero-pick button{padding:8px 2px}
-  #artistAgentsView .hero-pick .crew-face{width:48px;height:48px}
+  #artistAgentsView .hero-gen{flex-direction:column;align-items:flex-start;gap:14px;padding:18px}
+  #artistAgentsView .hero-orb{width:64px;height:64px}
+  #artistAgentsView .hero-gen-title{font-size:1.2rem}
+  #artistAgentsView .hero-gen-sub{margin:6px 0 12px !important;font-size:.88rem}
   #artistAgentsView #agentCreditsIndicator .credits-value{white-space:nowrap}
 }
 @media (orientation:landscape) and (max-height:600px){
-  #artistAgentsView .agent-panel-header .agent-panel-info{display:none !important}
   #artistAgentsView .agent-context-summary.hero-slim{display:block !important}
-  #artistAgentsView .hero-spot{flex-direction:row;text-align:left;padding:12px 16px;align-items:center}
-  #artistAgentsView .hero-spot .crew-face.hero-face-lg{width:80px;height:80px}
-  #artistAgentsView .hero-hello{margin:8px 0 10px !important}
-  #artistAgentsView .hero-pick{grid-template-columns:repeat(8,minmax(0,1fr))}
-  #artistAgentsView .hero-pick .crew-face{width:42px;height:42px}
+  #artistAgentsView .hero-gen{flex-direction:row;align-items:center;padding:12px 16px}
+  #artistAgentsView .hero-orb{width:64px;height:64px}
 }
 </style>
 <script id="aiad-hero-js">
-/* Ask AIAD top half: the crew up front. Header shows the 8 faces, the context
-   becomes one slim line, and a new conversation opens on a spotlight character
-   with the whole crew to pick from. Picking a face opens that character's chat. */
+/* Ask AIAD top half: one general agent. The header and a new conversation show
+   the AIAD agent only; the 8 crew specialists appear once, in the grid below,
+   and "Meet your crew" scrolls there. */
 (function () {
   'use strict';
   var ORDER = ['discover', 'develop', 'record_release', 'touring_live', 'brand_sync', 'rights_royalties', 'finances', 'strategy_team'];
-  var pick = 'strategy_team';
   function crew() { return window.aiadCrew || null; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
-  function face(c, cls) {
-    return '<span class="crew-face ' + cls + '" style="--crew:' + c.hex + '"><b>' + esc(c.name.charAt(0)) + '</b>'
-      + '<img src="/assets/agents/' + c.img + '.webp" alt="' + esc(c.name) + '" loading="lazy" onerror="this.remove()"></span>';
+  function face(c) {
+    return '<span class="crew-face" style="--crew:' + c.hex + '"><b>' + esc(c.name.charAt(0)) + '</b>'
+      + '<img src="/assets/agents/' + c.img + '.webp" alt="" loading="lazy" onerror="this.remove()"></span>';
   }
-  function open(key) { if (typeof window.openStageAgent === 'function') window.openStageAgent(key); }
+  function grid() { return document.querySelector('#artistAgentsView .specialized-agents-section'); }
 
   function header() {
-    var C = crew(), h = document.querySelector('#artistAgentsView .agent-panel-header');
-    if (!C || !h || h.querySelector('.hero-stack')) return;
+    var h = document.querySelector('#artistAgentsView .agent-panel-header');
+    if (!h || h.__gen) return;
+    h.__gen = true;
     var info = h.querySelector('.agent-panel-info');
-    var s = document.createElement('div');
-    s.className = 'hero-stack';
-    s.innerHTML = ORDER.map(function (k) {
-      return '<button type="button" data-k="' + k + '" title="' + esc(C[k].name + ', ' + C[k].role) + '">' + face(C[k], 'hero-face-xs') + '</button>';
-    }).join('');
-    s.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) open(b.getAttribute('data-k')); });
-    h.insertBefore(s, info || h.firstChild.nextSibling);
     if (info) {
-      info.querySelector('h2').textContent = 'Your crew';
-      info.querySelector('p').textContent = '8 specialists who know your music, numbers and goals';
+      info.querySelector('h2').textContent = 'Your AIAD agent';
+      info.querySelector('p').textContent = 'Ask anything about your music, fans and numbers';
     }
+  }
+
+  function crewTitle() {
+    var g = grid(); if (!g || g.__gen) return;
+    g.__gen = true;
+    var t = g.querySelector('.specialized-agents-title'), p = t && t.nextElementSibling;
+    if (t) t.textContent = 'Your crew';
+    if (p && p.tagName === 'P') p.textContent = '8 specialists, one for each part of your career. Tap one to go deep.';
   }
 
   var SHORT = { agentCtxPlan: 'plan', agentCtxLevel: '', agentCtxSupporters: 'supporters', agentCtxRevenue: '/ month', agentCtxMilestones: 'milestones' };
@@ -51521,43 +51507,28 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
     });
   }
 
-  function spot(box, k) {
-    var C = crew(), c = C[k];
-    pick = k;
-    box.querySelector('.hero-spot').style.setProperty('--crew', c.hex);
-    box.querySelector('.hero-spot').innerHTML = face(c, 'hero-face-lg')
-      + '<div class="hero-spot-txt"><div class="hero-name">' + esc(c.name) + '</div><div class="hero-role">' + esc(c.role) + '</div>'
-      + '<p class="hero-hello">' + esc(c.hello) + '</p>'
-      + '<button type="button" class="hero-talk" data-k="' + k + '">Talk to ' + esc(c.name) + '</button></div>';
-    box.querySelectorAll('.hero-pick button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
-  }
   function empty() {
     var C = crew(), e = document.querySelector('#artistAgentChatThread > .agent-convo-empty');
-    if (!C || !e || e.__hero) return;
+    if (!e || e.__hero) return;
     e.__hero = true;
-    var note = e.textContent;
     e.classList.add('hero-empty');
     e.removeAttribute('style');
-    e.innerHTML = '<div class="hero-spot"></div>'
-      + '<div class="hero-pick">' + ORDER.map(function (k) {
-        return '<button type="button" data-k="' + k + '">' + face(C[k], 'hero-face-md') + '<span>' + esc(C[k].name) + '</span></button>';
-      }).join('') + '</div>'
-      + '<div class="hero-note">' + (/^New conversation/.test(note) ? 'Or ask the whole crew below, or pick up an earlier conversation.' : 'Or ask the whole crew your first question below.') + '</div>';
-    e.addEventListener('click', function (ev) {
-      var t = ev.target.closest('.hero-talk'); if (t) return open(t.getAttribute('data-k'));
-      var b = ev.target.closest('.hero-pick button'); if (!b) return;
-      var k = b.getAttribute('data-k');
-      if (k === pick) open(k); else spot(e, k);
+    var mini = C ? '<span class="hero-mini">' + ORDER.slice(0, 4).map(function (k) { return C[k] ? face(C[k]) : ''; }).join('') + '</span>' : '';
+    e.innerHTML = '<div class="hero-gen"><div class="hero-orb" aria-hidden="true"></div><div class="hero-gen-txt">'
+      + '<div class="hero-gen-title">What are we working on?</div>'
+      + '<p class="hero-gen-sub">Ask me anything: a release plan, your numbers, a pitch, a contract. I know your music, your fans and your goals.</p>'
+      + '<button type="button" class="hero-gen-crew">' + mini + 'Need one area in depth? Meet your crew</button>'
+      + '</div></div>';
+    e.querySelector('.hero-gen-crew').addEventListener('click', function () {
+      var g = grid(); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    spot(e, pick);
   }
 
   function boot() {
-    if (!crew()) return false;
-    header(); slimLine(); empty();
+    header(); slimLine(); crewTitle(); empty();
     var t = document.getElementById('artistAgentChatThread');
     if (t && !t.__heroObs) { t.__heroObs = true; new MutationObserver(empty).observe(t, { childList: true }); }
-    return true;
+    return !!(crew() && t && grid());
   }
   if (!boot()) { var n = 0, iv = setInterval(function () { if (boot() || ++n > 40) clearInterval(iv); }, 250); }
 })();
