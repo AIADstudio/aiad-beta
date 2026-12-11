@@ -6297,10 +6297,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         <p class="agents-page-subtitle">Your creative partner. It knows your music, your fans and your numbers.</p>
                     </div>
 
-                    <div class="agent-tabs" role="tablist">
-                        <button type="button" class="agent-tab active" data-agent-tab="conversations">Conversations</button>
-                        <button type="button" class="agent-tab" data-agent-tab="decisions">Decisions</button>
-                    </div>
+                    <!-- Decisions moved into the rail as "What I remember" (H, Dec 11 2026). One panel left, so no tab bar. -->
 
                     <div class="agent-tabpanel active" data-agent-panel="conversations">
                     <div class="agent-workspace">
@@ -6315,6 +6312,20 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                         </div>
                         <input type="search" id="agentConvoSearch" class="agent-convo-search" placeholder="Search conversations" autocomplete="off">
                         <div class="agent-convo-list" id="agentConvoList"></div>
+                        <section class="aiad-mem" id="aiadMem">
+                            <div class="aiad-mem-head">
+                                <button type="button" class="aiad-mem-toggle" onclick="aiadToggleMemory()" aria-expanded="true">
+                                    <span class="aiad-mem-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 00-6 6c0 2.2 1.2 3.6 2.2 4.6.6.6.8 1.2.8 1.9V17h6v-1.5c0-.7.2-1.3.8-1.9 1-1 2.2-2.4 2.2-4.6a6 6 0 00-6-6z"/><path d="M9.5 20.5h5"/></svg></span>
+                                    <span class="aiad-mem-title">What I remember</span>
+                                    <span class="aiad-mem-count" id="aiadMemCount">0</span>
+                                </button>
+                                <button type="button" class="aiad-mem-add" onclick="openAddMemoryModal()" aria-label="Add something for AIAD to remember">+</button>
+                            </div>
+                            <div class="aiad-mem-body">
+                                <div class="aiad-mem-list" id="aiadMemList"></div>
+                                <p class="aiad-mem-note">I use these every time I answer you.</p>
+                            </div>
+                        </section>
                     </aside>
                     <div class="agent-workspace-main">
 
@@ -6365,6 +6376,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                                     <div class="context-item-value" id="agentCtxMilestones">—</div>
                                     <div class="context-item-label">Milestones Hit</div>
                                 </div>
+                                <button type="button" class="context-item aiad-mem-ctx" onclick="aiadOpenMemory()">
+                                    <div class="context-item-value" id="agentCtxMemory">0</div>
+                                    <div class="context-item-label">remembered</div>
+                                </button>
                             </div>
                         </div>                       <div class="agent-chat-thread" id="artistAgentChatThread">
                         </div>
@@ -6448,19 +6463,6 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                     </div>
                     </div><!-- /conversations panel -->
 
-                    <div class="agent-tabpanel" data-agent-panel="decisions">
-                    <div class="decision-memory-section">
-                        <div class="decision-memory-header">
-                            <div>
-                                <h3 class="decision-memory-title">Decision Memory</h3>
-                                <p class="decision-memory-subtitle">AIAD captures key decisions from your conversations automatically — so future guidance reflects your actual reasoning.</p>
-                            </div>
-                        </div>
-                        <div class="decision-cards" id="decisionMemoryCards">
-
-                        </div>
-                    </div>
-                    </div><!-- /decisions panel -->
 
                     <!-- The Floor is off for now (H, Dec 11 2026). Its page is kept in floor.html; aiadMountFloor below brings it back with this panel. -->
                 </div>
@@ -15361,26 +15363,52 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         // scope, so the second silently replaced the first and the Decisions tab
         // never rendered anything.
         function renderDecisionCards(rows) {
-            const container = document.getElementById('decisionMemoryCards');
+            const n = rows.length;
+            const cnt = document.getElementById('aiadMemCount'); if (cnt) cnt.textContent = n;
+            const ctx = document.getElementById('agentCtxMemory'); if (ctx) ctx.textContent = n;
+            const container = document.getElementById('aiadMemList');
             if (!container) return;
-            if (!rows.length) {
-                container.innerHTML = '<div style="font-size:0.85rem;color:var(--text-muted);padding:20px 0;">No decisions recorded yet. As you confirm decisions with AIAD, they\'ll be recorded here.</div>';
+            if (!n) {
+                container.innerHTML = '<div class="aiad-mem-empty">Nothing yet. When you settle something with me, like a release plan or a price, I keep it here.</div>';
                 return;
             }
             const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
             container.innerHTML = rows.map((m) => {
                 const cat = String(m.category || 'strategy');
-                return '<div class="decision-card">'
-                    + '<div class="decision-card-header">'
-                    + '<span class="decision-type ' + esc(cat) + '">' + esc(cat.charAt(0).toUpperCase() + cat.slice(1)) + '</span>'
-                    + '<span class="decision-date">' + esc(new Date(m.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })) + '</span>'
-                    + '</div>'
-                    + '<p class="decision-reasoning">"' + esc(m.reasoning) + '"</p>'
-                    + (m.tradeoff ? '<div class="decision-tradeoff"><div class="decision-tradeoff-label">Trade-off acknowledged</div>' + esc(m.tradeoff) + '</div>' : '')
-                    + aiadPlanActions(aiadDecisionMarkdown(m), aiadDecisionTitle(m), true)
+                const when = m.created_at ? new Date(m.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+                return '<div class="aiad-mem-item" data-id="' + esc(m.id) + '">'
+                    + '<div class="aiad-mem-meta"><span class="aiad-mem-cat ' + esc(cat) + '">' + esc(cat.charAt(0).toUpperCase() + cat.slice(1)) + '</span><span>' + esc(when) + '</span></div>'
+                    + '<p class="aiad-mem-text">' + esc(m.reasoning) + '</p>'
+                    + (m.tradeoff ? '<p class="aiad-mem-trade">Giving up: ' + esc(m.tradeoff) + '</p>' : '')
+                    + '<button type="button" class="aiad-mem-x" onclick="aiadForgetMemory(\'' + esc(m.id) + '\')" aria-label="Forget this">&times;</button>'
                     + '</div>';
             }).join('');
         }
+        function aiadToggleMemory(force) {
+            const box = document.getElementById('aiadMem');
+            if (!box) return;
+            const open = typeof force === 'boolean' ? force : box.classList.contains('closed');
+            box.classList.toggle('closed', !open);
+            const t = box.querySelector('.aiad-mem-toggle'); if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function aiadOpenMemory() {
+            if (window.innerWidth <= 768 && window.aiadOpenConvoDrawer) aiadOpenConvoDrawer();
+            aiadToggleMemory(true);
+            const box = document.getElementById('aiadMem');
+            if (!box) return;
+            box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+        }
+        async function aiadForgetMemory(id) {
+            if (!id || !window.confirm('Forget this? I won\'t use it in my answers anymore.')) return;
+            const { error } = await db.from('decision_memories').delete().eq('id', id);
+            if (error) { window.reportDbError && window.reportDbError('decision_memories', 'delete', error, { where: 'aiadForgetMemory' }); showToast('Could not forget that, try again'); return; }
+            showToast('Forgotten');
+            loadDecisionMemories();
+        }
+        window.aiadToggleMemory = aiadToggleMemory;
+        window.aiadOpenMemory = aiadOpenMemory;
+        window.aiadForgetMemory = aiadForgetMemory;
 
         async function loadDecisionMemories() {
             const uid = aiadResolvedUserId();
@@ -46552,7 +46580,7 @@ body.aiad-demo .rv-embed{display:none !important}
         go: function (view) {
             if (view === 'decisions') {
                 window.showArtistView('agent');
-                setTimeout(function () { try { window.aiadAgentTab && aiadAgentTab('decisions'); } catch (e) {} markActive('decisions'); }, 120);
+                setTimeout(function () { try { window.aiadOpenMemory && aiadOpenMemory(); } catch (e) {} markActive('decisions'); }, 120);
                 return;
             }
             window.showArtistView(view);
@@ -50627,6 +50655,32 @@ body.aiad-pm-open .dash-mobile-nav,body.aiad-pm-open .dash-mobile-header,body.ai
   .aifp-btns #fanArtistFollowBtn,.aifp-btns #fanArtistSupportBtn{flex:0 0 auto;padding:0 30px !important}
   #fanArtistTabs{justify-content:center}
 }
+</style>
+<style id="aiad-memory-panel">
+.agent-rail .aiad-mem{flex:0 0 auto;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(160deg,rgba(255,0,255,.08),rgba(0,212,255,.06)),rgba(12,12,20,.6);padding:10px 10px 8px;transition:box-shadow .3s}
+.aiad-mem.flash{animation:aiadMemFlash 1.2s ease}
+@keyframes aiadMemFlash{0%{box-shadow:0 0 0 0 rgba(255,0,255,.6)}100%{box-shadow:0 0 0 14px rgba(255,0,255,0)}}
+.aiad-mem-head{display:flex;align-items:center;gap:6px}
+.aiad-mem-toggle{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--text-primary);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;padding:4px 2px;text-align:left}
+.aiad-mem-ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#FF00FF,#00D4FF);color:#fff;flex-shrink:0}
+.aiad-mem-ico svg{width:15px;height:15px}
+.aiad-mem-count{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.72rem;display:grid;place-items:center}
+.aiad-mem-add{flex:0 0 28px;padding:0;width:28px;height:28px;min-height:28px;max-height:28px;min-width:28px;align-self:center;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer}
+.aiad-mem.closed .aiad-mem-body{display:none}
+.aiad-mem-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:190px;overflow-y:auto}
+.aiad-mem-item{position:relative;padding:9px 28px 9px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.aiad-mem-meta{display:flex;gap:8px;align-items:center;font-size:.66rem;color:var(--text-muted);margin-bottom:3px}
+.aiad-mem-cat{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF7BFF}
+.aiad-mem-cat.monetization{color:#5CFFC8}.aiad-mem-cat.release{color:#00D4FF}.aiad-mem-cat.creative{color:#FFB86B}.aiad-mem-cat.branding{color:#B79CFF}
+.aiad-mem-text{margin:0;font-size:.78rem;line-height:1.4;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.aiad-mem-trade{margin:4px 0 0;font-size:.7rem;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aiad-mem-x{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;border:0;background:none;color:var(--text-muted);cursor:pointer;font-size:.95rem;line-height:1}
+.aiad-mem-x:hover{color:#fff;background:rgba(255,255,255,.1)}
+.aiad-mem-empty{font-size:.76rem;line-height:1.45;color:var(--text-secondary);padding:8px 4px}
+.aiad-mem-note{margin:8px 2px 0;font-size:.66rem;color:var(--text-muted)}
+#artistAgentsView .aiad-mem-ctx{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:inherit}
+#artistAgentsView .aiad-mem-ctx .context-item-value{background:linear-gradient(90deg,#FF7BFF,#00D4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.agent-rail.open .aiad-mem{margin-top:auto}
 </style>
 <style id="aiad-money-v2">
 #artistMoneyView{font-family:var(--font-body)}
