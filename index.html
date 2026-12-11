@@ -50942,8 +50942,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
 </style>
 <script id="aiad-pages-v3-js">
 (function(){
-  // Round 2 page look. Only on when the address has ?pv3=1, so it can be checked before it goes live.
-  if (!/[?&]pv3=1/.test(location.search)) return;
+  // Round 2 page look (live).
   var root = document.documentElement; root.classList.add('pv3');
   function $(id){ return document.getElementById(id); }
   function field(el, wide){ if (!el) return null; el.classList.add('pv3-field'); if (wide) el.classList.add('pv3-wide');
@@ -51061,7 +51060,6 @@ select.pg-in{appearance:auto}
 <script id="aiad-press-guide-js">
 (function () {
   'use strict';
-  if (!/[?&]pu=1/.test(location.search)) return;
   var OFF_KEY = 'aiadPressGuide';
   var AV = '/assets/agents/press.webp';
   function isOff() { try { return localStorage.getItem(OFF_KEY) === 'off'; } catch (e) { return false; } }
