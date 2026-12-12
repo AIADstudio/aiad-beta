@@ -50281,7 +50281,7 @@ body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7A
   }
   function scrim(on) {
     var d = document.getElementById('aiadYouScrim');
-    if (!d) { d = document.createElement('div'); d.id = 'aiadYouScrim'; d.onclick = function () { window.aiadYouClose(); }; document.body.appendChild(d); }
+    if (!d) { d = document.createElement('div'); d.id = 'aiadYouScrim'; d.onclick = function () { window.aiadYouClose(); }; var sh = document.getElementById('aiadYouSheet'); if (sh && sh.parentNode) sh.parentNode.insertBefore(d, sh); else document.body.appendChild(d); }
     d.classList.toggle('open', !!on);
   }
   function boot() {
