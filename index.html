@@ -51310,7 +51310,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   // The 8-second hellos (live since Dec 12).
   BASE += 'v2/';
   // Redone Scout, Forge, Press and Mile hellos with new voices (live since Dec 12).
-  var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1, lex: 1 };
+  var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1, lex: 1 }; var VF = { lex: 'lex2' }; // Lex's hello redone in the new voice (Dec 12), new file name so old copies aren't reused
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
   // Lex's hello and name greeting (live since Dec 12).
@@ -51322,7 +51322,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     var old = t.querySelector('.bm-vid'); if (old) old.remove();
     var box = document.createElement('div');
     box.className = 'bm-vid';
-    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + name + '.mp4"></video><button type="button" hidden>Play again</button>';
+    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name) + '.mp4"></video><button type="button" hidden>Play again</button>';
     t.insertBefore(box, t.firstChild);
     var v = box.querySelector('video'), b = box.querySelector('button');
     v.onended = function () { b.hidden = false; };
