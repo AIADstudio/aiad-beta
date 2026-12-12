@@ -31052,6 +31052,13 @@ function toggleAgeRange(btn) {
         // be" is answered about this episode rather than in the abstract.
         // Same clean-up stage-agent does on a finished answer (no markdown symbols, no
         // emoji), run here because a streamed answer arrives raw, piece by piece.
+        // Every crew answer ends with a "Recap:" line (H, Dec 12 2026). Show it as its own
+        // highlighted strip under the answer.
+        function saRenderAnswer(s) {
+            const m = /\n\s*Recap:\s*([\s\S]*)$/.exec(s || '');
+            if (!m || !m[1].trim()) return renderMarkdown(s || '');
+            return renderMarkdown(s.slice(0, m.index)) + '<div class="sa-recap"><strong>Recap:</strong> ' + escapeHtml(m[1].trim()) + '</div>';
+        }
         function saCleanAnswer(s) {
             if (typeof s !== 'string') return '';
             return s
@@ -31394,7 +31401,7 @@ function toggleAgeRange(btn) {
                         }
                         throw new Error(data.error || `stage-agent ${res.status}`);
                     }
-                    agentBubble.innerHTML = renderMarkdown(data.response || '');
+                    agentBubble.innerHTML = saRenderAnswer(data.response || '');
                     thread.appendChild(agentBubble);
                 } else {
                     // Words show as they're written (Dec 12 2026): the answer used to
@@ -31408,7 +31415,7 @@ function toggleAgeRange(btn) {
                         const clean = saCleanAnswer(text);
                         if (!clean) return;
                         const stick = !shown || atBottom();
-                        agentBubble.innerHTML = renderMarkdown(clean);
+                        agentBubble.innerHTML = saRenderAnswer(clean);
                         if (!shown) { shown = true; loading.remove(); thread.appendChild(agentBubble); }
                         if (stick) thread.scrollTop = thread.scrollHeight;
                     };
@@ -53011,7 +53018,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
 #stageAgentModal[data-crew] #stageAgentInput{border-radius:18px !important}
 .crew-hello{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
 .crew-hello > div{background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--crew) 30%,transparent);border-radius:4px 18px 18px 18px;padding:10px 14px;max-width:85%}
-.crew-hello p{margin:2px 0 0;color:var(--text-primary);font-size:.9rem;line-height:1.45}
+.sa-recap{margin-top:12px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,rgba(0,212,255,0.10),rgba(255,0,255,0.10));border:1px solid rgba(0,212,255,0.25);color:var(--text-primary);font-size:.86rem;line-height:1.5}.sa-recap strong{color:var(--teal-light)}.crew-hello p{margin:2px 0 0;color:var(--text-primary);font-size:.9rem;line-height:1.45}
 .crew-who{font-size:.78rem;font-weight:800;color:var(--crew)}
 .crew-tag{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:var(--crew);margin-bottom:-6px}
 .crew-reply{border-color:color-mix(in srgb,var(--crew) 30%,transparent) !important;background:rgba(255,255,255,.04) !important;border-radius:4px 18px 18px 18px !important}
