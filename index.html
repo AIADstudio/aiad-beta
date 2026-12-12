@@ -51170,9 +51170,11 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   // The 8-second hellos (live since Dec 12).
   BASE += 'v2/';
   // Redone Scout, Forge, Press and Mile hellos with new voices (live since Dec 12).
-  var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1 };
+  var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1, lex: 1 };
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
+  // Lex's hello and name greeting. Preview: add ?lx=1 to the address.
+  if (/[?&]lx=1\b/.test(location.search)) CLIP.contract_review = 'lex';
   function show(key) {
     var t = document.getElementById('stageAgentThread');
     var name = CLIP[key];
@@ -51224,10 +51226,10 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     if (!t.querySelector('.bm-vid')) show(want);
   }
   document.addEventListener('click', function (e) {
-    var card = e.target.closest && e.target.closest('.specialized-agent-card[data-crew]');
+    var card = e.target.closest && e.target.closest('.specialized-agent-card[data-crew], .crew-lex[data-crew]');
     if (!card) return;
     want = card.getAttribute('data-crew');
-    if (NV) greeting(want);
+    if (NV && CLIP[want]) greeting(want);
     [0, 120, 400, 1000].forEach(function (ms) { setTimeout(ensure, ms); });
   });
 })();
