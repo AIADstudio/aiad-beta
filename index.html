@@ -53391,6 +53391,324 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
   if (!boot()) { var n = 0, iv = setInterval(function () { if (boot() || ++n > 40) clearInterval(iv); }, 250); }
 })();
 </script>
+<style id="aiad-ob-guide-css">
+#aiadObGuide{--c:#FF5C9E;--v:#7B2FF7;font-family:inherit;color:#fff}
+#aiadObGuide .obg-pv{background:linear-gradient(90deg,rgba(255,92,158,.16),rgba(123,47,247,.16));border:1px solid rgba(255,92,158,.4);color:#ffd1e4;border-radius:10px;padding:8px 12px;font-size:.78rem;text-align:center;margin-bottom:14px}
+#aiadObGuide .obg-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:14px}
+#aiadObGuide .obg-ava{width:104px;height:104px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FF5C9E,#7B2FF7,#00B4D8,#FF5C9E);box-shadow:0 0 38px rgba(255,92,158,.45);animation:obgBreath 4.8s ease-in-out infinite}
+#aiadObGuide .obg-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#12141d}
+@keyframes obgBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+#aiadObGuide .obg-name{font-size:1.15rem;font-weight:800;margin-top:10px;background:linear-gradient(135deg,#FF5C9E,#B98CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#aiadObGuide .obg-role{font-size:.78rem;color:#94a3b8;margin-top:2px}
+#aiadObGuide .obg-dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+#aiadObGuide .obg-dots i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);transition:background .3s}
+#aiadObGuide .obg-dots i.on{background:linear-gradient(90deg,#FF5C9E,#7B2FF7)}
+#aiadObGuide .obg-log{display:flex;flex-direction:column;gap:9px;margin:10px 0 14px}
+#aiadObGuide .obg-b{max-width:84%;padding:11px 14px;border-radius:16px;font-size:.92rem;line-height:1.4;animation:obgIn .25s ease-out}
+#aiadObGuide .obg-b.c{align-self:flex-start;background:#141725;border:1px solid rgba(255,92,158,.28);border-bottom-left-radius:5px}
+#aiadObGuide .obg-b.u{align-self:flex-end;background:linear-gradient(135deg,#FF5C9E,#7B2FF7);border-bottom-right-radius:5px;font-weight:600}
+#aiadObGuide .obg-b.t{color:#94a3b8;letter-spacing:3px}
+@keyframes obgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#aiadObGuide .obg-in{background:#0d0f17;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}
+#aiadObGuide .obg-row{display:flex;gap:8px}
+#aiadObGuide input,#aiadObGuide textarea{flex:1;min-width:0;box-sizing:border-box;width:100%;background:#12141d;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 13px;color:#fff;font-size:16px;outline:none;font-family:inherit}
+#aiadObGuide input:focus,#aiadObGuide textarea:focus{border-color:rgba(255,92,158,.6)}
+#aiadObGuide .obg-go{border:none;border-radius:10px;padding:0 18px;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,#FF5C9E,#7B2FF7)}
+#aiadObGuide .obg-skip{display:block;margin:10px auto 0;background:none;border:none;color:#94a3b8;font-size:.82rem;cursor:pointer;text-decoration:underline}
+#aiadObGuide .obg-chips{display:flex;flex-wrap:wrap;gap:8px}
+#aiadObGuide .obg-chip{border:1px solid rgba(255,92,158,.35);background:rgba(255,92,158,.08);color:#fff;border-radius:999px;padding:9px 14px;font-size:.86rem;cursor:pointer;font-family:inherit}
+#aiadObGuide .obg-chip:hover{background:rgba(255,92,158,.2)}
+#aiadObGuide .obg-err{color:#fbbf24;font-size:.78rem;margin-top:8px;min-height:0}
+#aiadObGuide .obg-self{display:block;margin:14px auto 0;background:none;border:none;color:#64748b;font-size:.78rem;cursor:pointer}
+#aiadObGuide .obg-rev{background:#0d0f17;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;animation:obgIn .35s ease-out}
+#aiadObGuide .obg-hero{position:relative;padding:22px 18px 18px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(255,92,158,.30),rgba(123,47,247,.16) 45%,transparent 75%)}
+#aiadObGuide .obg-ph{width:112px;height:112px;border-radius:50%;margin:0 auto;object-fit:cover;display:block;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 34px rgba(0,0,0,.45);background:#1b1e2c}
+#aiadObGuide .obg-ini{width:112px;height:112px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,#FF5C9E,#7B2FF7)}
+#aiadObGuide .obg-hn{font-size:1.5rem;font-weight:800;margin-top:12px}
+#aiadObGuide .obg-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+#aiadObGuide .obg-tags span{font-size:.74rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+#aiadObGuide .obg-pl{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-top:1px solid rgba(255,255,255,.06)}
+#aiadObGuide .obg-pi{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+#aiadObGuide .obg-pt{font-size:.88rem;font-weight:700}
+#aiadObGuide .obg-ps{font-size:.8rem;color:#94a3b8;margin-top:2px;line-height:1.35}
+#aiadObGuide .obg-num{font-weight:800;color:#fff}
+#aiadObGuide .obg-ok{color:#5CFFC8}
+#aiadObGuide .obg-ml{margin:0 16px 4px;padding:13px;border-radius:12px;background:linear-gradient(90deg,rgba(29,185,84,.14),rgba(6,182,212,.10));border:1px solid rgba(29,185,84,.4)}
+#aiadObGuide .obg-ml b{display:block;font-size:.86rem}
+#aiadObGuide .obg-ml p{font-size:.74rem;color:#94a3b8;margin:3px 0 9px}
+#aiadObGuide .obg-acts{padding:14px 16px 18px}
+#aiadObGuide .obg-main{width:100%;border:none;border-radius:12px;padding:13px;font-size:.95rem;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#FF5C9E,#7B2FF7)}
+#aiadObGuide .obg-sec{width:100%;margin-top:8px;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;font-size:.88rem;font-weight:600;cursor:pointer}
+#aiadObGuide .obg-spin{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:#FF5C9E;animation:obgSpin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes obgSpin{to{transform:rotate(360deg)}}
+</style>
+<script id="aiad-ob-guide-js">
+(function () {
+  'use strict';
+  // Guided onboarding with Compass (Dec 12). Compass greets a new artist, asks 8 short
+  // questions one at a time, looks up their links while they answer, then shows what
+  // it found before anything is saved. Answers fill the same form fields the normal
+  // onboarding saves. PREVIEW (?ob2=1) runs it on top of the app and saves nothing.
+  // LIVE turns it on for every new artist; it stays off until H says yes.
+  var DEMO = /[?&]ob2=demo\b/.test(location.search); // sample lookup answers, no sign-in needed
+  var PREVIEW = DEMO || /[?&]ob2=1\b/.test(location.search);
+  var LIVE = false;
+  if (!PREVIEW && !LIVE) return;
+  var FN = 'https://uapiytquwuhtewqieegx.supabase.co/functions/v1/onboard-lookup';
+  function sess() { try { return window.__aiadGetSessionSync ? window.__aiadGetSessionSync() : null; } catch (e) { return null; } }
+  function anon() { try { return (typeof SUPABASE_ANON_KEY === 'string') ? SUPABASE_ANON_KEY : ''; } catch (e) { return ''; } }
+  function E(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function fmt(n) { n = Number(n || 0); return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n.toLocaleString(); }
+  var GENRES = (window.AIAD_GENRES || ['Hip-Hop/Rap', 'R&B/Soul', 'Pop', 'Afrobeats', 'Electronic/Dance', 'Latin', 'Rock', 'Alternative/Indie', 'Reggae/Dancehall', 'Gospel', 'Country', 'Jazz', 'Other']).slice();
+  var STAGES = ['Just starting', 'Emerging', 'Developing', 'Established', 'Professional'];
+  function spotifyOk(v) { return !v || /(artist\/|spotify:artist:)[A-Za-z0-9]{22}/.test(v) || /^[A-Za-z0-9]{22}$/.test(v) ? '' : "That isn't an artist link. In Spotify, open your artist page, tap Share, then Copy link."; }
+  function ytOk(v) { return /watch\?v=|youtu\.be\/|\/shorts\//i.test(v || '') ? "That's a link to a video. Your channel link or @ works." : ''; }
+  var Q = [
+    { field: 'ob_artist_name', say: ["First things first. What's your artist name?"], type: 'text', ph: 'Your artist name', reply: function (v) { return v + '. I like that.'; } },
+    { field: 'ob_primary_genre', say: ['What genre fits you best?'], type: 'chips', opts: GENRES },
+    { field: 'ob_city', say: ['Where are you based?'], type: 'text', ph: 'City, state or country' },
+    { field: 'ob_career_stage', say: ['Where are you in your career right now?'], type: 'chips', opts: STAGES },
+    { field: 'ob_spotify', say: ['Paste your Spotify artist link.', 'In Spotify, open your artist page, tap Share, then Copy link.'], type: 'text', ph: 'open.spotify.com/artist/...', skip: true, check: spotifyOk },
+    { say: ["What's your Instagram and TikTok? Just the @ is fine."], type: 'pair', pair: [['ob_instagram', 'Instagram @'], ['ob_tiktok', 'TikTok @']], skip: true },
+    { field: 'ob_youtube', say: ['Got a YouTube channel? Paste the link or your @.'], type: 'text', ph: 'youtube.com/@yourchannel', skip: true, check: ytOk },
+    { field: 'ob_goal', say: ["Last one. What's your number one goal for the next 12 months?"], type: 'area', ph: 'e.g. hit 50K monthly listeners and book a tour' }
+  ];
+  var st = null;
+
+  function setField(id, v) { var f = document.getElementById(id); if (!f) return; f.value = v; if (f.tagName === 'SELECT' && f.value !== v) { var o = document.createElement('option'); o.value = o.textContent = v; f.appendChild(o); f.value = v; } }
+  function getField(id) { var f = document.getElementById(id); return f ? (f.value || '').trim() : ''; }
+  function scrollEnd() { var ov = document.getElementById('aiadOnboardOverlay'); if (ov) setTimeout(function () { ov.scrollTop = ov.scrollHeight; }, 30); }
+  function dots(n) { var d = st.root.querySelectorAll('.obg-dots i'); for (var i = 0; i < d.length; i++) d[i].className = i < n ? 'on' : ''; }
+  function say(lines, done) {
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) { if (done) done(); return; }
+      var t = E('div', 'obg-b c t', '• • •'); st.log.appendChild(t); scrollEnd();
+      setTimeout(function () { t.className = 'obg-b c'; t.textContent = lines[i++]; scrollEnd(); setTimeout(next, 260); }, 520);
+    })();
+  }
+  function you(text) { st.log.appendChild(E('div', 'obg-b u', text)); scrollEnd(); }
+
+  function ask(i) {
+    st.i = i; dots(i);
+    st.box.innerHTML = ''; st.box.style.display = 'none';
+    if (i >= Q.length) return reveal();
+    var q = Q[i];
+    say(q.say, function () { input(q); });
+  }
+  function input(q) {
+    var box = st.box; box.innerHTML = ''; box.style.display = 'block';
+    var err = E('div', 'obg-err');
+    function answer(shown, vals) {
+      Object.keys(vals).forEach(function (k) { setField(k, vals[k]); });
+      you(shown);
+      if (st.i === 6) lookup();
+      var r = q.reply ? q.reply(shown) : null;
+      box.style.display = 'none';
+      var go = function () { ask(st.i + 1); };
+      if (st.i === 6) say(["Got it. I'm looking you up while you answer the last one."], go);
+      else if (r) say([r], go); else go();
+    }
+    if (q.type === 'chips') {
+      var c = E('div', 'obg-chips');
+      q.opts.forEach(function (o) { var b = E('button', 'obg-chip', o); b.type = 'button'; b.onclick = function () { var v = {}; v[q.field] = o; answer(o, v); }; c.appendChild(b); });
+      box.appendChild(c);
+    } else if (q.type === 'pair') {
+      var ins = q.pair.map(function (p) { var x = E('input'); x.placeholder = p[1]; x.autocapitalize = 'off'; x.autocomplete = 'off'; x.style.marginBottom = '8px'; box.appendChild(x); return x; });
+      var b2 = E('button', 'obg-go', 'Next'); b2.type = 'button'; b2.style.cssText = 'width:100%;padding:12px';
+      b2.onclick = function () {
+        var a = ins[0].value.trim(), t = ins[1].value.trim();
+        if (!a && !t) return skip();
+        if (/spotify\.com|youtube\.com|youtu\.be/i.test(a + t)) { err.textContent = 'Just the @ names here. Your other links come next.'; return; }
+        var at = function (s) { s = s.replace(/^.*(instagram|tiktok)\.com\//i, '').split(/[/?#]/)[0].replace(/^@+/, ''); return s ? '@' + s : ''; };
+        var v = { ob_instagram: at(a), ob_tiktok: at(t) };
+        answer([v.ob_instagram, v.ob_tiktok].filter(Boolean).join('  ·  '), v);
+      };
+      box.appendChild(b2);
+    } else {
+      var row = E('div', 'obg-row');
+      var f = q.type === 'area' ? E('textarea') : E('input');
+      if (q.type === 'area') f.rows = 2;
+      f.placeholder = q.ph || ''; f.autocomplete = 'off'; if (q.field !== 'ob_artist_name' && q.field !== 'ob_city') f.autocapitalize = 'off';
+      var b = E('button', 'obg-go', '→'); b.type = 'button';
+      var send = function () {
+        var v = f.value.trim();
+        if (!v) { if (q.skip) return skip(); err.textContent = 'Type an answer, then press the arrow.'; return; }
+        var bad = q.check ? q.check(v) : ''; if (bad) { err.textContent = bad; return; }
+        var o = {}; o[q.field] = v; answer(v, o);
+      };
+      b.onclick = send;
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+      row.appendChild(f); row.appendChild(b); box.appendChild(row);
+      setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 50);
+    }
+    box.appendChild(err);
+    if (q.skip) { var s = E('button', 'obg-skip', "I don't have one"); s.type = 'button'; s.onclick = skip; box.appendChild(s); }
+    function skip() { you('Skip'); box.style.display = 'none'; if (st.i === 6) lookup(); var go = function () { ask(st.i + 1); }; if (st.i === 6) say(["No problem. I'm looking you up while you answer the last one."], go); else say(['No problem.'], go); }
+    scrollEnd();
+  }
+
+  function lookup() {
+    var body = { spotify: getField('ob_spotify'), youtube: getField('ob_youtube'), instagram: getField('ob_instagram') };
+    if (!body.spotify && !body.youtube && !body.instagram) { st.found = Promise.resolve({}); return; }
+    if (DEMO) {
+      st.found = new Promise(function (ok) { setTimeout(function () { ok({
+        spotify: body.spotify ? { name: getField('ob_artist_name'), followers: 1840, top_tracks: ['Late Night Drive', 'Gold Chains', 'No Signal'] } : null,
+        youtube: body.youtube ? { name: getField('ob_artist_name') + ' Music', subscribers: 3210, videos: 42, latest_video: 'Late Night Drive (Official Video)' } : null,
+        instagram: body.instagram ? { username: body.instagram, numbers: false } : null }); }, 1400); });
+      return;
+    }
+    var s = sess();
+    if (!s) { st.found = Promise.resolve({ signedOut: true }); return; }
+    st.found = fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.access_token, 'apikey': anon() }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).catch(function () { return { failed: true }; });
+  }
+
+  function reveal() {
+    dots(8);
+    say(["Here's what I found."], function () {
+      var card = E('div', 'obg-rev');
+      var hero = E('div', 'obg-hero');
+      var ph = E('div', 'obg-ini', (getField('ob_artist_name') || '?').charAt(0).toUpperCase());
+      hero.appendChild(ph);
+      hero.appendChild(E('div', 'obg-hn', getField('ob_artist_name')));
+      var tags = E('div', 'obg-tags');
+      [getField('ob_primary_genre'), getField('ob_city'), getField('ob_career_stage')].filter(Boolean).forEach(function (t) { tags.appendChild(E('span', '', t)); });
+      hero.appendChild(tags);
+      card.appendChild(hero);
+      var rows = E('div'); card.appendChild(rows);
+      var wait = E('div', 'obg-pl'); wait.appendChild(E('div', 'obg-ps', '')); wait.firstChild.innerHTML = '<span class="obg-spin"></span>Looking you up…'; rows.appendChild(wait);
+      function row(mark, bg, title, sub) {
+        var r = E('div', 'obg-pl'); var ic = E('div', 'obg-pi', mark); ic.style.background = bg; r.appendChild(ic);
+        var t = E('div'); t.appendChild(E('div', 'obg-pt', title)); var s = E('div', 'obg-ps'); if (typeof sub === 'string') s.textContent = sub; else s.appendChild(sub); t.appendChild(s); r.appendChild(t); rows.appendChild(r);
+      }
+      function rich(parts) { var s = E('span'); parts.forEach(function (p) { s.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); }); return s; }
+      function num(n, label) { var b = E('span', 'obg-num', fmt(n)); return rich([b, ' ' + label]); }
+      (st.found || Promise.resolve({})).then(function (d) {
+        d = d || {}; var errs = d.errors || {};
+        rows.innerHTML = '';
+        var photo = (d.spotify && d.spotify.image) || (d.instagram && d.instagram.picture) || (d.youtube && d.youtube.thumbnail);
+        if (photo) { var im = E('img', 'obg-ph'); im.alt = ''; im.src = photo; hero.replaceChild(im, ph); }
+        var off = d.signedOut ? 'Sign in to look this up.' : (d.failed ? "I couldn't reach it just now. It's saved, and I'll look again later." : null);
+        // Spotify
+        var sp = getField('ob_spotify');
+        if (!sp) row('S', '#1DB954', 'Spotify', 'Not added. You can add it later on My Stats.');
+        else if (d.spotify) {
+          var parts = [rich([E('span', 'obg-ok', '✓ '), 'Found your artist page: ' + d.spotify.name])];
+          var s2 = E('div'); s2.appendChild(parts[0]);
+          if (d.spotify.followers) { var f1 = E('div'); f1.appendChild(num(d.spotify.followers, 'followers')); s2.appendChild(f1); }
+          if (d.spotify.top_tracks && d.spotify.top_tracks.length) s2.appendChild(E('div', '', 'Top songs: ' + d.spotify.top_tracks.join(', ')));
+          row('S', '#1DB954', 'Spotify', s2);
+        } else row('S', '#1DB954', 'Spotify', off || errs.spotify || "I couldn't find that artist page.");
+        // YouTube
+        var yt = getField('ob_youtube');
+        if (!yt) row('▶', '#FF0033', 'YouTube', 'Not added.');
+        else if (d.youtube) {
+          var y = E('div'); y.appendChild(rich([E('span', 'obg-ok', '✓ '), d.youtube.name || 'Your channel']));
+          var y2 = E('div'); y2.appendChild(num(d.youtube.subscribers, 'subscribers  ·  ')); y2.appendChild(num(d.youtube.videos, 'videos')); y.appendChild(y2);
+          if (d.youtube.latest_video) y.appendChild(E('div', '', 'Latest: “' + d.youtube.latest_video + '”'));
+          row('▶', '#FF0033', 'YouTube', y);
+        } else row('▶', '#FF0033', 'YouTube', off || errs.youtube || "I couldn't find that channel.");
+        // Instagram
+        var ig = getField('ob_instagram');
+        var igbg = 'linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF)';
+        if (!ig) row('IG', igbg, 'Instagram', 'Not added.');
+        else if (d.instagram && d.instagram.numbers) { var g = E('div'); g.appendChild(rich([E('span', 'obg-ok', '✓ '), ig + '  ·  '])); g.appendChild(num(d.instagram.followers, 'followers  ·  ')); g.appendChild(num(d.instagram.posts, 'posts')); row('IG', igbg, 'Instagram', g); }
+        else row('IG', igbg, 'Instagram', ig + ' saved. ' + ((d.instagram && d.instagram.note) || 'Your Instagram numbers will show up here soon.'));
+        var tk = getField('ob_tiktok');
+        row('♪', '#111', 'TikTok', tk ? tk + ' saved.' : 'Not added.');
+        var goal = getField('ob_goal');
+        if (goal) row('★', 'linear-gradient(135deg,#FFD23F,#FF8A00)', 'Your goal', '“' + goal + '”');
+        if (sp) {
+          var ml = E('div', 'obg-ml'); ml.appendChild(E('b', '', 'Your Spotify monthly listeners'));
+          ml.appendChild(E('p', '', "Spotify doesn't share this one with apps. It's on your Spotify for Artists home page."));
+          var mi = E('input'); mi.inputMode = 'numeric'; mi.placeholder = 'e.g. 2,296'; mi.value = getField('ob_monthly_listeners');
+          mi.oninput = function () { setField('ob_monthly_listeners', mi.value.trim()); };
+          ml.appendChild(mi); rows.appendChild(ml);
+        }
+        scrollEnd();
+      });
+      var acts = E('div', 'obg-acts');
+      var ok = E('button', 'obg-main', 'Looks right, continue'); ok.type = 'button';
+      var fix = E('button', 'obg-sec', 'Change something'); fix.type = 'button';
+      ok.onclick = function () { finish(ok); };
+      fix.onclick = function () { if (PREVIEW) restart(); else showForm(); };
+      acts.appendChild(ok); acts.appendChild(fix); card.appendChild(acts);
+      st.box.innerHTML = ''; st.box.style.display = 'none';
+      st.log.appendChild(card); scrollEnd();
+    });
+  }
+
+  function finish(btn) {
+    if (PREVIEW) {
+      say(["That's the end of the preview. When this is live, I save your profile here and you go on to pick a plan."], function () {
+        var b = E('button', 'obg-main', 'Close preview'); b.type = 'button'; b.style.marginTop = '4px';
+        b.onclick = function () { var ov = document.getElementById('aiadOnboardOverlay'); if (ov) ov.remove(); };
+        st.box.innerHTML = ''; st.box.appendChild(b); st.box.style.display = 'block'; scrollEnd();
+      });
+      return;
+    }
+    var real = document.querySelector('#aiadObStep1 button[onclick^="aiadSubmitOnboarding"]');
+    st.root.style.display = 'none';
+    if (real && window.aiadSubmitOnboarding) {
+      window.aiadSubmitOnboarding(real, st.dash).then(function () {
+        var s1 = document.getElementById('aiadObStep1');
+        if (s1 && s1.style.display !== 'none') st.root.style.display = 'block';
+      });
+    }
+  }
+  function showForm() {
+    st.root.style.display = 'none';
+    var s1 = document.getElementById('aiadObStep1'); if (s1) s1.style.display = 'block';
+    if (st.head) st.head.style.display = '';
+    window.scrollTo(0, 0);
+  }
+  function restart() { st.log.innerHTML = ''; st.found = null; greet(); }
+  function greet() {
+    dots(0);
+    say(["Hey, welcome to AIAD! I'm Compass, your career strategist.", "I'll ask you 8 quick questions and set up your profile for you. Ready?"], function () {
+      st.box.innerHTML = ''; st.box.style.display = 'block';
+      var c = E('div', 'obg-chips'); var b = E('button', 'obg-chip', "Let's go"); b.type = 'button';
+      b.onclick = function () { you("Let's go"); ask(0); };
+      c.appendChild(b); st.box.appendChild(c); scrollEnd();
+    });
+  }
+
+  function start(dash) {
+    var ov = document.getElementById('aiadOnboardOverlay'); if (!ov) return;
+    var wrap = ov.firstElementChild; var s1 = document.getElementById('aiadObStep1');
+    if (!wrap || !s1 || document.getElementById('aiadObGuide')) return;
+    var head = wrap.firstElementChild; if (head && head !== s1) head.style.display = 'none';
+    s1.style.display = 'none';
+    var root = E('div'); root.id = 'aiadObGuide';
+    if (PREVIEW) root.appendChild(E('div', 'obg-pv', DEMO ? 'Preview with sample results. Nothing you type here is saved.' : 'Preview. Nothing you type here is saved.'));
+    var h = E('div', 'obg-head'); var av = E('div', 'obg-ava'); var img = E('img'); img.src = '/assets/agents/compass.webp'; img.alt = 'Compass'; av.appendChild(img); h.appendChild(av);
+    h.appendChild(E('div', 'obg-name', 'Compass')); h.appendChild(E('div', 'obg-role', 'Career strategist  ·  your guide'));
+    var dd = E('div', 'obg-dots'); for (var i = 0; i < 8; i++) dd.appendChild(E('i')); h.appendChild(dd);
+    root.appendChild(h);
+    var log = E('div', 'obg-log'); root.appendChild(log);
+    var box = E('div', 'obg-in'); box.style.display = 'none'; root.appendChild(box);
+    if (!PREVIEW) { var me = E('button', 'obg-self', 'Fill it out myself instead'); me.type = 'button'; me.onclick = showForm; root.appendChild(me); }
+    wrap.insertBefore(root, s1);
+    st = { root: root, log: log, box: box, head: head !== s1 ? head : null, dash: dash || 'artist', i: 0, found: null };
+    greet();
+  }
+
+  if (LIVE && typeof window.aiadStartOnboarding === 'function') {
+    var orig = window.aiadStartOnboarding;
+    window.aiadStartOnboarding = function (opts) { orig(opts); var d = (opts && opts.dash) || 'artist'; if (d === 'artist') start(d); };
+  }
+  if (PREVIEW) {
+    var tries = 0;
+    (function open() {
+      if (typeof window.aiadStartOnboarding !== 'function') { if (++tries < 40) setTimeout(open, 250); return; }
+      setTimeout(function () { window.aiadStartOnboarding({ dash: 'artist' }); start('artist'); }, 900);
+    })();
+  }
+  window.aiadObGuideStart = start;
+})();
+</script>
+
 </body>
 
 
