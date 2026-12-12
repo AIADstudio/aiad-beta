@@ -31050,6 +31050,29 @@ function toggleAgeRange(btn) {
         // puts it in front of the question. The Podcast Studio uses it to hand the
         // agent the episode it is being asked about, so "what should the cold open
         // be" is answered about this episode rather than in the abstract.
+        // Same clean-up stage-agent does on a finished answer (no markdown symbols, no
+        // emoji), run here because a streamed answer arrives raw, piece by piece.
+        function saCleanAnswer(s) {
+            if (typeof s !== 'string') return '';
+            return s
+                .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, '')
+                .replace(/^[ \t]{0,3}[-*_][ \t]*[-*_][ \t]*[-*_][-*_ \t]*$/gm, '')
+                .replace(/^[ \t]*[*+][ \t]+/gm, '')
+                .replace(/\*{1,3}(?=\S)|(?<=\S)\*{1,3}/g, '')
+                .replace(/`{1,3}/g, '')
+                .replace(/[0-9#*]️?⃣/g, '')
+                .replace(/[\u{1F3FB}-\u{1F3FF}]/gu, '')
+                .replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '')
+                .replace(/\p{Extended_Pictographic}(‍\p{Extended_Pictographic})*/gu, '')
+                .replace(/[‍️︎⃣]/g, '')
+                .replace(/[ \t]{2,}/g, ' ')
+                .replace(/[ \t]+([.,;:!?])/g, '$1')
+                .replace(/[ \t]+$/gm, '')
+                .replace(/^[ \t]+$/gm, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
         window.openStageAgent = function (key, context) {
             const stage = key === 'contract_review'
                 ? CONTRACT_REVIEW
@@ -31347,6 +31370,7 @@ function toggleAgeRange(btn) {
                         stage: activeStage.key,
                         user_id: sess.user.id,
                         message,
+                        stream: true,
                         ...(await (async () => {
                             const docCtx = doc ? ('[Contract the artist uploaded as a PDF: "' + doc.name + '", ' + doc.pages + ' pages'
                                 + (doc.cut ? ', only the first part fits here, so say which sections you could not see' : '') + ']\n' + doc.text) : '';
@@ -31355,23 +31379,54 @@ function toggleAgeRange(btn) {
                         })()),
                     }),
                 });
-                const data = await res.json();
-                loading.remove();
-
-                if (!res.ok) {
-                    // stage-agent whitelists its slugs, so a stage whose skill row
-                    // exists but whose slug predates the last deploy fails here and
-                    // nowhere else. Say which it is instead of showing the raw error.
-                    if (/Unknown stage/i.test(String(data.error || ''))) {
-                        throw new Error('This agent is not live yet — its prompt is saved but stage-agent has not been redeployed.');
-                    }
-                    throw new Error(data.error || `stage-agent ${res.status}`);
-                }
-
                 const agentBubble = document.createElement('div');
                 agentBubble.style.cssText = 'align-self:flex-start;max-width:96%;background:rgba(255,0,255,0.06);border:1px solid rgba(255,0,255,0.18);border-radius:12px 12px 12px 2px;padding:14px 16px;color:var(--text-secondary);font-size:0.88rem;line-height:1.55;';
-                agentBubble.innerHTML = renderMarkdown(data.response || '');
-                thread.appendChild(agentBubble);
+                const isStream = res.ok && /text\/plain/i.test(res.headers.get('content-type') || '') && res.body && res.body.getReader;
+                if (!isStream) {
+                    const data = await res.json();
+                    loading.remove();
+                    if (!res.ok) {
+                        // stage-agent whitelists its slugs, so a stage whose skill row
+                        // exists but whose slug predates the last deploy fails here and
+                        // nowhere else. Say which it is instead of showing the raw error.
+                        if (/Unknown stage/i.test(String(data.error || ''))) {
+                            throw new Error('This agent is not live yet — its prompt is saved but stage-agent has not been redeployed.');
+                        }
+                        throw new Error(data.error || `stage-agent ${res.status}`);
+                    }
+                    agentBubble.innerHTML = renderMarkdown(data.response || '');
+                    thread.appendChild(agentBubble);
+                } else {
+                    // Words show as they're written (Dec 12 2026): the answer used to
+                    // appear only after ~20s, once the whole reply was done.
+                    const reader = res.body.getReader();
+                    const dec = new TextDecoder();
+                    let text = '', shown = false, queued = false;
+                    const atBottom = () => thread.scrollHeight - thread.scrollTop - thread.clientHeight < 80;
+                    const paint = () => {
+                        queued = false;
+                        const clean = saCleanAnswer(text);
+                        if (!clean) return;
+                        const stick = !shown || atBottom();
+                        agentBubble.innerHTML = renderMarkdown(clean);
+                        if (!shown) { shown = true; loading.remove(); thread.appendChild(agentBubble); }
+                        if (stick) thread.scrollTop = thread.scrollHeight;
+                    };
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+                        text += dec.decode(value, { stream: true });
+                        if (text.charCodeAt(0) === 0 && text.indexOf('ERR') === 1) break;
+                        if (!queued) { queued = true; requestAnimationFrame(paint); }
+                    }
+                    text += dec.decode();
+                    if (text.charCodeAt(0) === 0) {
+                        loading.remove();
+                        throw new Error(text.slice(4).trim() || 'The agent hit a problem. Try again.');
+                    }
+                    paint();
+                    if (!shown) { loading.remove(); throw new Error('The agent returned nothing. Try again.'); }
+                }
                 if (doc) doc.sent = true;
                 thread.scrollTop = thread.scrollHeight;
             } catch (err) {

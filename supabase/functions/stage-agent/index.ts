@@ -127,7 +127,10 @@ function sanitizeAnswer(s){
     .trim();
 }
 
-async function callClaude(system: string, message: string, context: string) {
+// Answer length is unchanged; only the delivery streams (Dec 12 2026).
+function maxTokens(_stage: string) { return 2000; }
+
+async function callClaude(system: string, message: string, context: string, stage = "") {
     const user = context ? `[Context]\n${context}\n\n[Question]\n${message}` : message;
     const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -138,7 +141,7 @@ async function callClaude(system: string, message: string, context: string) {
         },
         body: JSON.stringify({
             model:       MODEL,
-            max_tokens:  2000,
+            max_tokens:  maxTokens(stage),
             system,
             messages:    [{ role: "user", content: user }],
         }),
@@ -156,11 +159,77 @@ async function callClaude(system: string, message: string, context: string) {
     return { text, usage: data.usage ?? {} };
 }
 
+// Streams the answer as plain text while it is written, so the artist sees the
+// first words in a couple of seconds instead of waiting for the whole reply.
+// The client cleans markdown/emoji the same way sanitizeAnswer does.
+async function streamClaude(system: string, message: string, context: string, stage: string): Promise<Response> {
+    const user = context ? `[Context]\n${context}\n\n[Question]\n${message}` : message;
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+            "x-api-key":         ANTHROPIC_KEY,
+            "anthropic-version": "2023-06-01",
+            "content-type":      "application/json",
+        },
+        body: JSON.stringify({
+            model:      MODEL,
+            max_tokens: maxTokens(stage),
+            stream:     true,
+            system,
+            messages:   [{ role: "user", content: user }],
+        }),
+    });
+    if (!res.ok || !res.body) {
+        let msg = `Anthropic ${res.status}`;
+        try { const j = await res.json(); msg = j?.error?.message ?? msg; } catch { /* keep status */ }
+        throw new Error(msg);
+    }
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    const enc = new TextEncoder();
+    const out = new ReadableStream({
+        async start(ctrl) {
+            let buf = "", sent = 0;
+            try {
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    buf += dec.decode(value, { stream: true });
+                    let i;
+                    while ((i = buf.indexOf("\n")) >= 0) {
+                        const line = buf.slice(0, i).trim();
+                        buf = buf.slice(i + 1);
+                        if (!line.startsWith("data:")) continue;
+                        let ev: any;
+                        try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+                        if (ev?.type === "content_block_delta" && ev.delta?.type === "text_delta" && typeof ev.delta.text === "string") {
+                            ctrl.enqueue(enc.encode(ev.delta.text));
+                            sent += ev.delta.text.length;
+                        } else if (ev?.type === "error") {
+                            console.error("[stage-agent] stream error", JSON.stringify(ev.error ?? {}));
+                            if (!sent) ctrl.enqueue(enc.encode("\u0000ERR The agent hit a problem. Try again."));
+                        }
+                    }
+                }
+                if (!sent) ctrl.enqueue(enc.encode("\u0000ERR The agent returned nothing. Try again."));
+            } catch (e) {
+                console.error("[stage-agent] stream read", String(e));
+                if (!sent) ctrl.enqueue(enc.encode("\u0000ERR The agent hit a problem. Try again."));
+            } finally {
+                ctrl.close();
+            }
+        },
+    });
+    return new Response(out, {
+        headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" },
+    });
+}
+
 serve(async (req) => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
 
     try {
-        const { stage, message, user_id, context } = await req.json();
+        const { stage, message, user_id, context, stream } = await req.json();
         if (!STAGE_SLUGS.includes(stage)) throw new Error(`Unknown stage: ${stage}. Valid: ${STAGE_SLUGS.join(", ")}`);
         if (!message) throw new Error("message required");
         const skill = (await loadSkills())[stage];
@@ -223,7 +292,9 @@ serve(async (req) => {
         const mergedContext = [artistContext, context].filter(Boolean).join("\n\n");
         const system = `${ROUTING_RULES}\n\n--- ACTIVE SKILL: ${skill.name} ---\n\n${skill.content}`;
 
-        const { text: rawText, usage } = await callClaude(system, message, mergedContext);
+        if (stream === true) return await streamClaude(system, message, mergedContext, stage);
+
+        const { text: rawText, usage } = await callClaude(system, message, mergedContext, stage);
         // Strip before anything sees it, so a log or a stored copy carries the same
         // text the client gets.
         const text = sanitizeAnswer(rawText);
