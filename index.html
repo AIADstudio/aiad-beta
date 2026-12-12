@@ -51167,6 +51167,8 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   // Crew: portraits breathe and turn a little; opening an agent plays their hello clip.
   document.documentElement.classList.add('aiad-bm');
   var BASE = 'https://uapiytquwuhtewqieegx.supabase.co/storage/v1/object/public/artist-media/agents/';
+  // Preview of the new 8-second hellos: add ?hv=2 to the address.
+  if (/[?&]hv=2\b/.test(location.search)) BASE += 'v2/';
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
   function show(key) {
