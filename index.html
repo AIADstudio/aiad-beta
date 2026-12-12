@@ -51201,8 +51201,8 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
       a.play().catch(function () { clearTimeout(wait); go(); });
     });
   }
-  // Name greeting preview: add ?nv=1 to the address.
-  var NV = /[?&]nv=1\b/.test(location.search);
+  // The agent says the artist's first name before the hello (live since Dec 12).
+  var NV = true;
   var greets = {};
   function greeting(key) {
     if (greets[key]) return greets[key];
