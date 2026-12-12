@@ -51169,6 +51169,8 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   var BASE = 'https://uapiytquwuhtewqieegx.supabase.co/storage/v1/object/public/artist-media/agents/';
   // The 8-second hellos (live since Dec 12).
   BASE += 'v2/';
+  // Preview of the redone Scout, Forge, Press and Mile hellos: add ?hv=3 to the address.
+  var HV3 = /[?&]hv=3\b/.test(location.search), V3 = { scout: 1, forge: 1, press: 1, mile: 1 };
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
   function show(key) {
@@ -51178,7 +51180,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     var old = t.querySelector('.bm-vid'); if (old) old.remove();
     var box = document.createElement('div');
     box.className = 'bm-vid';
-    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + BASE + name + '.mp4"></video><button type="button" hidden>Play again</button>';
+    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + name + '.mp4"></video><button type="button" hidden>Play again</button>';
     t.insertBefore(box, t.firstChild);
     var v = box.querySelector('video'), b = box.querySelector('button');
     v.onended = function () { b.hidden = false; };
@@ -52856,6 +52858,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     touring_live:     { name: 'Mile',    role: 'Touring & live',      hex: '#4FC9FF', img: 'mile',
       line: 'Lives on the road. Knows what every room can hold.',
       hello: "Mile here. Where do you want to play? Let's see what the room can hold.",
+      hello3: "Mile here. Tell me where you want to play next, and I'll find the rooms, the dates, and the route that gets you there.",
       voice: 'a laid-back road veteran. Practical, warm, straight about money and what a market can really hold.' },
     brand_sync:       { name: 'Bridge',  role: 'Brand & sync',        hex: '#D9A3FF', img: 'bridge',
       line: 'Puts your music in front of brands and screens.',
@@ -52946,7 +52949,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     if (!t || !current || t.querySelector('.crew-hello')) return;
     var el = document.createElement('div');
     el.className = 'crew-hello';
-    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc(current.hello2 || current.hello) + '</p></div>';
+    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc((/[?&]hv=3\b/.test(location.search) && current.hello3) || current.hello2 || current.hello) + '</p></div>';
     t.insertBefore(el, t.firstChild);
   }
 
