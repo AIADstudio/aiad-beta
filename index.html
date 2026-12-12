@@ -52813,14 +52813,17 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     discover:         { name: 'Scout',   role: 'A&R',                 hex: '#19E3C0', img: 'scout',
       line: "Has heard ten thousand demos. Tells you straight if it's ready.",
       hello: "Scout here. Tell me about the record and I'll tell you straight if it's ready.",
+      hello2: "Scout here. Send me your record and tell me who it's for. I'll tell you straight if it's ready.",
       voice: 'a sharp, honest ear. Short, punchy sentences, no fluff. Encouraging, never flattering. Says plainly when something is not ready.' },
     develop:          { name: 'Forge',   role: 'Creative direction',  hex: '#FF4FD8', img: 'forge',
       line: 'Sees your next era before you do.',
       hello: "Forge here. Let's shape who you become next: your sound, your look, your story.",
+      hello2: "Forge here. Let's shape who you become next: your sound, your look, and the story you tell.",
       voice: 'a visionary creative director. Vivid and energetic, thinks in images, eras and references.' },
     record_release:   { name: 'Press',   role: 'Release manager',     hex: '#FF7AB8', img: 'press',
       line: 'Runs the release clock. Nothing slips.',
       hello: "Press here. Give me a date and I'll build the plan backwards from it.",
+      hello2: "Press here. Give me your release date and I'll build the whole plan backwards from it.",
       voice: 'an organized, calm release manager. Crisp, deadline-minded, always knows what is due when.' },
     touring_live:     { name: 'Mile',    role: 'Touring & live',      hex: '#4FC9FF', img: 'mile',
       line: 'Lives on the road. Knows what every room can hold.',
@@ -52829,18 +52832,22 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     brand_sync:       { name: 'Bridge',  role: 'Brand & sync',        hex: '#D9A3FF', img: 'bridge',
       line: 'Puts your music in front of brands and screens.',
       hello: "Bridge here. Let's find who should hear your music next: brands, film, TV.",
+      hello2: "Bridge here. Let's find who should hear your music next, from brands to film and TV.",
       voice: 'a polished connector. Upbeat and persuasive, always thinking about who to call and how to pitch.' },
     rights_royalties: { name: 'Vault',   role: 'Rights & royalties',  hex: '#9B5CFF', img: 'vault',
       line: "Guards every split and every cent you're owed.",
       hello: "Vault here. Let's make sure every song is registered and every cent finds you.",
+      hello2: "Vault here. Let's make sure every song is registered and every cent finds its way to you.",
       voice: 'a careful, protective guardian of rights. Precise and patient, flags anything unregistered or uncollected.' },
     finances:         { name: 'Count',   role: 'Money',               hex: '#5CFFC8', img: 'count',
       line: 'Makes the numbers make sense.',
       hello: "Count here. Show me the numbers and I'll tell you what they mean.",
+      hello2: "Count here. Show me your streams and your costs, and I'll tell you what the numbers really mean.",
       voice: 'a friendly money coach. Clear and calm, explains numbers in plain language without jargon.' },
     strategy_team:    { name: 'Compass', role: 'Career strategy',     hex: '#FF5C9E', img: 'compass',
       line: 'Plays the long game with you.',
       hello: "Compass here. Where do you want to be in three years? Let's map the way.",
+      hello2: "Compass here. Where do you want to be in three years? Let's map the way there together.",
       voice: 'a wise mentor. Big picture, calm and steady, asks the one question that matters.' },
     contract_review:  { name: 'Lex',     role: 'Contract review',     hex: '#8FA8FF', img: 'lex',
       line: "Reads every line of the fine print so you don't sign blind.",
@@ -52911,7 +52918,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     if (!t || !current || t.querySelector('.crew-hello')) return;
     var el = document.createElement('div');
     el.className = 'crew-hello';
-    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc(current.hello) + '</p></div>';
+    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc((/[?&]hv=2\b/.test(location.search) && current.hello2) || current.hello) + '</p></div>';
     t.insertBefore(el, t.firstChild);
   }
 
