@@ -51372,6 +51372,8 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   // The 8-second hellos (live since Dec 12).
   BASE += 'v2/';
   // Redone Scout, Forge, Press and Mile hellos with new voices (live since Dec 12).
+  // New hellos (Dec 12): "[Agent] here, I'm your [role]. What's on your mind today? I can help you..." in one lip-synced clip.
+  var HV4 = true;
   var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1, lex: 1 }; var VF = { lex: 'lex2' }; // Lex's hello redone in the new voice (Dec 12), new file name so old copies aren't reused
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
@@ -51384,29 +51386,37 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     var old = t.querySelector('.bm-vid'); if (old) old.remove();
     var box = document.createElement('div');
     box.className = 'bm-vid';
-    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name) + '.mp4"></video><button type="button" hidden>Play again</button>';
+    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV4 ? BASE.replace('v2/', 'v4/') + name : (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name)) + '.mp4"></video><button type="button" hidden>Play again</button>';
     t.insertBefore(box, t.firstChild);
     var v = box.querySelector('video'), b = box.querySelector('button');
     // After the hello, each agent asks "What's on your mind today?" in their own voice, once (Dec 12).
     var asked = false;
     v.onended = function () {
       b.hidden = false;
-      if (asked || !ASK || !box.isConnected) return; asked = true;
+      if (asked || !ASK || HV4 || !box.isConnected) return; asked = true;
       var q = new Audio(ASKBASE + name + (ASKMP3[name] ? '.mp3' : '.wav')); q.play().catch(function () {});
     };
     b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
-    var started = false;
+    var started = false, lips = false;
     function go() {
       if (started) return; started = true;
+      if (lips) { v.pause(); v.loop = false; v.muted = false; v.currentTime = 0; }
       v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
     }
     if (!NV) return go();
     // The agent says the artist's name first, then the hello plays.
-    var wait = setTimeout(go, 3000);
+    var wait = setTimeout(go, 1500);
+    // While "Hey [name]!" plays, the agent's lips move (the hello clip runs silently from a talking part), then the hello starts from the top.
+    function moveLips() {
+      if (!HV4 || started) return; lips = true;
+      v.muted = true; v.loop = true;
+      try { v.currentTime = 2.5; } catch (e) {}
+      v.play().catch(function () {});
+    }
     greeting(key).then(function (u) {
       if (started || !u || !box.isConnected) { clearTimeout(wait); return go(); }
       var a = new Audio(u);
-      a.onplaying = function () { clearTimeout(wait); };
+      a.onplaying = function () { clearTimeout(wait); moveLips(); };
       a.onended = a.onerror = go;
       a.play().catch(function () { clearTimeout(wait); go(); });
     });
@@ -53053,46 +53063,55 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
   var CREW = {
     discover:         { name: 'Scout',   role: 'A&R',                 hex: '#19E3C0', img: 'scout',
       line: "Has heard ten thousand demos. Tells you straight if it's ready.",
+      intro: "Scout here, I'm your A&R.", can: "I can tell you if your record is ready, and who it's for.",
       hello: "Scout here. Tell me about the record and I'll tell you straight if it's ready.",
       hello2: "Scout here. Send me your record and tell me who it's for. I'll tell you straight if it's ready.",
       voice: 'a sharp, honest ear. Short, punchy sentences, no fluff. Encouraging, never flattering. Says plainly when something is not ready.' },
     develop:          { name: 'Forge',   role: 'Creative direction',  hex: '#FF4FD8', img: 'forge',
       line: 'Sees your next era before you do.',
+      intro: "Forge here, I'm your creative director.", can: "I can help you shape your sound, your look, and your story.",
       hello: "Forge here. Let's shape who you become next: your sound, your look, your story.",
       hello2: "Forge here. Let's shape who you become next: your sound, your look, and the story you tell.",
       voice: 'a visionary creative director. Vivid and energetic, thinks in images, eras and references.' },
     record_release:   { name: 'Press',   role: 'Release manager',     hex: '#FF7AB8', img: 'press',
       line: 'Runs the release clock. Nothing slips.',
+      intro: "Press here, I'm your release manager.", can: "I can build your whole release plan from your date.",
       hello: "Press here. Give me a date and I'll build the plan backwards from it.",
       hello2: "Press here. Give me your release date and I'll build the whole plan backwards from it.",
       voice: 'an organized, calm release manager. Crisp, deadline-minded, always knows what is due when.' },
     touring_live:     { name: 'Mile',    role: 'Touring & live',      hex: '#4FC9FF', img: 'mile',
       line: 'Lives on the road. Knows what every room can hold.',
+      intro: "Mile here, I'm your touring manager.", can: "I can find you the rooms, the dates, and the route.",
       hello: "Mile here. Where do you want to play? Let's see what the room can hold.",
       hello2: "Mile here. Tell me where you want to play next, and I'll find the rooms, the dates, and the route that gets you there.",
       voice: 'a laid-back road veteran. Practical, warm, straight about money and what a market can really hold.' },
     brand_sync:       { name: 'Bridge',  role: 'Brand & sync',        hex: '#D9A3FF', img: 'bridge',
       line: 'Puts your music in front of brands and screens.',
+      intro: "Bridge here, I'm your brand and sync agent.", can: "I can get your music to brands, film and TV.",
       hello: "Bridge here. Let's find who should hear your music next: brands, film, TV.",
       hello2: "Bridge here. Let's find who should hear your music next, from brands to film and TV.",
       voice: 'a polished connector. Upbeat and persuasive, always thinking about who to call and how to pitch.' },
     rights_royalties: { name: 'Vault',   role: 'Rights & royalties',  hex: '#9B5CFF', img: 'vault',
       line: "Guards every split and every cent you're owed.",
+      intro: "Vault here, I'm your rights and royalties agent.", can: "I can make sure every cent finds you.",
       hello: "Vault here. Let's make sure every song is registered and every cent finds you.",
       hello2: "Vault here. Let's make sure every song is registered and every cent finds its way to you.",
       voice: 'a careful, protective guardian of rights. Precise and patient, flags anything unregistered or uncollected.' },
     finances:         { name: 'Count',   role: 'Money',               hex: '#5CFFC8', img: 'count',
       line: 'Makes the numbers make sense.',
+      intro: "Count here, I'm your money manager.", can: "I can make your numbers make sense.",
       hello: "Count here. Show me the numbers and I'll tell you what they mean.",
       hello2: "Count here. Show me your streams and your costs, and I'll tell you what the numbers really mean.",
       voice: 'a friendly money coach. Clear and calm, explains numbers in plain language without jargon.' },
     strategy_team:    { name: 'Compass', role: 'Career strategy',     hex: '#FF5C9E', img: 'compass',
       line: 'Plays the long game with you.',
+      intro: "Compass here, I'm your career strategist.", can: "I can map where you want to be in three years.",
       hello: "Compass here. Where do you want to be in three years? Let's map the way.",
       hello2: "Compass here. Where do you want to be in three years? Let's map the way there together.",
       voice: 'a wise mentor. Big picture, calm and steady, asks the one question that matters.' },
     contract_review:  { name: 'Lex',     role: 'Contract review',     hex: '#8FA8FF', img: 'lex',
       line: "Reads every line of the fine print so you don't sign blind.",
+      intro: "Lex here, I'm your contract reviewer.", can: "I can walk you through any contract in plain words.",
       hello: "Lex here. Paste the contract, or the clause that worries you, and I'll walk you through it in plain words.",
       voice: 'a calm, sharp entertainment lawyer. Plain-spoken, thorough, points out what to push back on, and notes once, briefly, that this is not legal advice.' }
   };
@@ -53160,7 +53179,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     if (!t || !current || t.querySelector('.crew-hello')) return;
     var el = document.createElement('div');
     el.className = 'crew-hello';
-    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc(current.hello2 || current.hello) + '</p><p class="crew-ask">What\'s on your mind today?</p></div>';
+    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div>' + (current.intro ? '<p>' + esc(current.intro) + '</p><p class="crew-ask">What\'s on your mind today?</p><p>' + esc(current.can) + '</p>' : '<p>' + esc(current.hello2 || current.hello) + '</p><p class="crew-ask">What\'s on your mind today?</p>') + '</div>';
     t.insertBefore(el, t.firstChild);
   }
 
