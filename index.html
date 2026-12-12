@@ -51387,7 +51387,13 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name) + '.mp4"></video><button type="button" hidden>Play again</button>';
     t.insertBefore(box, t.firstChild);
     var v = box.querySelector('video'), b = box.querySelector('button');
-    v.onended = function () { b.hidden = false; };
+    // After the hello, each agent asks "What's on your mind today?" in their own voice, once (Dec 12).
+    var asked = false;
+    v.onended = function () {
+      b.hidden = false;
+      if (asked || !ASK || !box.isConnected) return; asked = true;
+      var q = new Audio(ASKBASE + name + (ASKMP3[name] ? '.mp3' : '.wav')); q.play().catch(function () {});
+    };
     b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
     var started = false;
     function go() {
@@ -51407,6 +51413,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   }
   // The agent says the artist's first name before the hello (live since Dec 12).
   var NV = true;
+  var ASK = true, ASKBASE = BASE.replace('v2/', 'ask/'), ASKMP3 = { scout: 1, forge: 1, press: 1, lex: 1 };
   var greets = {};
   function greeting(key) {
     if (greets[key]) return greets[key];
@@ -53018,7 +53025,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
 #stageAgentModal[data-crew] #stageAgentInput{border-radius:18px !important}
 .crew-hello{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
 .crew-hello > div{background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--crew) 30%,transparent);border-radius:4px 18px 18px 18px;padding:10px 14px;max-width:85%}
-.sa-recap{margin-top:12px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,rgba(0,212,255,0.10),rgba(255,0,255,0.10));border:1px solid rgba(0,212,255,0.25);color:var(--text-primary);font-size:.86rem;line-height:1.5}.sa-recap strong{color:var(--teal-light)}.crew-hello p{margin:2px 0 0;color:var(--text-primary);font-size:.9rem;line-height:1.45}
+.sa-recap{margin-top:12px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,rgba(0,212,255,0.10),rgba(255,0,255,0.10));border:1px solid rgba(0,212,255,0.25);color:var(--text-primary);font-size:.86rem;line-height:1.5}.sa-recap strong{color:var(--teal-light)}.crew-hello p.crew-ask{margin-top:6px;font-weight:600;color:var(--teal-light)}.crew-hello p{margin:2px 0 0;color:var(--text-primary);font-size:.9rem;line-height:1.45}
 .crew-who{font-size:.78rem;font-weight:800;color:var(--crew)}
 .crew-tag{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:var(--crew);margin-bottom:-6px}
 .crew-reply{border-color:color-mix(in srgb,var(--crew) 30%,transparent) !important;background:rgba(255,255,255,.04) !important;border-radius:4px 18px 18px 18px !important}
@@ -53153,7 +53160,7 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     if (!t || !current || t.querySelector('.crew-hello')) return;
     var el = document.createElement('div');
     el.className = 'crew-hello';
-    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc(current.hello2 || current.hello) + '</p></div>';
+    el.innerHTML = face(current, 'crew-face-sm') + '<div><div class="crew-who">' + esc(current.name) + '</div><p>' + esc(current.hello2 || current.hello) + '</p><p class="crew-ask">What\'s on your mind today?</p></div>';
     t.insertBefore(el, t.firstChild);
   }
 
