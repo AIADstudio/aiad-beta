@@ -51164,8 +51164,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
 <script id="aiad-bridge-motion-js">
 (function () {
   'use strict';
-  // Crew sample: portraits breathe and turn a little; opening an agent plays their hello clip. Preview only (?bm=1).
-  if (!/[?&]bm=1/.test(location.search)) return;
+  // Crew: portraits breathe and turn a little; opening an agent plays their hello clip.
   document.documentElement.classList.add('aiad-bm');
   var BASE = 'https://uapiytquwuhtewqieegx.supabase.co/storage/v1/object/public/artist-media/agents/';
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
