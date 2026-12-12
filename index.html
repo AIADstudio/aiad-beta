@@ -51183,7 +51183,34 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     var v = box.querySelector('video'), b = box.querySelector('button');
     v.onended = function () { b.hidden = false; };
     b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
-    v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
+    var started = false;
+    function go() {
+      if (started) return; started = true;
+      v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
+    }
+    if (!NV) return go();
+    // The agent says the artist's name first, then the hello plays.
+    var wait = setTimeout(go, 3000);
+    greeting(key).then(function (u) {
+      if (started || !u || !box.isConnected) { clearTimeout(wait); return go(); }
+      var a = new Audio(u);
+      a.onplaying = function () { clearTimeout(wait); };
+      a.onended = a.onerror = go;
+      a.play().catch(function () { clearTimeout(wait); go(); });
+    });
+  }
+  // Name greeting preview: add ?nv=1 to the address.
+  var NV = /[?&]nv=1\b/.test(location.search);
+  var greets = {};
+  function greeting(key) {
+    if (greets[key]) return greets[key];
+    var c = window.db;
+    if (!c || !c.functions) return Promise.resolve(null);
+    greets[key] = c.functions.invoke('agent-voice', { body: { agent: key, kind: 'name' } })
+      .then(function (r) { return (r && r.data && r.data.url) || null; })
+      .catch(function () { return null; });
+    setTimeout(function () { delete greets[key]; }, 45 * 60 * 1000);
+    return greets[key];
   }
   // The chat window redraws its "Try asking" list after it opens, so keep the clip at the top whenever that happens.
   var want = null;
@@ -51198,6 +51225,7 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
     var card = e.target.closest && e.target.closest('.specialized-agent-card[data-crew]');
     if (!card) return;
     want = card.getAttribute('data-crew');
+    if (NV) greeting(want);
     [0, 120, 400, 1000].forEach(function (ms) { setTimeout(ensure, ms); });
   });
 })();
