@@ -51356,7 +51356,7 @@ html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artis
 @keyframes bmBreathe{0%,100%{transform:translateY(0) scale(1.02) rotate(0deg)}25%{transform:translateY(-1.2%) scale(1.035) rotate(.7deg)}50%{transform:translateY(-.4%) scale(1.03) rotate(0deg)}75%{transform:translateY(-1%) scale(1.035) rotate(-.7deg)}}
 html.aiad-bm .crew-face>img,html.aiad-bm img.crew-adv-img{animation:bmBreathe 6s ease-in-out infinite;transform-origin:50% 70%}
 html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
-.bm-vid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 12px}
+.bm-vid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 12px}.bm-stage{position:relative;line-height:0}.bm-stage .bm-lips{position:absolute;inset:0}
 .bm-vid video{width:176px;height:176px;border-radius:24px;object-fit:cover;background:#0e0816;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--crew,#D9A3FF) 70%,transparent),0 18px 40px color-mix(in srgb,var(--crew,#D9A3FF) 25%,transparent)}
 .bm-vid button{border:0;border-radius:99px;padding:6px 14px;font-size:.78rem;font-weight:700;cursor:pointer;color:#0b0612;background:var(--crew,#D9A3FF)}
@@ -51373,54 +51373,81 @@ html.aiad-bm .crew-face-xs>img,html.aiad-bm .crew-face-sm>img{animation:none}
   BASE += 'v2/';
   // Redone Scout, Forge, Press and Mile hellos with new voices (live since Dec 12).
   // New hellos (Dec 12): "[Agent] here, I'm your [role]. What's on your mind today? I can help you..." in one lip-synced clip.
-  var HV4 = true;
+  var HV4 = true, VF4 = { vault: 'vault2', count: 'count2' }; // Vault and Count redone (Dec 12): smoother Vault, Count says his name once
   var HV3 = true, V3 = { scout: 1, forge: 1, press: 1, mile: 1, lex: 1 }; var VF = { lex: 'lex2' }; // Lex's hello redone in the new voice (Dec 12), new file name so old copies aren't reused
   var CLIP = { discover: 'scout', develop: 'forge', record_release: 'press', touring_live: 'mile',
     brand_sync: 'bridge', rights_royalties: 'vault', finances: 'count', strategy_team: 'compass' };
   // Lex's hello and name greeting (live since Dec 12).
   CLIP.contract_review = 'lex';
+  // Whatever is playing now (hello clip, name greeting), so closing the chat or opening another agent stops it.
+  var stopNow = null;
+  function stopAll() { if (stopNow) { var f = stopNow; stopNow = null; f(); } }
   function show(key) {
     var t = document.getElementById('stageAgentThread');
     var name = CLIP[key];
     if (!t || !name) return;
+    stopAll();
     var old = t.querySelector('.bm-vid'); if (old) old.remove();
+    var src = (HV4 ? BASE.replace('v2/', 'v4/') + (VF4[name] || name) : (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name)) + '.mp4';
     var box = document.createElement('div');
     box.className = 'bm-vid';
-    box.innerHTML = '<video playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + (HV4 ? BASE.replace('v2/', 'v4/') + name : (HV3 && V3[name] ? BASE.replace('v2/', 'v3/') : BASE) + (HV3 && VF[name] || name)) + '.mp4"></video><button type="button" hidden>Play again</button>';
+    // Two copies of the clip: a silent one on top moves the lips while "Hey [name]!" plays, the real one waits at the start, ready, so the hello follows with no gap.
+    box.innerHTML = '<div class="bm-stage"><video class="bm-main" playsinline preload="auto" poster="/assets/agents/' + name + '.webp" src="' + src + '"></video>' +
+      (HV4 && NV ? '<video class="bm-lips" playsinline muted loop preload="auto" src="' + src + '#t=2.5" hidden></video>' : '') +
+      '</div><button type="button" hidden>Play again</button>';
     t.insertBefore(box, t.firstChild);
-    var v = box.querySelector('video'), b = box.querySelector('button');
-    // After the hello, each agent asks "What's on your mind today?" in their own voice, once (Dec 12).
+    var v = box.querySelector('.bm-main'), lv = box.querySelector('.bm-lips'), b = box.querySelector('button');
+    if (lv) lv.muted = true;
+    var a = null, wait = null, started = false, done = false;
+    function stop() {
+      done = true; clearTimeout(wait);
+      try { if (a) { a.pause(); a.src = ''; } } catch (e) {}
+      try { v.pause(); } catch (e) {}
+      try { if (lv) lv.pause(); } catch (e) {}
+    }
+    stopNow = stop;
+    // After the hello, each agent asks "What's on your mind today?" in their own voice, once (Dec 12; the new hellos say it themselves).
     var asked = false;
     v.onended = function () {
       b.hidden = false;
-      if (asked || !ASK || HV4 || !box.isConnected) return; asked = true;
-      var q = new Audio(ASKBASE + name + (ASKMP3[name] ? '.mp3' : '.wav')); q.play().catch(function () {});
+      if (done || asked || !ASK || HV4 || !box.isConnected) return; asked = true;
+      a = new Audio(ASKBASE + name + (ASKMP3[name] ? '.mp3' : '.wav')); a.play().catch(function () {});
     };
-    b.onclick = function () { b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
-    var started = false, lips = false;
+    b.onclick = function () { done = false; stopNow = stop; b.hidden = true; v.currentTime = 0; v.play().catch(function () {}); };
     function go() {
-      if (started) return; started = true;
-      if (lips) { v.pause(); v.loop = false; v.muted = false; v.currentTime = 0; }
+      if (started || done) return; started = true; clearTimeout(wait);
+      if (lv) { lv.pause(); lv.remove(); lv = null; }
       v.play().catch(function () { b.hidden = false; b.textContent = 'Play hello'; });
     }
     if (!NV) return go();
     // The agent says the artist's name first, then the hello plays.
-    var wait = setTimeout(go, 1500);
-    // While "Hey [name]!" plays, the agent's lips move (the hello clip runs silently from a talking part), then the hello starts from the top.
-    function moveLips() {
-      if (!HV4 || started) return; lips = true;
-      v.muted = true; v.loop = true;
-      try { v.currentTime = 2.5; } catch (e) {}
-      v.play().catch(function () {});
-    }
+    wait = setTimeout(go, 1500);
     greeting(key).then(function (u) {
-      if (started || !u || !box.isConnected) { clearTimeout(wait); return go(); }
-      var a = new Audio(u);
-      a.onplaying = function () { clearTimeout(wait); moveLips(); };
+      if (done || started) return;
+      if (!u || !box.isConnected) return go();
+      a = new Audio(u);
+      a.onplaying = function () {
+        clearTimeout(wait);
+        if (lv && !started && !done) { lv.hidden = false; lv.play().catch(function () {}); }
+      };
+      // Start the hello just before the greeting's last moment, so the two run together.
+      a.ontimeupdate = function () { if (a.duration && a.duration - a.currentTime < 0.35) go(); };
       a.onended = a.onerror = go;
-      a.play().catch(function () { clearTimeout(wait); go(); });
+      a.play().catch(function () { go(); });
     });
   }
+  // Closing the chat stops the agent mid-sentence (Dec 12, H).
+  (function () {
+    var m = document.getElementById('stageAgentModal');
+    if (!m) return;
+    new MutationObserver(function () {
+      if (m.style.display !== 'none') return;
+      want = null; stopAll();
+      var t = document.getElementById('stageAgentThread'), old = t && t.querySelector('.bm-vid');
+      if (old) old.remove();
+    }).observe(m, { attributes: true, attributeFilter: ['style'] });
+  })();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopAll(); });
   // The agent says the artist's first name before the hello (live since Dec 12).
   var NV = true;
   var ASK = true, ASKBASE = BASE.replace('v2/', 'ask/'), ASKMP3 = { scout: 1, forge: 1, press: 1, lex: 1 };
