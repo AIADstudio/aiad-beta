@@ -46429,6 +46429,7 @@ body.aiad-demo .rv-embed{display:none !important}
 
     /* ── Data ── */
     async function load() {
+        if (window.__aiadIndustryPreview) { S.loaded = true; S.error = null; return true; } /* preview: keep sample episodes */
         var u = uid();
         S.error = null;
         if (!u) { S.error = 'Sign in to see your episodes.'; S.list = []; S.loaded = true; return false; }
