@@ -54508,6 +54508,1233 @@ body.streaming-theme #artistDashboard .sv-tab.active{border-bottom-color:#FFB020
 }
 </style>
 
+<style id="aiad-house-css">#fashionHouse{--bg:#fffdfb;--ink:#161316;--soft:#6c6570;--line:#ece6e8;--panel:#f7f2f1;--acc:#e2386f;--acc2:#fde8ef;--ok:#11805c;--warn:#b54708;--down:#b42318;color-scheme:light;--card:#fff;--on-ink:#fff;--hero:#161316;--hero-ink:#fff;--glass:rgba(255,255,255,.92);--sig-up:#e3f5ec;--sig-watch:#fff3e0;--sig-down:#fdecea;--err:#fdecea;--track:rgba(255,255,255,.22);position:fixed;inset:0;z-index:900;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:84px;text-align:start;letter-spacing:normal}
+#fashionHouse[hidden]{display:none!important}
+#fashionHouse h1,#fashionHouse h2,#fashionHouse h3,#fashionHouse h4{color:inherit;letter-spacing:normal;text-transform:none;font-family:'Bodoni Moda',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+#fashionHouse button,#fashionHouse input,#fashionHouse select,#fashionHouse textarea{font:inherit;color:inherit}
+#fashionHouse button{cursor:pointer}
+#fashionHouse :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#fashionHouse small,#fashionHouse .muted{color:var(--soft)}
+#fashionHouse p{margin:0;color:inherit}
+#fashionHouse .wrap{max-width:1120px;margin:auto;padding:18px 16px 40px}
+#fashionHouse .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+#fashionHouse .btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+#fashionHouse .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+#fashionHouse .btn.acc{background:var(--acc);border-color:var(--acc)}
+#fashionHouse .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#fashionHouse .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+#fashionHouse .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+#fashionHouse .sample{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
+#fashionHouse .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#fashionHouse .top .in{max-width:1120px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+#fashionHouse .logo{font:600 21px 'Bodoni Moda',serif}
+#fashionHouse .logo i{color:var(--acc)}
+#fashionHouse .dtabs{display:flex;gap:4px;margin-inline-start:auto}
+#fashionHouse .dtabs a{text-decoration:none;color:var(--soft);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500}
+#fashionHouse .dtabs a.on{color:var(--ink);background:var(--panel);font-weight:600}
+#fashionHouse .btabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(6,1fr);padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
+#fashionHouse .btabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--soft);font-size:11px;min-height:48px;padding-top:4px}
+#fashionHouse .btabs a.on{color:var(--ink);font-weight:600}
+#fashionHouse .btabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#fashionHouse section.v{display:none}
+#fashionHouse section.v.on{display:block}
+#fashionHouse .head{display:grid;gap:6px;margin:6px 0 18px}
+#fashionHouse .head h1{font-size:clamp(30px,6vw,44px)}
+#fashionHouse .head p{color:var(--soft);max-width:60ch}
+#fashionHouse .face{border-radius:50%;overflow:hidden;flex:none;display:block;background:var(--panel)}
+#fashionHouse .face img{display:block}
+#fashionHouse .face svg{display:block;width:100%;height:100%}
+#fashionHouse .hello{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+#fashionHouse .drop{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:20px;display:grid;gap:14px}
+#fashionHouse .drop h2{color:var(--hero-ink);font-size:clamp(28px,5vw,40px)}
+#fashionHouse .drop .k{font-size:13px;opacity:.7}
+#fashionHouse .bar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#fashionHouse .bar i{height:6px;border-radius:3px;background:var(--track)}
+#fashionHouse .bar i.d{background:var(--acc)}
+#fashionHouse .bar+div{display:flex;justify-content:space-between;font-size:11px;opacity:.7;margin-top:6px}
+#fashionHouse .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#fashionHouse .figs b{display:block;font:600 24px 'Bodoni Moda',serif}
+#fashionHouse .figs small{color:var(--hero-ink);opacity:.7;font-size:12px}
+#fashionHouse .msgs{display:grid;gap:4px}
+#fashionHouse .msg{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+#fashionHouse .msg:first-of-type{border-top:0}
+#fashionHouse .msg .who{font-size:13px;font-weight:600}
+#fashionHouse .msg .who small{font-weight:400}
+#fashionHouse .msg p{font-size:15px}
+#fashionHouse .msg .act{margin-top:6px}
+#fashionHouse .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+#fashionHouse .stat b{display:block;font:600 26px 'Bodoni Moda',serif}
+#fashionHouse .stat small{font-size:13px}
+#fashionHouse .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#fashionHouse .agent{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;overflow:hidden;text-align:start;display:grid}
+#fashionHouse .agent .ph{aspect-ratio:1;position:relative}
+#fashionHouse .agent .ph svg{width:100%;height:100%;display:block}
+#fashionHouse .agent .ph .st{position:absolute;bottom:10px;left:10px;background:var(--glass);border-radius:999px;font-size:11px;font-weight:600;padding:3px 9px;display:flex;gap:5px;align-items:center}
+#fashionHouse .agent .ph .st i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+#fashionHouse .agent .tx{padding:12px 14px 14px;display:grid;gap:3px}
+#fashionHouse .agent .tx b{font:600 22px 'Bodoni Moda',serif}
+#fashionHouse .agent .tx .role{font-size:13px;font-weight:600}
+#fashionHouse .agent .tx small{font-size:13px}
+#fashionHouse .agent.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#fashionHouse .talk{margin-top:16px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+#fashionHouse .talk .who{display:grid;gap:10px;justify-items:start}
+#fashionHouse .talk .who .face{width:100%;height:auto;aspect-ratio:1;border-radius:18px}
+#fashionHouse .talk .who h2{font-size:34px}
+#fashionHouse .chat{display:grid;gap:10px}
+#fashionHouse .bub{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+#fashionHouse .bub.a{background:var(--panel);border-top-left-radius:4px}
+#fashionHouse .bub.u{background:var(--ink);color:var(--on-ink);justify-self:end;border-top-right-radius:4px}
+#fashionHouse .bub ol{margin:6px 0 0;padding-inline-start:20px}
+#fashionHouse .ask{display:flex;gap:8px;margin-top:6px}
+#fashionHouse .ask input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:46px;background:var(--card);font-size:16px}
+#fashionHouse .chips{display:flex;gap:6px;flex-wrap:wrap}
+#fashionHouse .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px}
+#fashionHouse .pass{margin-top:18px;display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:6px}
+#fashionHouse .pass .face{width:40px;height:40px}
+#fashionHouse .pass span.arr{color:var(--soft)}
+#fashionHouse .ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+#fashionHouse .ptabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
+#fashionHouse .ptabs button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+#fashionHouse .pp{display:none}
+#fashionHouse .pp.on{display:block}
+#fashionHouse .plays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fashionHouse .play{display:grid;gap:10px}
+#fashionHouse .play .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#fashionHouse .sig{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+#fashionHouse .sig.up{background:var(--sig-up);color:var(--ok)}
+#fashionHouse .sig.watch{background:var(--sig-watch);color:var(--warn)}
+#fashionHouse .sig.down{background:var(--sig-down);color:var(--down)}
+#fashionHouse .play h3{font-size:24px}
+#fashionHouse .meter{display:flex;gap:3px}
+#fashionHouse .meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+#fashionHouse .meter i.f{background:var(--ink)}
+#fashionHouse .lines{display:grid;gap:8px}
+#fashionHouse .lines div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;font-size:14px}
+#fashionHouse .lines b{font-size:12px;color:var(--soft);font-weight:600;padding-top:2px}
+#fashionHouse .learn{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px}
+#fashionHouse .learn b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+#fashionHouse .news{display:grid;gap:10px}
+#fashionHouse .nw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+#fashionHouse .nw h3{font-size:20px;grid-column:1}
+#fashionHouse .nw .why{grid-column:1/-1;font-size:14px}
+#fashionHouse .nw .why b{color:var(--acc)}
+#fashionHouse .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#fashionHouse .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+#fashionHouse .sw .c{height:120px}
+#fashionHouse .sw .t{padding:10px 12px;display:grid;gap:3px;font-size:13px}
+#fashionHouse .sw .t b{font:600 18px 'Bodoni Moda',serif}
+#fashionHouse .fab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fashionHouse .fab .tex{height:90px;border-radius:10px;margin-bottom:10px}
+#fashionHouse table.eco{width:100%;border-collapse:collapse;font-size:14px}
+#fashionHouse table.eco th{text-align:start;font-size:12px;color:var(--soft);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+#fashionHouse table.eco td{padding:10px 6px;border-bottom:1px solid var(--line)}
+#fashionHouse .dots{display:inline-flex;gap:3px}
+#fashionHouse .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+#fashionHouse .dots i.f{background:var(--ok)}
+#fashionHouse .lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fashionHouse .lesson{display:grid;gap:8px}
+#fashionHouse .lesson h3{font-size:21px}
+#fashionHouse .lesson .min{font-size:12px;color:var(--soft)}
+#fashionHouse .thgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#fashionHouse .th{border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--card);text-align:start;display:grid;gap:6px}
+#fashionHouse .th.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#fashionHouse .th .shot{height:120px;border-radius:9px;overflow:hidden;pointer-events:none}
+#fashionHouse .th .shot .sf{transform:scale(.32);transform-origin:0 0;width:312%}
+#fashionHouse .th b{font-size:14px;padding:0 4px}
+#fashionHouse .th small{font-size:12px;display:block;padding:0 4px 4px}
+#fashionHouse .studio{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+#fashionHouse .ed{display:grid;gap:14px}
+#fashionHouse .ed label{font-size:13px;font-weight:600;display:grid;gap:6px}
+#fashionHouse .ed input[type=text],#fashionHouse .ed select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;min-height:44px}
+#fashionHouse .swr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#fashionHouse .swr label{font-weight:500;font-size:12px;color:var(--soft)}
+#fashionHouse .swr input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+#fashionHouse .blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;margin-bottom:6px}
+#fashionHouse .blk.off{opacity:.5}
+#fashionHouse .blk button{border:1px solid var(--line);background:var(--card);border-radius:8px;width:36px;height:36px}
+#fashionHouse .blk input{width:20px;height:20px;accent-color:var(--acc)}
+#fashionHouse .dev{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#fashionHouse .dev button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+#fashionHouse .dev button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+#fashionHouse .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-inline:auto;width:100%;background:#fff}
+#fashionHouse .frame.phone{max-width:380px;border-radius:30px;border:8px solid #161316}
+#fashionHouse .sf{background:var(--s-bg);color:var(--s-ink);font-family:var(--s-b);font-size:15px;line-height:1.5}
+#fashionHouse .sf h1,#fashionHouse .sf h2{font-family:var(--s-h);color:var(--s-ink);font-weight:var(--s-hw,600);text-transform:var(--s-case,none);letter-spacing:var(--s-ls,0)}
+#fashionHouse .sf .nav{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid color-mix(in srgb,var(--s-ink) 12%,transparent)}
+#fashionHouse .sf .nav .nm{font-family:var(--s-h);font-size:22px;font-weight:var(--s-hw,600);text-transform:var(--s-case,none);margin-inline-end:auto}
+#fashionHouse .sf .nav span{font-size:13px}
+#fashionHouse .sf .hero{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+#fashionHouse .sf .hero.full{grid-template-columns:1fr;position:relative}
+#fashionHouse .sf .hero.full .txt{position:absolute;inset:auto 0 0 0;padding:26px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+#fashionHouse .sf .hero.full .txt h1{color:#fff}
+#fashionHouse .sf .hero .img svg{width:100%;height:100%;display:block;min-height:260px}
+#fashionHouse .sf .hero .txt{padding:30px 26px;display:grid;align-content:center;gap:12px}
+#fashionHouse .sf .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.02}
+#fashionHouse .sf .cta{display:inline-block;background:var(--s-acc);color:var(--s-on,#fff);padding:12px 20px;border-radius:var(--s-r,0);font-weight:600;font-size:14px;width:max-content}
+#fashionHouse .sf .sec{padding:28px 20px}
+#fashionHouse .sf .sec h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+#fashionHouse .sf .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#fashionHouse .sf .prod .ph{aspect-ratio:4/5;border-radius:var(--s-r,0);overflow:hidden;background:var(--s-panel)}
+#fashionHouse .sf .prod .ph svg{width:100%;height:100%;display:block}
+#fashionHouse .sf .prod div{font-size:14px;margin-top:8px;display:flex;justify-content:space-between;gap:6px}
+#fashionHouse .sf .mto{background:var(--s-ink);color:var(--s-bg);display:grid;gap:10px;text-align:center;justify-items:center}
+#fashionHouse .sf .mto h2{color:var(--s-bg)}
+#fashionHouse .sf .press{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-family:var(--s-h);font-size:19px;opacity:.75;padding:20px;border-block:1px solid color-mix(in srgb,var(--s-ink) 12%,transparent)}
+#fashionHouse .sf .foot{padding:18px 20px;font-size:12px;opacity:.6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#fashionHouse .frame.phone .sf .hero{grid-template-columns:1fr}
+#fashionHouse .frame.phone .sf .prods{grid-template-columns:repeat(2,1fr)}
+#fashionHouse .frame.phone .sf .nav span{display:none}
+#fashionHouse .frame.phone .sf .nav span.bag{display:inline}
+#fashionHouse .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#fashionHouse .colm{background:var(--panel);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start}
+#fashionHouse .colm h4{font:600 13px Inter,sans-serif;display:flex;justify-content:space-between}
+#fashionHouse .oc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;display:grid;gap:2px}
+#fashionHouse .oc b{font-size:14px}
+#fashionHouse .list .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+#fashionHouse .list .it:first-child{border-top:0}
+#fashionHouse .st2{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel);white-space:nowrap;align-self:start}
+#fashionHouse .st2.a{background:var(--acc2);color:var(--acc)}
+#fashionHouse .st2.g{color:var(--ok)}
+#fashionHouse .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){#fashionHouse .hello,#fashionHouse .talk,#fashionHouse .studio,#fashionHouse .two{grid-template-columns:1fr}
+#fashionHouse .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fashionHouse .thgrid,#fashionHouse .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fashionHouse .plays,#fashionHouse .lessons,#fashionHouse .fab{grid-template-columns:1fr}
+#fashionHouse .board{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto}
+#fashionHouse .talk .who{grid-template-columns:96px minmax(0,1fr);align-items:center;justify-items:stretch}
+#fashionHouse .talk .who .face{width:96px;border-radius:50%}}
+@media(max-width:700px){#fashionHouse .dtabs{display:none}
+#fashionHouse .btabs{display:grid}
+#fashionHouse .grid3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+#fashionHouse .grid3 .card{padding:12px}
+#fashionHouse .stat b{font-size:22px}
+#fashionHouse .agent .tx b{font-size:19px}
+#fashionHouse .lines div{grid-template-columns:76px minmax(0,1fr)}}
+#fashionHouse a{color:inherit}
+#fashionHouse .top .acct{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:6px 12px;font-size:13px;font-weight:600}
+#fashionHouse .empty{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--soft);font-size:14px;display:grid;gap:10px;justify-items:center}
+#fashionHouse .drop .btn{background:#fff;color:#161316;border-color:#fff;width:max-content}
+#fashionHouse .note{font-size:13px;color:var(--soft)}
+#fashionHouse .bub.wait{color:var(--soft);font-style:italic}
+#fashionHouse .bub.err{background:var(--err);color:var(--down)}
+#fashionHouse .bub p+p{margin-top:8px}
+#fashionHouse .bub .pc{display:block;font-size:11px;font-weight:600;color:var(--soft);margin-bottom:4px}
+#fashionHouse .piece{display:grid;gap:6px;font-size:13px;font-weight:600}
+#fashionHouse .piece input,#fashionHouse .fm input,#fashionHouse .fm select,#fashionHouse .fm textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;min-height:44px;width:100%}
+#fashionHouse .fm textarea{min-height:90px;resize:vertical}
+#fashionHouse .ask textarea{flex:1;border:1px solid var(--line);border-radius:22px;padding:11px 16px;min-height:46px;max-height:160px;background:var(--card);font-size:16px;resize:none}
+#fashionHouse .chip{cursor:pointer}
+#fashionHouse .chip.go{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+#fashionHouse .agent{cursor:pointer;color:inherit;font:inherit}
+#fashionHouse .agent .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#fashionHouse .oc{cursor:pointer;text-align:start;font:inherit;color:inherit}
+#fashionHouse .list .it{cursor:pointer;text-align:start;width:100%;background:none;border-inline:0;border-bottom:0;font:inherit;color:inherit}
+#fashionHouse .places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#fashionHouse .place{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;text-align:start;display:grid;gap:2px;font:inherit;color:inherit}
+#fashionHouse .place b{font-size:15px}
+#fashionHouse .place small{font-size:13px}
+#fashionHouse .mdl{position:fixed;inset:0;z-index:960;background:rgba(20,16,20,.45);display:none;align-items:flex-end;justify-content:center}
+#fashionHouse .mdl.on{display:flex}
+#fashionHouse .mdl .box{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+#fashionHouse .mdl .box h3{font-size:24px}
+#fashionHouse .fm{display:grid;gap:12px}
+#fashionHouse .fm label{font-size:13px;font-weight:600;display:grid;gap:6px}
+#fashionHouse .fm .two{gap:10px}
+#fashionHouse .fm .chk{display:flex;gap:8px;align-items:center;font-weight:500}
+#fashionHouse .fm .chk input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+#fashionHouse .sf .hero .img img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+#fashionHouse .sf .prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#fashionHouse .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+#fashionHouse .live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+#fashionHouse .live.off i{background:var(--soft)}
+#fashionHouse .src{font-size:12px;color:var(--soft);text-decoration:underline}
+@media(min-width:701px){#fashionHouse{padding-bottom:0}
+#fashionHouse .mdl{align-items:center}
+#fashionHouse .mdl .box{border-radius:20px}}
+@media(max-width:900px){#fashionHouse .places{grid-template-columns:1fr 1fr}}
+#fashionHouse .stat{text-align:start;font:inherit;color:inherit;cursor:pointer;width:100%;display:block}
+#fashionHouse .top .acct{margin-inline-start:8px;cursor:pointer;color:var(--ink)}
+#fashionHouse .th{font:inherit;color:inherit}
+#fashionHouse .blk button{font:inherit}
+#fashionHouse .fm .row .btn{flex:0 0 auto}
+#fashionHouse.dark{--bg:#0e0c0f;--ink:#f5eff1;--soft:#a79ea9;--line:#2c262e;--panel:#1c181e;--card:#161317;--acc:#ff5a8f;--acc2:#3d1727;--ok:#4cc38a;--warn:#f0a35b;--down:#ff7a6b;--on-ink:#121013;--hero:linear-gradient(140deg,#3a1428 0%,#1d1220 55%,#161317 100%);--hero-ink:#fff;--glass:rgba(18,15,20,.82);--sig-up:rgba(76,195,138,.15);--sig-watch:rgba(240,163,91,.15);--sig-down:rgba(255,122,107,.15);--err:rgba(255,122,107,.14);--track:rgba(255,255,255,.18);color-scheme:dark}
+#fashionHouse.dark .agent .ph{background:var(--panel)}
+#fashionHouse .btn.acc{color:#fff}
+#fashionHouse .mode{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-inline-start:8px}
+#fashionHouse .mode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#fashionHouse .mode{margin-inline-start:auto}
+#fashionHouse .top .acct{margin-inline-start:8px}}
+#fashionHouseBack{position:fixed;z-index:950;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:#161316;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;min-height:46px;cursor:pointer}
+#fashionHouseBack.on{display:block}
+@media(min-width:769px){#fashionHouseBack{bottom:24px}}
+html.fh-open,html.fh-open body{overflow:hidden!important}#fashionHouse .tool h3{font:600 24px 'Bodoni Moda',serif}
+#fashionHouse .tool small{display:block;margin-top:8px;font-size:12px}
+#fashionHouse .tool .row label{flex:1;min-width:160px}
+#fashionHouse .btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+#fashionHouse .btn[disabled]{opacity:.55;cursor:progress}
+#fashionHouse .sh{font:600 20px 'Bodoni Moda',serif;margin:20px 0 10px}
+#fashionHouse .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+#fashionHouse .tile{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#fashionHouse .tile.wide{grid-column:span 2}
+#fashionHouse .tile img,#fashionHouse .tile>svg,#fashionHouse .tile a>svg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;height:auto}
+#fashionHouse .tile figcaption{padding:8px 10px;font-size:13px;line-height:1.35}
+#fashionHouse .results{display:grid;gap:12px;margin-top:14px}
+#fashionHouse .res .rq{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}
+#fashionHouse .res.err{color:var(--down);background:var(--err)}
+#fashionHouse .txt h4{font:600 17px 'Bodoni Moda',serif;margin:12px 0 4px}
+#fashionHouse .txt ul{margin:0 0 6px;padding-inline-start:20px}
+#fashionHouse .txt p{margin:0 0 6px}
+#fashionHouse .sw-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+#fashionHouse .chipc{width:34px;height:34px;border-radius:8px;border:1px solid var(--line)}
+#fashionHouse .mb{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;background:var(--panel);aspect-ratio:8/5}
+#fashionHouse .mb-c{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#fashionHouse .mb-c i,#fashionHouse .mb-f i{border-radius:6px;min-height:28px}
+#fashionHouse .mb-f{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#fashionHouse .mb-p{display:flex;gap:4px;grid-row:span 2}
+#fashionHouse .mb-p svg{flex:1;width:50%;height:100%;border-radius:6px}
+#fashionHouse .mb-w{display:flex;flex-wrap:wrap;gap:4px;align-content:start;font:italic 600 13px 'Bodoni Moda',serif}
+#fashionHouse .mb-w span{background:var(--card);border-radius:999px;padding:2px 8px}
+#fashionHouse .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#fashionHouse .colz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#fashionHouse .colc{text-align:start;font:inherit;color:inherit;cursor:pointer;display:grid;gap:8px}
+#fashionHouse .colc h3{font:600 24px 'Bodoni Moda',serif}
+#fashionHouse .colc .bar i,#fashionHouse .tool .bar i{background:var(--line)}
+#fashionHouse .colc .bar i.d{background:var(--acc)}
+#fashionHouse .nums{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+#fashionHouse .nums b{color:var(--ink)}
+#fashionHouse .pcs{display:grid;gap:10px}
+#fashionHouse .pcg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#fashionHouse .pcg label:first-child{grid-column:span 2}
+#fashionHouse .stg button.dn{background:var(--acc2);border-color:var(--acc2)}
+#fashionHouse .sheet h3{font:600 30px 'Bodoni Moda',serif;margin:4px 0}
+@media(max-width:700px){#fashionHouse .grid4{grid-template-columns:1fr 1fr;gap:8px}
+#fashionHouse .pcg{grid-template-columns:1fr 1fr}
+#fashionHouse .tiles{grid-template-columns:1fr 1fr;gap:8px}
+#fashionHouse .tile.wide{grid-column:span 2}
+#fashionHouse .btabs a{font-size:10px}}
+</style><script id="aiad-house-js">/* ══════════════ AIAD FASHION HOUSE (Dec 17 2026) ══════════════
+   The fashion home: Today, Team, Pulse, Store, More. A full-screen layer on
+   top of the creator dashboard, shown only when the creator's industry is
+   fashion. The older fashion pages (collections, design studio, products,
+   money, settings, inbox) still open from "More" with a "Back to the house"
+   button. Preview deployments (?preview=fashion) show sample data and save
+   nothing. */
+(function () {
+'use strict';
+if (window.AIADHouse) return;
+var ID = 'fashionHouse';
+var root = null, pill = null, tab = 'today', away = false, busy = false;
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var $ = function (s) { return root.querySelector(s); };
+var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+function demo() { return !!window.__aiadIndustryPreview; }
+function me() {
+    try { if (window.aiadResolvedUserId) { var r = window.aiadResolvedUserId(); if (r) return r; } } catch (e) {}
+    var a = window.AppState || {}; return (a.currentUser && a.currentUser.id) || (a.user && a.user.id) || null;
+}
+function brand() { var p = (window.AppState && window.AppState.artistProfile) || {}; return p.brandName || p.artistName || ''; }
+function toast(m) { try { (window.showToast || function () {})(m); } catch (e) {} }
+function dbErr(t, op, e, w) { try { window.reportDbError && window.reportDbError(t, op, e, { where: 'AIADHouse.' + w }); } catch (x) {} }
+function money(n) { n = Number(n) || 0; return '$' + n.toLocaleString(undefined, { maximumFractionDigits: n >= 100 ? 0 : 2 }); }
+function supaUrl() { try { if (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) return SUPABASE_URL; } catch (e) {} return 'https://uapiytquwuhtewqieegx.supabase.co'; }
+function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('aiadHouse.' + k) || 'null'); localStorage.setItem('aiadHouse.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+function hello() { var h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+function dayStr(d) { if (!d) return ''; var x = new Date(d); return x.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + (String(d).length > 10 ? ', ' + x.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : ''); }
+function daysTo(d) { if (!d) return null; var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(String(d).slice(0, 10) + 'T00:00:00') - t) / 86400000); }
+
+/* ── Characters and sample content ── */
+const TEAM=[
+ {k:'muse',n:'Muse',role:'Trends and fashion news',line:'Reads the whole fashion world before breakfast.',hello:"Muse here. I read the shows, the streets and the search data every morning. Ask me what's coming next.",skin:'#8d5a3b',hs:'curls',hair:'#2a1a12',outfit:'#e2386f',acc:'#e2386f',bg:'#f6c9d8',ac:['earring']},
+ {k:'pattern',n:'Pattern',role:'Design partner and tech packs',line:'Turns a sketch into something a factory can make.',hello:"Pattern here. Show me a sketch and I'll turn it into a tech pack your maker can follow.",skin:'#f1c7a5',hs:'bob',hair:'#1f1b24',outfit:'#1f1b24',acc:'#fff',bg:'#d9d3f4',ac:['tape']},
+ {k:'thread',n:'Thread',role:'Fabric and makers',line:'Knows what every fabric feels like, and who can sew it.',hello:"Thread here. Tell me the feel you want and I'll find the fabric and the right maker.",skin:'#c68b59',hs:'beret',hair:'#3b2416',outfit:'#0e9384',acc:'#1f3b57',bg:'#c8ece5',ac:['scarf']},
+ {k:'margin',n:'Margin',role:'Cost, price and profit',line:'Makes sure every piece pays for itself.',hello:"Margin here. Give me the fabric and the run, and I'll tell you what to charge and what you keep.",skin:'#e8b892',hs:'short',hair:'#5a3a22',outfit:'#3f4a5c',acc:'#fff',bg:'#dfe6ef',ac:['glasses']},
+ {k:'fit',n:'Fit',role:'Samples and fittings',line:'Pins it, checks it, gets it right on the body.',hello:"Fit here. Bring me the sample and we'll get it right on the body, one fitting at a time.",skin:'#5c3b28',hs:'braids',hair:'#17110d',outfit:'#b54708',acc:'#fff',bg:'#f7dcc2',ac:['tape','earring']},
+ {k:'lens',n:'Lens',role:'Lookbook and campaign',line:'Sees the picture before anyone picks up a camera.',hello:"Lens here. Let's plan the shoot and the posts that make people want it before it lands.",skin:'#f5d0b5',hs:'long',hair:'#b8732d',outfit:'#1d1d1f',acc:'#fff',bg:'#f2e3c9',ac:['camera']},
+ {k:'rack',n:'Rack',role:'Buyers and wholesale',line:'Gets your clothes onto the right shop floors.',hello:"Rack here. I'll get your line sheet to the right shops and follow up until they order.",skin:'#a8724f',hs:'grey',hair:'#d9d9d9',outfit:'#6b2f4f',acc:'#fff',bg:'#ecd6e2',ac:['pearl']},
+ {k:'drop',n:'Drop',role:'Launch day and sell-out',line:'Owns launch day, the waitlist and the restock.',hello:"Drop here. Pick a day and I'll plan the launch, the stock and the restock.",skin:'#3f2a1f',hs:'afro',hair:'#120c09',outfit:'#d92d20',acc:'#fff',bg:'#f8d0cc',ac:['phone']}
+];
+var T = function (k) { return TEAM.filter(function (t) { return t.k === k; })[0]; };
+var STAGE = { muse: 'fashion_scout', pattern: 'fashion_design', thread: 'fashion_sourcing', margin: 'fashion_costing', fit: 'fashion_sampling', lens: 'fashion_campaign', rack: 'fashion_wholesale', drop: 'fashion_drop' };
+var BY_STAGE = {}; Object.keys(STAGE).forEach(function (k) { BY_STAGE[STAGE[k]] = k; });
+function face(c) { return '<img src="' + (window.AIAD_HOUSE_ASSETS || '/assets/agents/') + 'fashion-' + c.k + '.webp" alt="' + esc(c.n) + '" loading="lazy">'; }
+const PLAYS=[
+ {n:'Butter yellow knits',s:'up',st:4,what:'Soft pale yellow is showing up in shows, shop windows and searches at the same time.',move:'Add one knit or shirt in butter yellow to your next drop. Small run, about 40 pieces.',win:'Next 8 weeks',eff:'Low, reuse a shape you already make',learn:['Why a colour rises','A colour is worth acting on when three places agree: the shows, the shops and what people search. One alone is noise.']},
+ {n:'Soft-shoulder coats',s:'up',st:5,what:'Long coats with a relaxed, softer shoulder keep growing for spring, and shop buyers keep asking for outerwear.',move:'Put one relaxed coat in your next drop, and offer it made to order too.',win:'Now to launch',eff:'Medium, one new pattern',learn:['Read the buyer, not just the trend','When your own buyers ask for something, that beats any trend report. They are telling you what they can sell.']},
+ {n:'Logo-heavy streetwear',s:'down',st:2,what:'Big logos are cooling. People are buying quieter pieces that last.',move:'Keep logos small, inside the collar or on the label.',win:'This season',eff:'None',learn:['Fading is a signal too','Knowing what to stop making saves as much money as knowing what to start.']},
+ {n:'Deadstock denim',s:'watch',st:3,what:'Leftover denim from big mills is cheap right now and shoppers like the story.',move:'Ask Thread to price a 30-piece run of your best trousers in deadstock denim.',win:'Watch for 4 weeks',eff:'Medium, fabric amounts vary',learn:['What deadstock means','Deadstock is unused fabric left over from other makers. It is often cheaper and less wasteful, but you only get what is left, so runs are small.']}
+];
+const sigName={up:'Rising',watch:'Watch',down:'Fading'};
+const NEWS=[
+ ['Spring shows lean into soft tailoring','Shows','2h ago','If you make tailoring, lead your lookbook with it.'],
+ ['Shoppers keep pieces longer, resale keeps growing','Business','Yesterday','Say how long your pieces last on the store page. It sells.'],
+ ['New rules ask labels to say what clothes are made of, and where','Rules','2 days ago','Keep fabric and maker details on every piece. Thread can track them for you.'],
+ ['Short runs and pre-orders spread among small labels','Business','3 days ago','Made to order and a waitlist put you ahead of this. Both are built in here.']
+];
+const COLS=[['#f3e3a3','Butter yellow','Rising for spring','Knits, shirts, light dresses'],['#9bb7c9','Washed sky','Steady','Denim, shirting'],['#6d2e46','Plum wine','Rising for autumn','Tailoring, evening'],['#c9b7a1','Stone','Always sells','Coats, trousers']];
+const FABS=[['linear-gradient(135deg,#e9e2d3,#d8cdb5)','Linen and cotton mixes','Breathes, creases less than pure linen','Spring shirts and trousers'],['repeating-linear-gradient(45deg,#2c3d73 0 4px,#33457f 4px 8px)','Deadstock denim','Cheaper, less waste, small amounts','Trousers, jackets'],['linear-gradient(135deg,#d7c4e0,#c3a9d1)','Lyocell (Tencel)','Soft and silky, made from wood pulp','Dresses, shirts']];
+const dots=n=>`<span class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const LESSONS=[['What the weight of a fabric means','1 min','Fabric weight is grams per square metre. Under 150 is light, like a shirt. Over 300 is heavy, like a coat.'],['What a tech pack is','2 min','The instruction book for your maker: drawings, measurements for every size, fabric and stitching. Pattern writes it for you.'],['How wholesale pricing works','2 min','Shops usually pay about half of your store price, then sell at your store price. So cost has to be well under half.'],['Pre-orders without the stress','1 min','Take pre-orders only for what you know you can make on time, and say the ship date clearly.'],['Reading a size chart','1 min','Body measurements tell you who it fits. Garment measurements tell the maker what to cut. Keep both.'],['Getting your piece on a stylist','2 min','Stylists pull for shoots. Send a clean press kit, lend fast, and always ask for a photo credit.']];
+var ECO=[['Regular cotton',1,3,3],['Organic cotton',3,3,3],['Linen',5,4,4],['Recycled polyester',4,4,4],['Lyocell',4,4,3],['Wool',3,2,5]];
+var PLAY_AGENT = ['pattern', 'lens', 'pattern', 'thread'];
+const CHATS={
+ muse:[['u','What should I add to the spring drop?'],['a','One piece in butter yellow. It is rising in the shows, the shops and searches at the same time, and you have nothing in it yet.<ol><li>A knit polo using your Pier tee shape</li><li>Small run, about 40</li><li>Launch it with the drop, not after</li></ol>']],
+ pattern:[['u','Can you make the tech pack for the Tide coat?'],['a','Done. Front and back drawings, five sizes from XS to XL, and 14 stitching notes for the maker. Two measurements need checking at the fitting: sleeve length and the back.']],
+ thread:[['u','I want the coat soft but warm.'],['a','Washed wool, about 450 grams. Three kinds of maker can do a run of 120: a local workshop, a small overseas factory, or a wool specialist. I wrote the sample request for you.']],
+ margin:[['u','What do I charge for the coat?'],['a','It costs about $148 to make. At $560 in your store you keep about 74% after fees. Shops would pay $280.']],
+ fit:[['u','The first sample sleeves were long.'],['a','I sent the fix to the maker: sleeves 2 cm shorter, back 1 cm shorter. Second sample comes Thursday, fitting at 2 PM.']],
+ lens:[['u','Plan the lookbook.'],['a','Eighteen shots on a grey beach at early light, and two weeks of posts written in your voice. The coat leads the shoot.']],
+ rack:[['u','Who should stock this?'],['a','Small concept stores that sell outerwear and slow fashion. I sent your line sheet to 22, and 6 ordered before launch.']],
+ drop:[['u','When do we launch?'],['a','Thursday at 10 AM, with a waitlist opening two weeks before. Hold more M and L, they sell first. If it sells out, I open made-to-order.']]
+};
+function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const c=v=>Math.max(0,Math.min(255,Math.round(v*f))).toString(16).padStart(2,'0');return '#'+c(r)+c(g)+c(b)}
+const G={coat:'M72 28 L100 46 L128 28 L164 46 L186 150 L168 156 L154 96 L154 238 L46 238 L46 96 L32 156 L14 150 L36 46 Z',dress:'M80 28 Q100 46 120 28 L128 68 L118 104 L172 238 L28 238 L82 104 L72 68 Z',hoodie:'M70 40 Q100 4 130 40 L166 56 L186 170 L166 176 L152 110 L152 220 L48 220 L48 110 L34 176 L14 170 L34 56 Z',jacket:'M72 30 L100 48 L128 30 L164 48 L184 160 L166 166 L152 104 L152 196 L48 196 L48 104 L34 166 L16 160 L36 48 Z',trousers:'M58 26 L142 26 L152 240 L110 240 L100 96 L90 240 L48 240 Z',tee:'M74 36 Q100 54 126 36 L170 56 L160 92 L142 84 L142 220 L58 220 L58 84 L40 92 L30 56 Z',skirt:'M66 40 L134 40 L170 226 L30 226 Z',bag:'M44 100 L156 100 L166 226 L34 226 Z'};
+function flat(k,bg,fill){return `<rect width="200" height="260" fill="${bg}"/><ellipse cx="100" cy="246" rx="70" ry="7" fill="#000" opacity=".08"/><g fill="${fill}" stroke="${shade(fill,.62)}" stroke-width="2" stroke-linejoin="round"><path d="${G[k]}"/></g>`}
+function svg(k,bg,fill){return `<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${flat(k,bg,fill)}</svg>`}
+function hero(k1,k2,bg,f1,f2){return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="${bg}"/><circle cx="300" cy="70" r="90" fill="${shade(bg,.93)}"/><g transform="translate(40 0)">${flat(k1,'none',f1)}</g><g transform="translate(190 20) scale(.9)">${flat(k2,'none',f2)}</g></svg>`}
+const PICS=[['coat','trousers','#d9cbb4','#2b2b33'],['dress','bag','#7d1d3f','#1d1d1d'],['hoodie','tee','#4a4f57','#e9e6df'],['jacket','trousers','#2f3e5c','#2f3e5c'],['skirt','tee','#c98a9b','#f4efe9'],['bag','coat','#8a5a33','#e2d6c3'],['coat','skirt','#2c3d73','#d8d2c8'],['jacket','tee','#6b6b4a','#ece7dc']];
+const FONTS={'Clean sans':["'Inter',sans-serif","'Inter',sans-serif",700,'none','-0.02em'],'Fashion serif':["'Bodoni Moda',serif","'Inter',sans-serif",600,'none','0'],'Bold poster':["'Anton',sans-serif","'Inter',sans-serif",400,'uppercase','0.02em'],'Soft classic':["'Cormorant Garamond',serif","'Inter',sans-serif",600,'none','0'],'Romantic':["'Playfair Display',serif","'Inter',sans-serif",500,'none','0'],'Typewriter':["'Space Mono',monospace","'Space Mono',monospace",700,'uppercase','0'],'Block':["'Archivo Black',sans-serif","'Inter',sans-serif",400,'uppercase','-0.01em']};
+const BL={hero:'Big picture',grid:'Products',mto:'Made for you',press:'As seen in'};
+const THEMES=[
+ {n:'Blanc',v:'Minimal',name:'MAISON ARLO',c:['#ffffff','#111111','#111111','#f3f3f3'],f:'Clean sans',h:'split',r:0,pic:0,b:['hero','grid']},
+ {n:'Folio',v:'Like a magazine',name:'Maison Arlo',c:['#f7f5f1','#1b1a18','#9b1c31','#ebe6de'],f:'Fashion serif',h:'full',r:0,pic:6,b:['hero','grid','press']},
+ {n:'Concrete',v:'Streetwear',name:'ARLO',c:['#d9d9d6','#0d0d0d','#ff5a1f','#c7c7c3'],f:'Bold poster',h:'full',r:0,pic:2,b:['hero','grid']},
+ {n:'Maison',v:'Luxury',name:'Maison Arlo',c:['#0f2a22','#f1ead9','#c9b27c','#173a2f'],f:'Soft classic',h:'full',r:0,pic:1,b:['hero','grid','mto','press']},
+ {n:'Atelier',v:'Made to order',name:'Arlo Atelier',c:['#efe9e1','#2a2420','#5a3b2c','#e2d9cd'],f:'Soft classic',h:'split',r:4,pic:3,b:['hero','mto','grid']},
+ {n:'Bloom',v:'Soft and romantic',name:'Maison Arlo',c:['#fbf0f2','#3d2230','#c9577a','#f3dfe5'],f:'Romantic',h:'split',r:18,pic:4,b:['hero','grid']},
+ {n:'Archive',v:'Vintage',name:'ARLO ARCHIVE',c:['#e8dcc4','#2b2116','#7a4a1e','#dccfb3'],f:'Typewriter',h:'split',r:0,pic:7,b:['hero','grid']},
+ {n:'Signal',v:'Bold colour',name:'ARLO',c:['#1d3fd1','#ffffff','#ff3b30','#2b4fe0'],f:'Block',h:'full',r:12,pic:5,b:['hero','grid','press']}
+];
+const PRODUCTS=[['Tide coat','coat',560],['Harbour dress','dress',340],['Dock hoodie','hoodie',140],['Pier trousers','trousers',190],['Net tote','bag',120],['Salt tee','tee',60]];
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
+function vars(s){const F=FONTS[s.f];return `--s-bg:${s.c[0]};--s-ink:${s.c[1]};--s-acc:${s.c[2]};--s-panel:${s.c[3]};--s-h:${F[0]};--s-b:${F[1]};--s-hw:${F[2]};--s-case:${F[3]};--s-ls:${F[4]};--s-r:${s.r}px;--s-on:${lum(s.c[2])>.6?'#111':'#fff'}`}
+
+/* ── State ── */
+var D = { loaded: false, cols: [], runs: [], orders: 0, comm: [], press: [], products: [], theme: null, username: '', name: '' };
+var cur = ls('agent') || 'muse', piece = ls('piece') || '', chat = [], S = null, ti = 1, phone = false, pTab = 'plays';
+
+/* ── Mount ── */
+var FONT_URL = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bodoni+Moda:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@500;600&family=Space+Mono:wght@400;700&display=swap';
+var ICON = { today: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>', team: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c1-4 3.5-6 6-6s5 2 6 6M15 15c2.5 0 4.5 1.5 5.5 5"/>', pulse: '<path d="M3 12h4l3 7 4-14 3 7h4"/>', store: '<path d="M4 8h16l-1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0"/>', more: '<path d="M5 6h14M5 12h14M5 18h14"/>', studio: '<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>' };
+var TABS = [['today', 'Today'], ['studio', 'Studio'], ['team', 'Team'], ['pulse', 'Pulse'], ['store', 'Store'], ['more', 'More']];
+function mount() {
+    if (root) return;
+    if (!document.getElementById('aiadHouseFonts')) {
+        var l = document.createElement('link'); l.id = 'aiadHouseFonts'; l.rel = 'stylesheet'; l.href = FONT_URL; document.head.appendChild(l);
+    }
+    root = document.createElement('div'); root.id = ID; root.hidden = true;
+    root.innerHTML = '<header class="top"><div class="in"><span class="logo">AIAD <i>Fashion</i></span><nav class="dtabs" id="fhDtabs">' +
+        TABS.map(function (t) { return '<a href="#" data-tab="' + t[0] + '">' + t[1] + '</a>'; }).join('') +
+        '</nav><button class="mode" type="button" data-act="mode" aria-label="Switch between light and dark"></button><button class="acct" data-go="settings" type="button">Settings</button></div></header>' +
+        '<main class="wrap">' + TABS.map(function (t) { return '<section class="v" id="fh-' + t[0] + '"></section>'; }).join('') + '</main>' +
+        '<nav class="btabs">' + TABS.map(function (t) { return '<a href="#" data-tab="' + t[0] + '"><svg viewBox="0 0 24 24">' + ICON[t[0]] + '</svg>' + t[1] + '</a>'; }).join('') + '</nav>' +
+        '<div class="mdl" id="fhMdl"><div class="box" role="dialog" aria-modal="true"></div></div>';
+    document.body.appendChild(root);
+    paintMode();
+    pill = document.createElement('button'); pill.id = 'fashionHouseBack'; pill.type = 'button'; pill.textContent = '← Back to the house';
+    pill.addEventListener('click', comeBack);
+    document.body.appendChild(pill);
+    root.addEventListener('click', onClick);
+    root.addEventListener('input', onInput);
+    root.addEventListener('change', onChange);
+    root.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'fhAsk') { e.preventDefault(); send(); }
+        if (e.key === 'Escape') closeModal();
+    });
+}
+
+function show(on) {
+    if (on) { mount(); }
+    if (!root) return;
+    var vis = on && !away;
+    root.hidden = !vis;
+    pill.classList.toggle('on', !!(on && away));
+    document.documentElement.classList.toggle('fh-open', vis);
+    if (vis && !D.loaded && !busy) refresh();
+}
+function dashOn() {
+    var d = document.getElementById('artistDashboard');
+    if (!d || !d.classList.contains('active')) return false;
+    return d.style.display !== 'none';
+}
+function isFashion() { return document.body.classList.contains('fashion-ws'); }
+function sync() { var on = isFashion() && dashOn(); if (!on) away = false; show(on); }
+function watch() {
+    var d = document.getElementById('artistDashboard');
+    var mo = new MutationObserver(function () { sync(); });
+    if (d) mo.observe(d, { attributes: true, attributeFilter: ['class', 'style'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
+function goAway(view) {
+    away = true; show(true);
+    try { window.showArtistView && window.showArtistView(view); } catch (e) { console.warn('[AIADHouse] view', view, e); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+}
+function comeBack() { away = false; show(true); D.loaded = false; refresh(); }
+
+function isDark() { var m = ls('theme'); if (m) return m === 'dark'; try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+function paintMode() {
+    if (!root) return; var d = isDark(); root.classList.toggle('dark', d);
+    var b = root.querySelector('.mode'); if (b) b.innerHTML = (d ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light' : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dark');
+}
+
+/* ── Data ── */
+async function refresh() {
+    busy = true;
+    try { if (demo()) sampleData(); else await loadData(); } catch (e) { console.warn('[AIADHouse] load', e); }
+    D.loaded = true; busy = false;
+    if (!S) loadTheme();
+    render();
+}
+function sampleData() {
+    var d = function (n, h) { var x = new Date(); x.setDate(x.getDate() + n); if (h != null) { x.setHours(h, 0, 0, 0); return x.toISOString(); } return x.toISOString().slice(0, 10); };
+    D.name = brand() || 'Maison Arlo'; D.username = 'maisonarlo';
+    D.cols = [{ id: 'c1', name: 'Salt & Indigo', season: 'Spring', drop_at: d(38), stage: 2, pieces: [{ name: 'Tide coat', category: 'Outerwear', fabric: 'Washed denim', colors: 'Faded indigo', sizes: 'XS-XL', cost: 148, price: 560, units: 30 }, { name: 'Harbour dress', category: 'Dress', fabric: 'Linen and cotton', colors: 'Salt, Plum', sizes: 'XS-XL', cost: 92, price: 340, units: 40 }, { name: 'Pier trousers', category: 'Trousers', fabric: 'Deadstock denim', colors: 'Faded indigo, Rope', sizes: '26-36', cost: 48, price: 190, units: 60 }, { name: 'Dock hoodie', category: 'Top', fabric: 'Heavy cotton fleece', colors: 'Harbour grey', sizes: 'XS-XXL', cost: 34, price: 140, units: 80 }], story: 'Workwear from the harbour, washed soft.' }, { id: 'c2', name: 'Night Market', season: 'Autumn', drop_at: d(120), stage: 0, pieces: [{ name: 'Lantern jacket', category: 'Outerwear', fabric: 'Waxed cotton', colors: 'Ink', sizes: 'XS-XL', cost: 88, price: 320, units: 25 }] }];
+    D.designs = [];
+    D.runs = [
+        { stage: 'fashion_scout', piece: 'Salt & Indigo', output: 'Butter yellow knits are climbing fast this week. I think one piece in your drop should be in it.', created_at: d(0) },
+        { stage: 'fashion_sampling', piece: 'Tide coat', output: 'The second Tide coat sample lands Thursday. I booked the fitting for 2 PM.', created_at: d(0) },
+        { stage: 'fashion_costing', piece: 'Tide coat', output: 'The Tide coat costs $148 to make. At $560 you keep about 74%.', created_at: d(0) },
+        { stage: 'fashion_wholesale', piece: 'Salt & Indigo', output: 'Two shops opened your line sheet twice yesterday. I can follow up today.', created_at: d(0) }
+    ];
+    D.orders = 18420;
+    D.comm = [
+        { id: 'm1', client_name: 'Jonah P.', garment: 'Wedding suit', stage: 2, next_step: 'Measuring', next_at: d(2, 16) },
+        { id: 'm2', client_name: 'Nell O.', garment: 'Linen trousers', stage: 0, next_step: 'Asked from your store', source: 'store' },
+        { id: 'm3', client_name: 'Theo L.', garment: 'Field jacket', stage: 3, next_step: 'Picking fabric' },
+        { id: 'm4', client_name: 'Ada N.', garment: 'Double-breasted coat', stage: 6, next_step: 'Final fitting', next_at: d(1, 11) },
+        { id: 'm5', client_name: 'Mira S.', garment: 'Evening dress', stage: 6, next_step: 'First fitting', next_at: d(5, 14) },
+        { id: 'm6', client_name: 'Rosa K.', garment: 'Pleated skirt', stage: 8, next_step: 'Collected' }
+    ];
+    D.press = [
+        { id: 'p1', kind: 'pull', who: 'Rae Okafor', what: 'Tour photos', pieces: 'Tide coat, Harbour dress', status: 'waiting' },
+        { id: 'p2', kind: 'pull', who: 'Dev Marlowe', what: 'TV interview', pieces: 'Pier trousers', status: 'waiting' },
+        { id: 'p3', kind: 'pull', who: 'Hemline Quarterly', what: 'Spring shoot', pieces: '3 looks', status: 'out', back_on: d(18) },
+        { id: 'p4', kind: 'pull', who: 'Ines Varga', what: 'Music video', pieces: 'Dock hoodie', status: 'credited' },
+        { id: 'p5', kind: 'magazine', who: 'Hemline Quarterly', what: 'Wants 2 looks for spring trends', status: 'waiting', due_on: d(23) },
+        { id: 'p6', kind: 'magazine', who: 'Côte Review', what: 'Interview about made to order', status: 'approved', due_on: d(28) },
+        { id: 'p7', kind: 'placement', who: 'Kofi Dane', what: 'Wore the Dock hoodie in a music video', reach: '910 store visits', status: 'credited' }
+    ];
+    D.products = [];
+    D.theme = null;
+}
+async function loadData() {
+    var db = window.db, u = me();
+    if (!db || !u) { D.err = 'Sign in to see your house.'; return; }
+    D.err = null;
+    var month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
+    var R = await Promise.all([
+        db.from('fashion_collections').select('id,name,season,drop_at,stage,story,pieces,updated_at').eq('user_id', u).order('drop_at', { ascending: true, nullsFirst: false }).limit(50),
+        db.from('fashion_agent_runs').select('id,stage,piece,output,created_at').eq('owner_id', u).order('created_at', { ascending: false }).limit(4),
+        db.from('orders').select('amount').eq('artist_id', u).eq('status', 'paid').gte('created_at', month.toISOString()).limit(1000),
+        db.from('fashion_commissions').select('*').eq('owner_id', u).order('updated_at', { ascending: false }).limit(200),
+        db.from('fashion_press').select('*').eq('owner_id', u).order('updated_at', { ascending: false }).limit(200),
+        db.from('products').select('id,name,price,image_url,images,is_active').eq('artist_id', u).eq('is_active', true).order('created_at', { ascending: false }).limit(6),
+        db.from('store_themes').select('theme,settings,published').eq('artist_id', u).maybeSingle(),
+        db.from('profiles').select('username').eq('id', u).maybeSingle()
+    ]);
+    var names = ['fashion_collections', 'fashion_agent_runs', 'orders', 'fashion_commissions', 'fashion_press', 'products', 'store_themes', 'profiles'];
+    R.forEach(function (r, i) { if (r && r.error) dbErr(names[i], 'select', r.error, 'load'); });
+    D.cols = (R[0].data || []);
+    D.runs = (R[1].data || []);
+    D.orders = (R[2].data || []).reduce(function (s, o) { return s + (Number(o.amount) || 0); }, 0);
+    D.comm = R[3].data || [];
+    D.press = R[4].data || [];
+    D.products = R[5].data || [];
+    D.theme = R[6].data || null;
+    D.username = (R[7].data && R[7].data.username) || '';
+    D.name = brand() || D.username || '';
+    D.designs = null;
+}
+
+/* ── Render ── */
+function render() {
+    if (!root) return;
+    $$('[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
+    $$('section.v').forEach(function (s) { s.classList.toggle('on', s.id === 'fh-' + tab); });
+    ({ today: rToday, studio: rStudio, team: rTeam, pulse: rPulse, store: rStore, more: rMore })[tab]();
+}
+function head(tag, h1, p) { return '<div class="head"><span class="tag">' + tag + '</span><h1>' + h1 + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
+function sampleNote() { return demo() ? '<p class="sample">Preview with sample data. Nothing here is saved.</p>' : ''; }
+
+function nextDrop() {
+    var c = D.cols.filter(function (x) { return x.drop_at && daysTo(x.drop_at) >= 0; })[0];
+    return c || D.cols[0] || null;
+}
+function rToday() {
+    var c = nextDrop(), h = '';
+    h += head(hello() + (D.name ? ', ' + esc(D.name) : ''), 'Here is your day');
+    if (D.err) h += '<div class="empty">' + esc(D.err) + '</div>';
+    h += '<div class="hello">';
+    if (c) {
+        var ps = Array.isArray(c.pieces) ? c.pieces : [], st = Math.max(0, Math.min(6, Number(c.stage) || 0));
+        var pr = ps.filter(function (p) { return Number(p.price) > 0; });
+        var avg = pr.length ? Math.round(pr.reduce(function (s, p) { return s + (Number(p.price) - (Number(p.cost) || 0)) / Number(p.price); }, 0) / pr.length * 100) : null;
+        var dd = daysTo(c.drop_at);
+        h += '<div class="drop"><span class="k">Next drop' + (c.season ? ' · ' + esc(c.season) : '') + '</span><h2>' + esc(c.name || 'Untitled') + '</h2>' +
+            '<div><div class="bar">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<i class="' + (i <= st ? 'd' : '') + '"></i>'; }).join('') + '</div><div><span>Idea</span><span>Design</span><span>Sample</span><span>Fitting</span><span>Make</span><span>Shoot</span><span>Launch</span></div></div>' +
+            '<div class="figs"><div><b>' + (dd == null ? 'No date' : dd === 0 ? 'Today' : dd + (dd === 1 ? ' day' : ' days')) + '</b><small>to launch</small></div><div><b>' + ps.length + '</b><small>pieces</small></div><div><b>' + (avg == null ? 'No prices' : avg + '%') + '</b><small>average profit</small></div></div>' +
+            '<button class="btn" type="button" data-col="' + esc(c.id) + '">Open the collection</button></div>';
+    } else {
+        h += '<div class="drop"><span class="k">Next drop</span><h2>Plan your first drop</h2><p style="opacity:.85">Add a collection with a launch date, and this card counts down to it and tracks every step.</p><button class="btn" type="button" data-act="newCol">Plan a drop</button></div>';
+    }
+    h += '<div class="card"><h3 style="font-size:22px;margin-bottom:6px">Your team' + (D.runs.length ? ' lately' : '') + '</h3><div class="msgs">';
+    if (D.runs.length) {
+        h += D.runs.map(function (r) {
+            var a = T(BY_STAGE[r.stage]) || TEAM[0], txt = String(r.output || '').replace(/\s+/g, ' ');
+            return '<div class="msg"><span class="face" style="width:42px;height:42px">' + face(a) + '</span><div><div class="who">' + a.n + ' <small class="muted">· ' + esc(r.piece || '') + '</small></div><p>' + esc(txt.length > 170 ? txt.slice(0, 167) + '…' : txt) + '</p><div class="act"><button class="btn ghost" type="button" style="min-height:36px;padding:6px 12px;font-size:13px" data-open="' + a.k + '" data-piece="' + esc(r.piece || '') + '">Open the chat</button></div></div></div>';
+        }).join('');
+    } else {
+        h += ['muse', 'pattern', 'margin'].map(function (k) { var a = T(k); return '<div class="msg"><span class="face" style="width:42px;height:42px">' + face(a) + '</span><div><div class="who">' + a.n + ' <small class="muted">· ' + a.role + '</small></div><p>' + esc(a.hello) + '</p><div class="act"><button class="btn ghost" type="button" style="min-height:36px;padding:6px 12px;font-size:13px" data-open="' + k + '">Talk to ' + a.n + '</button></div></div></div>'; }).join('');
+    }
+    h += '</div></div></div>';
+    var wk = Date.now() + 7 * 864e5;
+    var fits = D.comm.filter(function (o) { return o.next_at && new Date(o.next_at).getTime() >= Date.now() - 36e5 && new Date(o.next_at).getTime() <= wk && Number(o.stage) < 8; }).length;
+    var asks = D.press.filter(function (p) { return p.status === 'waiting'; }).length;
+    h += '<div class="grid3"><button class="card stat" type="button" data-go="money"><b>' + money(D.orders) + '</b><small class="muted">Sold this month</small></button>' +
+        '<button class="card stat" type="button" data-tab="more"><b>' + fits + '</b><small class="muted">Client dates this week</small></button>' +
+        '<button class="card stat" type="button" data-tab="more"><b>' + asks + '</b><small class="muted">Press asks waiting</small></button></div>';
+    var p = plays()[0];
+    if (p) h += '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:22px">Today\'s top play</h3><a href="#" data-tab="pulse" class="muted" style="font-size:14px">All plays →</a></div>' + play(p).replace('class="card play"', 'class="play"') + '</div>';
+    h += sampleNote();
+    $('#fh-today').innerHTML = h;
+}
+
+/* Team */
+async function history() {
+    chat = [];
+    if (demo()) { chat = (CHATS[cur] || []).map(function (m) { return { r: m[0], t: m[1], html: true }; }); return; }
+    var db = window.db, u = me(); if (!db || !u || !piece) return;
+    var r = await db.from('fashion_agent_runs').select('prompt,output,created_at').eq('owner_id', u).eq('stage', STAGE[cur]).eq('piece', piece).order('created_at', { ascending: false }).limit(12);
+    if (r.error) { dbErr('fashion_agent_runs', 'select', r.error, 'history'); return; }
+    (r.data || []).reverse().forEach(function (x) { if (x.prompt) chat.push({ r: 'u', t: x.prompt }); chat.push({ r: 'a', t: x.output }); });
+}
+function bubble(m) {
+    if (m.html) return '<div class="bub ' + m.r + '">' + m.t + '</div>';
+    var body = String(m.t || '').split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    return '<div class="bub ' + m.r + (m.cls ? ' ' + m.cls : '') + '">' + body + '</div>';
+}
+function rTeam() {
+    var c = T(cur) || TEAM[0], i = TEAM.indexOf(c), nx = TEAM[(i + 1) % TEAM.length];
+    var opts = [];
+    D.cols.forEach(function (col) { if (col.name) opts.push(col.name); (Array.isArray(col.pieces) ? col.pieces : []).forEach(function (p) { if (p && p.name) opts.push(p.name); }); });
+    var h = head('Your house team', 'Eight people who work for your label', 'Pick someone and tell them what you are working on. They pass the work to each other, so a sketch can go all the way to a sold-out drop.');
+    h += '<div class="team">' + TEAM.map(function (a) { return '<button class="agent ' + (a.k === cur ? 'on' : '') + '" type="button" data-k="' + a.k + '"><div class="ph">' + face(a) + '<span class="st"><i></i>Ready</span></div><div class="tx"><b>' + a.n + '</b><span class="role">' + a.role + '</span><small class="muted">' + a.line + '</small></div></button>'; }).join('') + '</div>';
+    h += '<div class="talk card" id="fhTalk"><div class="who"><span class="face">' + face(c) + '</span><div><h2>' + c.n + '</h2><small class="muted">' + c.role + '</small></div></div>' +
+        '<label class="piece">What are you working on?<input id="fhPiece" list="fhPieces" maxlength="120" placeholder="A piece or a collection, like Tide coat" value="' + esc(piece) + '"></label><datalist id="fhPieces">' + opts.filter(function (v, j) { return opts.indexOf(v) === j; }).map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' +
+        '<div class="chat" id="fhChat"><div class="bub a">' + esc(c.hello) + '</div>' + chat.map(bubble).join('') + '</div>' +
+        '<div class="ask"><textarea id="fhAsk" rows="1" maxlength="4000" placeholder="Ask ' + c.n + ' anything" aria-label="Ask ' + c.n + '"></textarea><button class="btn acc" type="button" data-act="send">Send</button></div>' +
+        '<div class="chips">' + (chat.some(function (m) { return m.r === 'a'; }) ? '<button class="chip go" type="button" data-act="pass">Pass this to ' + nx.n + ' →</button>' : '') + '<span class="note">' + c.n + ' sees what the others said about the same piece.</span></div></div>';
+    h += '<div class="card" style="margin-top:16px"><h3 style="font-size:20px">How they pass a piece along</h3><div class="pass">' + TEAM.map(function (a, j) { return '<span class="face">' + face(a) + '</span>' + (j < TEAM.length - 1 ? '<span class="arr">→</span>' : ''); }).join('') + '<span class="muted" style="font-size:13px;margin-inline-start:8px;white-space:nowrap">idea → sold</span></div></div>';
+    h += demo() ? '<p class="sample">Preview: sample conversations. In the app, each one answers live.</p>' : '';
+    $('#fh-team').innerHTML = h;
+    var ch = $('#fhChat'); if (ch) ch.scrollTop = ch.scrollHeight;
+}
+async function pick(k, p, prefill) {
+    cur = k; ls('agent', k);
+    if (p != null && p !== '') { piece = p; ls('piece', p); }
+    tab = 'team'; await history(); render();
+    var t = $('#fhTalk'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (prefill) { var a = $('#fhAsk'); if (a) { a.value = prefill; a.focus(); } }
+}
+var sending = false;
+async function send(text) {
+    if (sending) return;
+    var a = $('#fhAsk'), pi = $('#fhPiece');
+    var msg = text || (a && a.value.trim()) || '';
+    piece = (pi && pi.value.trim()) || piece; ls('piece', piece);
+    if (!piece) { toast('Say what you are working on first'); pi && pi.focus(); return; }
+    if (!msg) { a && a.focus(); return; }
+    var ch = $('#fhChat');
+    var add = function (m) { chat.push(m); if (ch) { ch.insertAdjacentHTML('beforeend', bubble(m)); ch.scrollTop = ch.scrollHeight; } };
+    add({ r: 'u', t: msg }); if (a) a.value = '';
+    if (demo()) { add({ r: 'a', t: 'This is a preview, so I can\'t answer for real here. Signed in, I answer this right away and remember it for the rest of the team.', cls: 'wait' }); return; }
+    sending = true;
+    var c = T(cur), w = document.createElement('div'); w.className = 'bub a wait'; w.textContent = c.n + ' is working on it…';
+    if (ch) { ch.appendChild(w); ch.scrollTop = ch.scrollHeight; }
+    try {
+        var s = await window.db.auth.getSession(), tok = s && s.data && s.data.session && s.data.session.access_token;
+        if (!tok) throw new Error('Sign in to use your house team.');
+        var res = await fetch(supaUrl() + '/functions/v1/fashion-agent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ stage: STAGE[cur], piece: piece, message: msg }) });
+        var j = {}; try { j = await res.json(); } catch (e) {}
+        if (!res.ok) throw new Error(j.error || (res.status === 429 ? 'The team has done a lot today. Try again tomorrow.' : 'Something went wrong. Try again.'));
+        w.remove(); add({ r: 'a', t: j.response || '' });
+        D.loaded = false;
+        rTeamChips();
+    } catch (e) {
+        w.remove(); add({ r: 'a', t: e.message || 'Something went wrong. Try again.', cls: 'err' });
+    }
+    sending = false;
+}
+function rTeamChips() {
+    var box = root.querySelector('#fhTalk .chips'); if (!box || box.querySelector('[data-act="pass"]')) return;
+    var i = TEAM.indexOf(T(cur)), nx = TEAM[(i + 1) % TEAM.length];
+    box.insertAdjacentHTML('afterbegin', '<button class="chip go" type="button" data-act="pass">Pass this to ' + nx.n + ' →</button>');
+}
+async function pass() {
+    var i = TEAM.indexOf(T(cur)), from = TEAM[i], nx = TEAM[(i + 1) % TEAM.length];
+    await pick(nx.k, piece);
+    send('Pick up from where ' + from.n + ' left off.');
+}
+
+/* Pulse */
+function plays() { var hid = ls('hidden') || []; return PLAYS.filter(function (p) { return hid.indexOf(p.n) < 0; }); }
+function play(p) {
+    var i = PLAYS.indexOf(p);
+    return '<div class="card play"><div class="top2"><span class="sig ' + p.s + '">' + sigName[p.s] + '</span><div class="meter" style="width:90px">' + [1, 2, 3, 4, 5].map(function (n) { return '<i class="' + (n <= p.st ? 'f' : '') + '"></i>'; }).join('') + '</div></div><h3>' + p.n + '</h3><div class="lines"><div><b>What\'s happening</b><span>' + p.what + '</span></div><div><b>Your move</b><span>' + p.move + '</span></div><div><b>Time</b><span>' + p.win + '</span></div><div><b>Effort</b><span>' + p.eff + '</span></div></div><div class="learn"><b>Learn · ' + p.learn[0] + '</b>' + p.learn[1] + '</div><div class="row"><button class="btn acc" type="button" style="min-height:40px" data-play="' + i + '">Do it with ' + T(PLAY_AGENT[i]).n + '</button><button class="btn ghost" type="button" style="min-height:40px" data-hide="' + i + '">Not for me</button></div></div>';
+}
+function rPulse() {
+    var h = head('Fashion pulse', 'What is happening in fashion, and what to do about it', 'News, the colours and fabrics coming next, and what matters for the planet, each with a plain "what this means for you" and a short lesson.');
+    var P = [['plays', 'Plays'], ['news', 'News'], ['colours', 'Colours next'], ['fabrics', 'Fabrics next'], ['eco', 'Sustainability'], ['learn', 'Learn']];
+    h += '<div class="ptabs">' + P.map(function (p) { return '<button type="button" data-p="' + p[0] + '" class="' + (p[0] === pTab ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div>';
+    var body = '';
+    if (pTab === 'plays') { var pl = plays(); body = '<p class="muted" style="margin-bottom:12px;font-size:14px">A play is a move worth making now, matched to your label. Tap one and the right person on your team picks it up.</p>' + (pl.length ? '<div class="plays">' + pl.map(play).join('') + '</div>' : '<div class="empty">You set every play aside.<button class="btn ghost" type="button" data-act="unhide">Show them again</button></div>'); }
+    if (pTab === 'news') body = '<div class="news">' + NEWS.map(function (n) { return '<div class="card nw"><h3>' + n[0] + '</h3><small class="muted">' + n[1] + '</small><p class="why"><b>What this means for you:</b> ' + n[3] + '</p></div>'; }).join('') + '</div>';
+    if (pTab === 'colours') body = '<div class="cols">' + COLS.map(function (c) { return '<div class="sw"><div class="c" style="background:' + c[0] + '"></div><div class="t"><b>' + c[1] + '</b><span>' + c[2] + '</span><small class="muted">Best for: ' + c[3] + '</small></div></div>'; }).join('') + '</div><div class="learn" style="margin-top:12px"><b>Learn · how to use a colour forecast</b>Do not change your whole line. Add one or two pieces in the new colour and keep your best sellers in colours that always sell.</div>';
+    if (pTab === 'fabrics') body = '<div class="fab">' + FABS.map(function (f) { return '<div class="card"><div class="tex" style="background:' + f[0] + '"></div><h3 style="font-size:20px">' + f[1] + '</h3><p style="font-size:14px;margin-top:4px">' + f[2] + '</p><small class="muted">Use it for: ' + f[3] + '</small></div>'; }).join('') + '</div>';
+    if (pTab === 'eco') body = '<div class="card"><h3 style="font-size:22px;margin-bottom:8px">How kind is each fabric?</h3><div style="overflow-x:auto"><table class="eco"><thead><tr><th>Fabric</th><th>Water</th><th>Carbon</th><th>Lasts</th></tr></thead><tbody>' + ECO.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + dots(r[1]) + '</td><td>' + dots(r[2]) + '</td><td>' + dots(r[3]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="muted" style="font-size:13px;margin-top:8px">More dots is better. A rough guide, not a lab result.</p></div><div class="learn" style="margin-top:12px"><b>Practical tip</b>The kindest piece is the one people keep. Good seams, spare buttons and a care label that people actually read do more than any one fabric.</div>';
+    if (pTab === 'learn') body = '<div class="lessons">' + LESSONS.map(function (l) { return '<div class="card lesson"><span class="min">' + l[1] + ' read</span><h3>' + l[0] + '</h3><p style="font-size:14px">' + l[2] + '</p></div>'; }).join('') + '</div>';
+    h += '<div class="pp on">' + body + '</div>';
+    h += '<p class="sample">These stories, colours and fabrics are examples for now. Live fashion news that updates every day comes next.</p>';
+    $('#fh-pulse').innerHTML = h;
+}
+
+/* Store */
+function blocks(order, on) { var keys = Object.keys(BL); var o = (order || []).filter(function (k) { return keys.indexOf(k) >= 0; }); keys.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o.map(function (k) { return { k: k, on: on.indexOf(k) >= 0 }; }); }
+function fromTheme(i) {
+    var t = THEMES[i]; ti = i;
+    return { c: t.c.slice(), f: t.f, h: t.h, r: t.r, pic: t.pic, name: D.name || t.name, tagline: 'The new collection.', b: blocks(t.b, t.b), mto: true, press: [] };
+}
+function loadTheme() {
+    var row = D.theme, st = row && row.settings;
+    var i = 1; THEMES.forEach(function (t, j) { if (row && t.n === row.theme) i = j; });
+    S = fromTheme(i);
+    if (st && typeof st === 'object') {
+        if (Array.isArray(st.c) && st.c.length === 4) S.c = st.c.map(function (x, j) { return /^#[0-9a-f]{6}$/i.test(x) ? x : S.c[j]; });
+        if (FONTS[st.f]) S.f = st.f;
+        if (st.h === 'full' || st.h === 'split') S.h = st.h;
+        if (st.r != null) S.r = Math.max(0, Math.min(24, Number(st.r) || 0));
+        if (st.name) S.name = String(st.name).slice(0, 60);
+        if (st.tagline != null) S.tagline = String(st.tagline).slice(0, 140);
+        if (Array.isArray(st.b)) { var order = st.b.map(function (x) { return x.k; }), on = st.b.filter(function (x) { return x.on; }).map(function (x) { return x.k; }); S.b = blocks(order, on); }
+        S.mto = st.mto !== false;
+        S.press = Array.isArray(st.press) ? st.press.slice(0, 8).map(function (x) { return String(x).slice(0, 40); }) : [];
+    }
+    if (demo()) S.press = ['Hemline', 'Côte Review', 'Studio Forty'];
+}
+function prodImg(p) { var im = p.image_url; if (!im && Array.isArray(p.images) && p.images.length) im = typeof p.images[0] === 'string' ? p.images[0] : p.images[0] && p.images[0].url; return im && /^https:\/\//.test(im) ? im : ''; }
+function storeHtml(s) {
+    var p = PICS[s.pic], pb = s.c[3], nm = esc(s.name || 'Your store');
+    var real = D.products.length ? D.products : null;
+    var heroImg = real && prodImg(real[0]);
+    var B = {
+        hero: function () { return '<div class="hero ' + (s.h === 'full' ? 'full' : '') + '"><div class="img">' + (heroImg ? '<img src="' + esc(heroImg) + '" alt="">' : hero(p[0], p[1], pb, p[2], p[3])) + '</div><div class="txt"><h1>' + nm + '</h1><p style="max-width:40ch">' + esc(s.tagline || '') + '</p><span class="cta">Shop now</span></div></div>'; },
+        grid: function () { return '<div class="sec"><h2>New in</h2><div class="prods">' + (real ? real.map(function (x, i) { var im = prodImg(x); return '<div class="prod"><div class="ph">' + (im ? '<img src="' + esc(im) + '" alt="">' : svg('tee', pb, PICS[(s.pic + i) % 8][2])) + '</div><div><span>' + esc(x.name) + '</span><span>' + money(x.price) + '</span></div></div>'; }) : PRODUCTS.map(function (x, i) { return '<div class="prod"><div class="ph">' + svg(x[1], pb, PICS[(s.pic + i) % 8][2 + i % 2]) + '</div><div><span>' + x[0] + '</span><span>$' + x[2] + '</span></div></div>'; })).join('') + '</div></div>'; },
+        mto: function () { return s.mto ? '<div class="sec mto"><h2>Made for you</h2><p style="max-width:46ch;opacity:.8">Tell us what you would like made, and we will be in touch to measure and fit you.</p><span class="cta" style="background:' + s.c[0] + ';color:' + s.c[1] + '">Ask for a fitting</span></div>' : ''; },
+        press: function () { return s.press.length ? '<div class="press">' + s.press.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div>' : ''; }
+    };
+    return '<div class="sf" style="' + vars(s) + '"><div class="nav"><span class="nm">' + nm + '</span><span>Shop</span>' + (s.mto ? '<span>Made to order</span>' : '') + '<span class="bag">Bag (0)</span></div>' + s.b.filter(function (x) { return x.on; }).map(function (x) { return B[x.k](); }).join('') + '<div class="foot"><span>© ' + nm + '</span><span>Secure checkout by Stripe</span></div></div>';
+}
+function rStore() {
+    var pub = D.theme && D.theme.published;
+    var h = head('Your store', 'Pick a look, make it yours', 'Eight looks to start from. Change the colours, fonts and sections. Customers pay through Stripe, the same checkout as your music side.');
+    h += '<div class="row" style="gap:10px;margin-bottom:14px;flex-wrap:wrap"><span class="live ' + (pub ? '' : 'off') + '"><i></i>' + (pub ? 'Your store look is live' : 'Not live yet') + '</span>' +
+        (D.username ? '<a class="btn ghost" style="min-height:38px;font-size:13px;text-decoration:none" href="/store/' + encodeURIComponent(D.username) + '" target="_blank" rel="noopener">Open my store</a>' : '') +
+        '<button class="btn ghost" type="button" style="min-height:38px;font-size:13px" data-go="store">Products and stock</button></div>';
+    h += '<div class="thgrid">' + THEMES.map(function (t, i) { var s = { c: t.c, f: t.f, h: t.h, r: t.r, pic: t.pic, name: D.name || t.name, tagline: '', b: blocks(t.b, t.b), mto: true, press: ['Hemline', 'Côte Review'] }; return '<button type="button" class="th ' + (i === ti ? 'on' : '') + '" data-th="' + i + '"><div class="shot">' + sampleStore(s) + '</div><b>' + t.n + '</b><small class="muted">' + t.v + '</small></button>'; }).join('') + '</div>';
+    h += '<div class="studio"><div class="ed card" id="fhEd"></div><div><div class="dev"><button type="button" data-dev="p" class="' + (phone ? 'on' : '') + '">Phone</button><button type="button" data-dev="d" class="' + (phone ? '' : 'on') + '">Computer</button><small>Checkout: <b>Stripe</b></small></div><div class="frame' + (phone ? ' phone' : '') + '" id="fhFrame"></div></div></div>';
+    h += sampleNote();
+    $('#fh-store').innerHTML = h;
+    rEd(); rFrame();
+}
+function sampleStore(s) { var keep = D.products; D.products = []; var out = storeHtml(s); D.products = keep; return out; }
+function rEd() {
+    var e = $('#fhEd'); if (!e) return;
+    e.innerHTML = '<h3 style="font-size:22px">' + THEMES[ti].n + '</h3><div class="fm">' +
+        '<label>Store name<input type="text" id="eName" maxlength="60" value="' + esc(S.name) + '"></label>' +
+        '<label>One line under the name<input type="text" id="eTag" maxlength="140" value="' + esc(S.tagline) + '"></label>' +
+        '<div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Colours</div><div class="swr">' + ['Background', 'Text', 'Buttons', 'Panels'].map(function (l, i) { return '<label>' + l + '<input type="color" data-c="' + i + '" value="' + S.c[i] + '"></label>'; }).join('') + '</div></div>' +
+        '<label>Fonts<select id="eFont">' + Object.keys(FONTS).map(function (f) { return '<option ' + (f === S.f ? 'selected' : '') + '>' + f + '</option>'; }).join('') + '</select></label>' +
+        '<div class="two"><label>Big picture<select id="eHero"><option value="split"' + (S.h === 'split' ? ' selected' : '') + '>Beside the words</option><option value="full"' + (S.h === 'full' ? ' selected' : '') + '>Full width</option></select></label>' +
+        '<label>Corners<select id="eR">' + [[0, 'Square'], [4, 'Slight'], [12, 'Round'], [18, 'Very round']].map(function (o) { return '<option value="' + o[0] + '"' + (Number(S.r) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+        '<div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Sections, top to bottom</div>' + S.b.map(function (x, i) { return '<div class="blk ' + (x.on ? '' : 'off') + '"><input type="checkbox" data-on="' + i + '" ' + (x.on ? 'checked' : '') + ' aria-label="Show ' + BL[x.k] + '"><span>' + BL[x.k] + '</span><button type="button" data-up="' + i + '" aria-label="Move up">↑</button><button type="button" data-dn="' + i + '" aria-label="Move down">↓</button></div>'; }).join('') + '</div>' +
+        '<label class="chk"><input type="checkbox" id="eMto"' + (S.mto ? ' checked' : '') + '> Let customers ask for made to order</label>' +
+        '<label>As seen in (names, with commas)<input type="text" id="ePress" maxlength="300" value="' + esc(S.press.join(', ')) + '" placeholder="Magazines or shows that featured you"></label>' +
+        '<div class="row"><button class="btn" type="button" data-act="save">Save</button><button class="btn acc" type="button" data-act="pub">' + (D.theme && D.theme.published ? 'Take the look down' : 'Put it live') + '</button><button class="btn ghost" type="button" data-act="reset">Start over</button></div><small id="eMsg" class="note"></small></div>';
+}
+function rFrame() { var f = $('#fhFrame'); if (f) { f.className = 'frame' + (phone ? ' phone' : ''); f.innerHTML = storeHtml(S); } }
+function settings() { return { c: S.c, f: S.f, h: S.h, r: S.r, pic: S.pic, name: S.name, tagline: S.tagline, b: S.b, mto: S.mto, press: S.press }; }
+async function saveTheme(publish) {
+    var m = $('#eMsg');
+    if (demo()) { if (m) m.textContent = 'This is a preview, so nothing was saved.'; return; }
+    var u = me(); if (!u || !window.db) { if (m) m.textContent = 'Sign in to save.'; return; }
+    var pub = publish == null ? !!(D.theme && D.theme.published) : publish;
+    if (m) m.textContent = 'Saving…';
+    var r = await window.db.from('store_themes').upsert({ artist_id: u, theme: THEMES[ti].n, settings: settings(), published: pub, updated_at: new Date().toISOString() }, { onConflict: 'artist_id' }).select('theme,settings,published').maybeSingle();
+    if (r.error) { dbErr('store_themes', 'upsert', r.error, 'save'); if (m) m.textContent = 'Could not save: ' + r.error.message; return; }
+    D.theme = r.data || { theme: THEMES[ti].n, settings: settings(), published: pub };
+    rStore();
+    var m2 = $('#eMsg'); if (m2) m2.textContent = publish === true ? 'Your store now shows this look.' : publish === false ? 'Your store is back to the plain look.' : 'Saved.';
+}
+
+/* More: made to order and press */
+var MTO = ['Asked', 'Talked', 'Measured', 'Fabric chosen', 'Deposit paid', 'Cutting', 'Fitting', 'Finishing', 'Delivered'];
+var MCOL = [['New', 0, 1], ['Measuring', 2, 4], ['Fittings', 5, 7], ['Done', 8, 8]];
+var PST = { waiting: ['Needs your yes', 'a'], approved: ['Approved', ''], out: ['Out', ''], back: ['Back', 'g'], credited: ['Credited', 'g'], declined: ['Declined', ''], answered: ['Answered', 'g'] };
+var KIND = { pull: 'Stylist pull', magazine: 'Magazine', placement: 'Placement' };
+function rMore() {
+    var h = head('Made to order and press', 'Clients and press, in one place');
+    h += '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="font-size:24px">Made to order</h3><button class="btn ghost" type="button" data-act="newOrder">New client order</button></div><div class="board">' +
+        MCOL.map(function (c) { var os = D.comm.filter(function (o) { var s = Number(o.stage) || 0; return s >= c[1] && s <= c[2]; }); return '<div class="colm"><h4><span>' + c[0] + '</span><span class="muted">' + os.length + '</span></h4>' + os.map(function (o) { return '<button type="button" class="oc" data-order="' + esc(o.id) + '"><b>' + esc(o.client_name) + '</b><span>' + esc(o.garment) + '</span><small class="muted">' + esc(MTO[Number(o.stage) || 0]) + (o.next_step ? ' · ' + esc(o.next_step) : '') + (o.next_at ? ' · ' + esc(dayStr(o.next_at)) : '') + (o.source === 'store' ? ' · from your store' : '') + '</small></button>'; }).join('') + '</div>'; }).join('') + '</div>' +
+        '<p class="muted" style="font-size:13px;margin-top:10px">Clients can ask from your store, and they land in New. Keep measurements, fabric choices, fittings and the deposit here. Taking the deposit by card is coming next. For now, mark it paid when you have it.</p></div>';
+    var pulls = D.press.filter(function (p) { return p.kind === 'pull'; }), mags = D.press.filter(function (p) { return p.kind !== 'pull'; });
+    var li = function (p) { var s = PST[p.status] || [p.status, '']; var sub = [p.what, p.pieces, p.reach].filter(Boolean).join(' · '); var when = p.due_on ? 'Due ' + dayStr(p.due_on) : p.back_on ? 'Back ' + dayStr(p.back_on) : ''; return '<button type="button" class="it" data-press="' + esc(p.id) + '"><div><b>' + esc(p.who) + '</b><br><small class="muted">' + esc(sub) + (when ? ' · ' + esc(when) : '') + '</small></div><span class="st2 ' + s[1] + '">' + esc(s[0]) + '</span></button>'; };
+    h += '<div class="two" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:24px">Stylist pulls</h3><button class="btn ghost" type="button" style="min-height:38px;font-size:13px" data-act="newPress" data-kind="pull">Add</button></div><div class="list">' + (pulls.length ? pulls.map(li).join('') : '<div class="empty">When a stylist asks to borrow pieces, add it here so you know what is out and when it comes back.</div>') + '</div></div>' +
+        '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:24px">Magazines and placements</h3><button class="btn ghost" type="button" style="min-height:38px;font-size:13px" data-act="newPress" data-kind="magazine">Add</button></div><div class="list">' + (mags.length ? mags.map(li).join('') : '<div class="empty">Magazine asks, interviews, and every time someone known wears your clothes.</div>') + '</div></div></div>';
+    h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">Everything else</h3><div class="places">' +
+        [['store', 'Products and stock', 'What is for sale'], ['money', 'Money', 'Sales and payouts'], ['inbox', 'Messages', 'Your inbox'], ['settings', 'Settings', 'Your account']].map(function (p) { return '<button type="button" class="place" data-go="' + p[0] + '"><b>' + p[1] + '</b><small class="muted">' + p[2] + '</small></button>'; }).join('') + '</div></div>';
+    h += sampleNote();
+    $('#fh-more').innerHTML = h;
+}
+function modal(html) { var m = $('#fhMdl'); m.querySelector('.box').innerHTML = html; m.classList.add('on'); var f = m.querySelector('input,select,textarea'); if (f) try { f.focus(); } catch (e) {} }
+function closeModal() { var m = root && $('#fhMdl'); if (m) m.classList.remove('on'); }
+function fld(lbl, name, val, type, extra) { return '<label>' + lbl + '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '"' + (extra || '') + '></label>'; }
+function localDT(v) { if (!v) return ''; var d = new Date(v); if (isNaN(d)) return ''; var p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function orderForm(id) {
+    var o = D.comm.filter(function (x) { return String(x.id) === String(id); })[0] || { stage: 0 };
+    var ms = o.measurements && typeof o.measurements === 'object' ? (o.measurements.text || '') : '';
+    modal('<h3>' + (o.id ? esc(o.client_name) : 'New client order') + '</h3><form class="fm" data-form="order" data-id="' + esc(o.id || '') + '">' +
+        fld('Client name', 'client_name', o.client_name, 'text', ' required maxlength="120"') +
+        fld('Phone or email', 'client_contact', o.client_contact, 'text', ' maxlength="200"') +
+        fld('What they want made', 'garment', o.garment, 'text', ' required maxlength="160"') +
+        '<label>Where it stands<select name="stage">' + MTO.map(function (s, i) { return '<option value="' + i + '"' + (Number(o.stage) === i ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+        '<div class="two">' + fld('Next step', 'next_step', o.next_step, 'text', ' maxlength="200" placeholder="First fitting"') + fld('When', 'next_at', localDT(o.next_at), 'datetime-local') + '</div>' +
+        '<label>Measurements<textarea name="measurements" maxlength="2000" placeholder="Chest 102, waist 86, sleeve 64…">' + esc(ms) + '</textarea></label>' +
+        '<div class="two">' + fld('Price ($)', 'quote', o.quote, 'number', ' min="0" step="1"') + fld('Deposit ($)', 'deposit', o.deposit, 'number', ' min="0" step="1"') + '</div>' +
+        '<label class="chk"><input type="checkbox" name="deposit_paid"' + (o.deposit_paid ? ' checked' : '') + '> Deposit paid</label>' +
+        '<label>Notes<textarea name="notes" maxlength="4000">' + esc(o.notes || '') + '</textarea></label>' +
+        '<div class="row"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="close">Cancel</button>' + (o.id ? '<button class="btn ghost" type="button" data-act="delOrder" style="margin-inline-start:auto;color:var(--down)">Delete</button>' : '') + '</div><small class="note" id="fMsg"></small></form>');
+}
+function pressForm(id, kind) {
+    var p = D.press.filter(function (x) { return String(x.id) === String(id); })[0] || { kind: kind || 'pull', status: 'waiting' };
+    modal('<h3>' + (p.id ? esc(p.who) : 'Add to the press desk') + '</h3><form class="fm" data-form="press" data-id="' + esc(p.id || '') + '">' +
+        '<label>Kind<select name="kind">' + Object.keys(KIND).map(function (k) { return '<option value="' + k + '"' + (p.kind === k ? ' selected' : '') + '>' + KIND[k] + '</option>'; }).join('') + '</select></label>' +
+        fld('Who', 'who', p.who, 'text', ' required maxlength="160" placeholder="Stylist, magazine or person"') +
+        fld('What for', 'what', p.what, 'text', ' maxlength="400" placeholder="Tour photos, spring issue…"') +
+        fld('Which pieces', 'pieces', p.pieces, 'text', ' maxlength="400"') +
+        '<label>Where it stands<select name="status">' + Object.keys(PST).map(function (k) { return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + PST[k][0] + '</option>'; }).join('') + '</select></label>' +
+        '<div class="two">' + fld('Goes out', 'out_on', p.out_on, 'date') + fld('Comes back', 'back_on', p.back_on, 'date') + '</div>' +
+        fld('Answer by', 'due_on', p.due_on, 'date') +
+        fld('Reach', 'reach', p.reach, 'text', ' maxlength="160" placeholder="Views, readers, store visits"') +
+        fld('Link', 'link', p.link, 'url', ' maxlength="500" placeholder="https://"') +
+        '<label>Notes<textarea name="notes" maxlength="2000">' + esc(p.notes || '') + '</textarea></label>' +
+        '<div class="row"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="close">Cancel</button>' + (p.id ? '<button class="btn ghost" type="button" data-act="delPress" style="margin-inline-start:auto;color:var(--down)">Delete</button>' : '') + '</div><small class="note" id="fMsg"></small></form>');
+}
+async function saveForm(f) {
+    var kind = f.getAttribute('data-form'), id = f.getAttribute('data-id'), m = f.querySelector('#fMsg');
+    var v = function (n) { var e = f.elements[n]; return e ? (e.type === 'checkbox' ? e.checked : String(e.value).trim()) : null; };
+    var nul = function (x) { return x === '' ? null : x; };
+    var row, table;
+    if (kind === 'order') {
+        table = 'fashion_commissions';
+        row = { client_name: v('client_name'), client_contact: nul(v('client_contact')), garment: v('garment'), stage: Number(v('stage')) || 0, next_step: nul(v('next_step')), next_at: v('next_at') ? new Date(v('next_at')).toISOString() : null, measurements: { text: v('measurements') }, quote: v('quote') === '' ? null : Number(v('quote')), deposit: v('deposit') === '' ? null : Number(v('deposit')), deposit_paid: !!v('deposit_paid'), notes: nul(v('notes')) };
+        if (!row.client_name || !row.garment) { if (m) m.textContent = 'Add the client name and what they want made.'; return; }
+    } else {
+        table = 'fashion_press';
+        row = { kind: v('kind'), who: v('who'), what: nul(v('what')), pieces: nul(v('pieces')), status: v('status'), out_on: nul(v('out_on')), back_on: nul(v('back_on')), due_on: nul(v('due_on')), reach: nul(v('reach')), link: nul(v('link')), notes: nul(v('notes')) };
+        if (!row.who) { if (m) m.textContent = 'Add who it is.'; return; }
+        if (row.link && !/^https?:\/\//i.test(row.link)) { if (m) m.textContent = 'The link has to start with https://'; return; }
+    }
+    var list = kind === 'order' ? D.comm : D.press;
+    if (demo()) {
+        row.id = id || ('s' + Date.now());
+        var j = list.map(function (x) { return String(x.id); }).indexOf(String(id));
+        if (j >= 0) list[j] = Object.assign({}, list[j], row); else list.unshift(row);
+        closeModal(); rMore(); toast('Preview only, nothing was saved'); return;
+    }
+    var u = me(); if (!u) { if (m) m.textContent = 'Sign in to save.'; return; }
+    if (m) m.textContent = 'Saving…';
+    row.updated_at = new Date().toISOString();
+    var q = id ? window.db.from(table).update(row).eq('id', id).eq('owner_id', u) : window.db.from(table).insert(Object.assign({ owner_id: u }, row));
+    var r = await q.select('*').maybeSingle();
+    if (r.error) { dbErr(table, id ? 'update' : 'insert', r.error, 'save'); if (m) m.textContent = 'Could not save: ' + r.error.message; return; }
+    var k = list.map(function (x) { return String(x.id); }).indexOf(String(id));
+    if (r.data) { if (k >= 0) list[k] = r.data; else list.unshift(r.data); }
+    closeModal(); rMore(); toast('Saved');
+}
+async function delRow(kind) {
+    var f = root.querySelector('#fhMdl form'); if (!f) return;
+    var id = f.getAttribute('data-id'), table = kind === 'order' ? 'fashion_commissions' : 'fashion_press', list = kind === 'order' ? D.comm : D.press;
+    if (!window.confirm('Delete this? It can\'t be brought back.')) return;
+    if (!demo()) {
+        var r = await window.db.from(table).delete().eq('id', id).eq('owner_id', me());
+        if (r.error) { dbErr(table, 'delete', r.error, 'delete'); toast('Could not delete'); return; }
+    }
+    var k = list.map(function (x) { return String(x.id); }).indexOf(String(id)); if (k >= 0) list.splice(k, 1);
+    closeModal(); rMore();
+}
+
+/* ── Studio: the first version's tools in the new look (Dec 17 2026) ──
+   H: "Where the design studio? The first version had way better features, it was
+   just the design that didn't work." Design, mood board, tech pack, colour and
+   fabric and trends run on the creative-studio function (AIAD credits, like
+   music). Collections, lookbook and line sheet keep every drop, its pieces,
+   costs and profit. */
+var ST = [['design', 'Design'], ['moodboard', 'Mood board'], ['techpack', 'Tech pack'], ['palette', 'Colour & fabric'], ['trends', 'Trends'], ['cols', 'Collections'], ['look', 'Lookbook'], ['sheet', 'Line sheet']];
+var TOOLS = {
+    design: { tool: 'fashion_design', kind: 'image', title: 'Draw a piece', sub: 'Describe a piece and AIAD draws it, ready for your lookbook.', ph: 'A long relaxed coat in washed denim, soft shoulder, horn buttons…', label: 'Look', styles: ['Editorial', 'On a model', 'Flat sketch', 'Studio product shot', 'Street style'], go: 'Draw it', a: 'pattern', next: 'Ask Pattern for the tech pack' },
+    moodboard: { tool: 'fashion_moodboard', kind: 'image', title: 'Mood board', sub: 'Turn a collection idea into a board of colours, fabrics and references.', ph: 'Coastal workwear: salt-faded indigo, waxed cotton, rope details…', label: 'Mood', styles: ['Minimal', 'Moody', 'Sun-bleached', 'Archive', 'Y2K'], go: 'Make the board', a: 'muse', next: 'Talk it through with Muse' },
+    techpack: { tool: 'fashion_techpack', kind: 'text', title: 'Tech pack', sub: 'The instruction book for your maker: measurements, fabric, trims and how it is sewn.', ph: 'Oversized hoodie, heavy cotton fleece, dropped shoulder, front pocket…', go: 'Write the tech pack', a: 'pattern', next: 'Ask Pattern to check it' },
+    palette: { tool: 'fashion_palette', kind: 'text', title: 'Colour and fabric', sub: 'A colour story and fabric list for a collection, with what to ask suppliers for.', ph: 'Spring capsule for city cyclists: breathable, water-resistant, muted brights…', go: 'Build the palette', a: 'thread', next: 'Ask Thread to find the fabric' },
+    trends: { tool: 'fashion_trends', kind: 'text', title: 'Trend report', sub: 'What is moving in your corner of fashion this season, and what to do about it.', ph: 'Streetwear for 18 to 30, US and UK, selling online…', season: true, go: 'Get the report', a: 'muse', next: 'Talk it through with Muse' }
+};
+var CSTAGE = ['Idea', 'Design', 'Sample', 'Fitting', 'Make', 'Shoot', 'Launch'];
+var CHINT = ['The idea, who it is for and the story.', 'Sketches, colours and fabric picks.', 'First samples from your maker.', 'Fittings and fixes.', 'The full order is made and checked.', 'Lookbook and campaign pictures.', 'Live in your store.'];
+var CATS = ['Top', 'Shirt', 'Knit', 'Outerwear', 'Dress', 'Skirt', 'Trousers', 'Denim', 'Suiting', 'Activewear', 'Accessory', 'Bag', 'Footwear', 'Jewellery', 'Other'];
+var sTab = ls('stab') || 'design', RES = {}, sBusy = {}, ed = null, sheetId = null, drafts = {};
+function seasons() { var d = new Date(), b = d.getFullYear() % 100 + (d.getMonth() >= 7 ? 1 : 0), f = function (v) { return String(v % 100).padStart(2, '0'); }; return ['Spring ' + f(b), 'Pre-autumn ' + f(b), 'Autumn ' + f(b), 'Resort ' + f(b + 1), 'Spring ' + f(b + 1), 'Capsule', 'Drop']; }
+function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function ctot(pieces) {
+    var t = { pieces: 0, units: 0, cost: 0, rev: 0 };
+    (pieces || []).forEach(function (p) { var u = num(p.units); t.pieces++; t.units += u; t.cost += num(p.cost) * u; t.rev += num(p.price) * u; });
+    t.m = t.rev > 0 ? Math.round((t.rev - t.cost) / t.rev * 100) : null; return t;
+}
+function dropLine(c) {
+    var d = daysTo(c.drop_at); if (d == null) return 'No launch date yet';
+    var when = new Date(String(c.drop_at).slice(0, 10) + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    return d > 1 ? 'Launches ' + when + ' · in ' + d + ' days' : d === 1 ? 'Launches tomorrow' : d === 0 ? 'Launches today' : 'Launched ' + when;
+}
+function gk(text) { var t = String(text || '').toLowerCase(), ks = ['coat', 'dress', 'hoodie', 'jacket', 'trousers', 'tee', 'skirt', 'bag']; var al = { trouser: 'trousers', pant: 'trousers', jean: 'trousers', shirt: 'tee', top: 'tee', blazer: 'jacket', tote: 'bag', sweat: 'hoodie' }; for (var i = 0; i < ks.length; i++) if (t.indexOf(ks[i]) >= 0) return ks[i]; for (var k in al) if (t.indexOf(k) >= 0) return al[k]; return 'jacket'; }
+function fmtText(t) {
+    var out = esc(t).split(/\n/).map(function (l) {
+        if (/^\s*#{1,4}\s+/.test(l)) return '<h4>' + l.replace(/^\s*#{1,4}\s+/, '') + '</h4>';
+        if (/^\s*[-*•]\s+/.test(l)) return '<li>' + l.replace(/^\s*[-*•]\s+/, '') + '</li>';
+        if (/^[A-Z][A-Z &/,()-]{3,}:?\s*$/.test(l.trim())) return '<h4>' + l.trim().replace(/:$/, '') + '</h4>';
+        return l.trim() ? '<p>' + l + '</p>' : '';
+    }).join('');
+    return out.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(<li>[\s\S]*?<\/li>)+/g, function (m) { return '<ul>' + m + '</ul>'; });
+}
+function hexChips(t) {
+    var seen = {}, hs = (String(t || '').match(/#[0-9a-fA-F]{6}\b/g) || []).filter(function (h) { h = h.toLowerCase(); if (seen[h]) return false; seen[h] = 1; return true; }).slice(0, 10);
+    return hs.length ? '<div class="sw-row">' + hs.map(function (h) { return '<span class="chipc" style="background:' + h + '" title="' + h + '"></span>'; }).join('') + '</div>' : '';
+}
+function board(prompt) {
+    var c = ['#2c3d73', '#efe9df', '#c9b7a1', '#8a8f96', '#f3e3a3', '#6d2e46'];
+    return '<div class="mb"><div class="mb-c">' + c.map(function (x) { return '<i style="background:' + x + '"></i>'; }).join('') + '</div>' +
+        '<div class="mb-f"><i style="background:repeating-linear-gradient(45deg,#2c3d73 0 4px,#33457f 4px 8px)"></i><i style="background:linear-gradient(135deg,#e9e2d3,#d8cdb5)"></i><i style="background:repeating-linear-gradient(0deg,#b89a74 0 3px,#a9895f 3px 6px)"></i></div>' +
+        '<div class="mb-p">' + svg('coat', '#efe9df', '#2c3d73') + svg('trousers', '#e2d6c3', '#c9b7a1') + '</div>' +
+        '<div class="mb-w"><span>Salt</span><span>Rope</span><span>Faded indigo</span><span>Waxed cotton</span></div></div>';
+}
+var SAMPLE_TXT = {
+    techpack: '## The piece\n- Tide coat: long relaxed coat, soft shoulder, ends below the knee\n## Fabric\n- Outside: heavy washed denim, all cotton\n- Lining: light cotton in Salt\n## Measurements, size M\n- Chest 118 cm\n- Length 112 cm\n- Sleeve 64 cm\n## How it is sewn\n- Flat seams, bound on the inside\n- Four horn buttons down the front\n## Order\n- 30 pieces to start, about $148 each to make',
+    palette: '## Colours\n- Salt #efe9df, the base for shirts and linings\n- Faded indigo #2c3d73, the hero for coats and trousers\n- Rope #c9b7a1, for knits and bags\n- Butter #f3e3a3, one piece only, the new colour\n- Harbour grey #8a8f96, for tees\n## Fabrics\n- Washed denim, heavy, for outerwear\n- Linen and cotton mix, for shirts\n- Waxed cotton, for the tote\n## What to ask your supplier\n- Smallest order per colour, and a sample of each weight',
+    trends: '## Shapes\n- Long relaxed coats and wide trousers keep growing\n## Colour\n- Butter yellow is rising. Keep your best sellers in stone and navy\n## Fabric\n- Deadstock and washed denim sell the story of less waste\n## Three moves for you\n- Add one coat in the new shape, made to order too\n- One piece in butter yellow, small run\n- Put the fabric story on every product page'
+};
+function sampleRes() {
+    if (RES._s) return; RES._s = 1;
+    RES.design = [{ prompt: 'Long relaxed coat in washed denim, soft shoulder', pic: ['coat', '#e9e2d3', '#2c3d73'] }, { prompt: 'Slip dress in plum satin', pic: ['dress', '#f3dfe5', '#6d2e46'] }];
+    RES.moodboard = [{ prompt: 'Coastal workwear: salt-faded indigo, waxed cotton, rope', board: 1 }];
+    RES.techpack = [{ prompt: 'Tide coat', text: SAMPLE_TXT.techpack }];
+    RES.palette = [{ prompt: 'Salt and Indigo, spring', text: SAMPLE_TXT.palette }];
+    RES.trends = [{ prompt: 'Tailoring and denim, sold online', text: SAMPLE_TXT.trends }];
+}
+function resHtml(name, r, i) {
+    var Tl = TOOLS[name];
+    if (r.err) return '<div class="card res err">' + esc(r.err) + '</div>';
+    if (Tl.kind === 'image') {
+        var pic = r.url ? '<img src="' + esc(r.url) + '" alt="" loading="lazy">' : r.board ? board(r.prompt) : svg(r.pic[0], r.pic[1], r.pic[2]);
+        return '<figure class="tile' + (r.board ? ' wide' : '') + '">' + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + pic + '</a>' : pic) + '<figcaption>' + esc(r.prompt) + '</figcaption></figure>';
+    }
+    return '<div class="card res"><div class="rq"><b>' + esc(r.prompt) + '</b><button class="btn ghost sm" type="button" data-act="copy" data-i="' + i + '">Copy</button></div>' + (name === 'palette' ? hexChips(r.text) : '') + '<div class="txt">' + fmtText(r.text) + '</div>' +
+        '<div class="row" style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="askA" data-i="' + i + '">' + esc(Tl.next) + '</button></div></div>';
+}
+function rTool(name) {
+    var Tl = TOOLS[name], rs = RES[name] || [], opts = '';
+    if (Tl.styles) opts = '<label>' + Tl.label + '<select id="stStyle">' + Tl.styles.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>';
+    if (Tl.season) opts = '<label>Season<select id="stSeason">' + seasons().map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>';
+    var h = '<div class="card tool"><h3>' + Tl.title + '</h3><p class="muted">' + Tl.sub + '</p><div class="fm" style="margin-top:12px"><label>What do you want?<textarea id="stPrompt" maxlength="1500" placeholder="' + esc(Tl.ph) + '">' + esc(drafts[name] || '') + '</textarea></label>' +
+        '<div class="row" style="align-items:end">' + opts + '<button class="btn acc" type="button" data-act="run"' + (sBusy[name] ? ' disabled' : '') + '>' + (sBusy[name] ? 'Working…' : Tl.go) + '</button></div></div>' +
+        '<small class="muted">' + (demo() ? 'Preview: shows a sample, makes nothing and uses no credits.' : 'Uses your AIAD credits, like the music studio.') + '</small></div>';
+    if (rs.length) h += '<div class="' + (Tl.kind === 'image' ? 'tiles' : 'results') + '">' + rs.map(function (r, i) { return resHtml(name, r, i); }).join('') + '</div>';
+    if (Tl.kind === 'image' && D.designs && D.designs.length) {
+        var mine = D.designs.filter(function (d) { return d.image_url && (name === 'moodboard' ? d.kind === 'moodboard' : d.kind !== 'moodboard'); });
+        if (mine.length) h += '<h3 class="sh">Saved ' + (name === 'moodboard' ? 'mood boards' : 'designs') + '</h3><div class="tiles">' + mine.slice(0, 24).map(function (d) { return '<figure class="tile"><a href="' + esc(d.image_url) + '" target="_blank" rel="noopener"><img src="' + esc(d.image_url) + '" alt="" loading="lazy"></a><figcaption>' + esc(d.title || d.prompt || '') + '</figcaption></figure>'; }).join('') + '</div>';
+    }
+    return h;
+}
+function rCols() {
+    if (ed) return rEditor();
+    var all = []; D.cols.forEach(function (c) { all = all.concat(c.pieces || []); }); var t = ctot(all);
+    var h = '<div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="muted" style="font-size:14px;max-width:520px">Every drop from first idea to launch day, with the numbers that tell you if it pays.</p><button class="btn acc" type="button" data-act="newCol">New collection</button></div>';
+    h += '<div class="grid4">' + [['Collections', D.cols.length], ['Pieces', t.pieces], ['If it all sells', money(t.rev)], ['Average profit', t.m == null ? 'No prices' : t.m + '%']].map(function (s) { return '<div class="card stat"><b>' + esc(s[1]) + '</b><small class="muted">' + s[0] + '</small></div>'; }).join('') + '</div>';
+    if (!D.cols.length) return h + '<div class="empty">Start your first collection. Name it, set a launch date and add the pieces. The stages, costs and profit stay in one place.</div>';
+    h += '<div class="colz">' + D.cols.map(function (c) {
+        var ct = ctot(c.pieces), st = Math.max(0, Math.min(6, Number(c.stage) || 0));
+        return '<button type="button" class="card colc" data-col="' + esc(c.id) + '"><div class="row" style="justify-content:space-between"><span class="tag">' + esc(c.season || 'No season') + '</span><small class="muted">' + CSTAGE[st] + '</small></div><h3>' + esc(c.name || 'Untitled') + '</h3><small class="muted">' + esc(dropLine(c)) + '</small>' +
+            '<div class="bar">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<i class="' + (i <= st ? 'd' : '') + '"></i>'; }).join('') + '</div>' +
+            '<div class="nums"><span><b>' + ct.pieces + '</b> pieces</span><span><b>' + ct.units.toLocaleString() + '</b> made</span><span><b>' + (ct.m == null ? '–' : ct.m + '%') + '</b> profit</span></div></button>';
+    }).join('') + '</div>';
+    return h;
+}
+function pieceCard(p, i) {
+    var m = num(p.price) > 0 ? Math.round((num(p.price) - num(p.cost)) / num(p.price) * 100) : null;
+    var f = function (lbl, k, extra) { return '<label>' + lbl + '<input data-pk="' + k + '" value="' + esc(p[k] == null ? '' : p[k]) + '"' + (extra || '') + '></label>'; };
+    return '<div class="card pc" data-pi="' + i + '"><div class="fm pcg">' + f('Piece name', 'name', ' maxlength="120" placeholder="Tide coat"') +
+        '<label>Kind<select data-pk="category">' + CATS.map(function (c) { return '<option' + (c === p.category ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label>' +
+        f('Fabric', 'fabric', ' maxlength="120"') + f('Colours', 'colors', ' maxlength="160" placeholder="Indigo, Salt"') + f('Sizes', 'sizes', ' maxlength="80" placeholder="XS-XL"') +
+        f('Cost to make ($)', 'cost', ' inputmode="decimal"') + f('Price ($)', 'price', ' inputmode="decimal"') + f('How many', 'units', ' inputmode="numeric"') + '</div>' +
+        '<div class="row" style="justify-content:space-between;margin-top:8px"><small class="muted pm">' + (m == null ? '' : 'You keep ' + m + '%') + (p.product_id ? ' · in your store' : '') + '</small><button class="btn ghost sm" type="button" data-act="rmPiece" data-i="' + i + '" style="color:var(--down)">Remove</button></div></div>';
+}
+function totHtml() { var t = ctot(ed.pieces); return [[t.units.toLocaleString(), 'Pieces made'], [money(t.cost), 'Cost to make'], [money(t.rev), 'If it all sells'], [t.m == null ? '–' : t.m + '%', 'You keep']].map(function (s) { return '<div class="card stat"><b>' + s[0] + '</b><small class="muted">' + s[1] + '</small></div>'; }).join(''); }
+function rEditor() {
+    var c = ed, so = seasons(); if (c.season && so.indexOf(c.season) < 0) so.unshift(c.season);
+    var st = Math.max(0, Math.min(6, Number(c.stage) || 0));
+    return '<a href="#" class="muted" data-act="closeCol" style="font-size:14px">‹ All collections</a>' +
+        '<div class="card" style="margin-top:10px"><div class="fm"><label>Collection name<input id="cName" maxlength="120" value="' + esc(c.name || '') + '" placeholder="Salt & Indigo"></label>' +
+        '<div class="two"><label>Season<select id="cSeason"><option value="">Pick one</option>' + so.map(function (s) { return '<option' + (s === c.season ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label><label>Launch date<input id="cDrop" type="date" value="' + esc(c.drop_at ? String(c.drop_at).slice(0, 10) : '') + '"></label></div>' +
+        '<label>The story<textarea id="cStory" maxlength="1000" placeholder="Who it is for and what it is about, in a line or two.">' + esc(c.story || '') + '</textarea></label></div></div>' +
+        '<h3 class="sh">Where it stands</h3><div class="ptabs stg">' + CSTAGE.map(function (n, i) { return '<button type="button" class="' + (i === st ? 'on' : i < st ? 'dn' : '') + '" data-act="stage" data-i="' + i + '">' + (i + 1) + ' · ' + n + '</button>'; }).join('') + '</div><p class="muted" style="font-size:14px;margin-top:-6px">' + CHINT[st] + '</p>' +
+        '<h3 class="sh">Pieces</h3><div class="pcs">' + (c.pieces || []).map(pieceCard).join('') + '</div><button class="btn ghost" type="button" data-act="addPiece" style="margin-top:10px">Add a piece</button>' +
+        '<div class="grid4 ctot" style="margin-top:16px">' + totHtml() + '</div>' +
+        '<div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn acc" type="button" data-act="saveCol">Save collection</button><button class="btn ghost" type="button" data-act="toStore">Add pieces to my store</button><button class="btn ghost" type="button" data-act="sheetOf">Line sheet</button>' +
+        (c.id ? '<button class="btn ghost" type="button" data-act="delCol" style="margin-inline-start:auto;color:var(--down)">Delete</button>' : '') + '</div>' +
+        '<p class="muted" style="font-size:13px;margin-top:8px">Pieces added to your store stay hidden until you turn them on in Products.</p>';
+}
+function rLook() {
+    var tiles = [];
+    (D.designs || []).forEach(function (d) { if (d.image_url) tiles.push({ url: d.image_url, t: d.title || d.prompt || 'Design', tag: d.kind === 'moodboard' ? 'Mood board' : 'Design' }); });
+    D.cols.forEach(function (c) { (c.pieces || []).forEach(function (p) { if (p.image) tiles.push({ url: p.image, t: p.name, tag: c.name }); }); });
+    if (demo() && !tiles.length) D.cols.forEach(function (c) { (c.pieces || []).forEach(function (p, i) { var q = PICS[i % PICS.length]; tiles.push({ pic: [gk(p.name + ' ' + (p.category || '')), q[2], q[3]], t: p.name, tag: c.name }); }); });
+    if (!tiles.length) return '<div class="empty">Designs and mood boards you make here, and piece photos, land in your lookbook.<button class="btn ghost" type="button" data-st="design">Draw a piece</button></div>';
+    return '<p class="muted" style="font-size:14px;margin-bottom:12px">Your designs and piece pictures in one place, ready to share or send to a buyer.</p><div class="tiles">' + tiles.map(function (x) {
+        var pic = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><img src="' + esc(x.url) + '" alt="" loading="lazy"></a>' : svg(x.pic[0], x.pic[1], x.pic[2]);
+        return '<figure class="tile">' + pic + '<figcaption><small class="muted">' + esc(x.tag) + '</small><br>' + esc(x.t) + '</figcaption></figure>';
+    }).join('') + '</div>';
+}
+function sheetTable(c) {
+    var rows = (c.pieces || []).filter(function (p) { return String(p.name || '').trim(); });
+    if (!rows.length) return '<div class="empty">Add pieces to ' + esc(c.name) + ' and they show here.</div>';
+    return '<div class="card sheet"><small class="muted" style="letter-spacing:.14em;text-transform:uppercase">' + esc(D.name || brand() || 'Your label') + '</small><h3>' + esc(c.name) + '</h3><small class="muted">' + esc([c.season, c.drop_at ? 'Delivery ' + new Date(String(c.drop_at).slice(0, 10) + 'T00:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : ''].filter(Boolean).join(' · ')) + '</small>' +
+        '<div style="overflow-x:auto;margin-top:12px"><table class="eco"><thead><tr><th>Piece</th><th>Fabric</th><th>Colours</th><th>Sizes</th><th>Shop price</th><th>Retail</th></tr></thead><tbody>' + rows.map(function (p) {
+            return '<tr><td><b>' + esc(p.name) + '</b><br><small class="muted">' + esc(p.category || '') + '</small></td><td>' + esc(p.fabric || '') + '</td><td>' + esc(p.colors || '') + '</td><td>' + esc(p.sizes || '') + '</td><td>' + (num(p.price) ? money(Math.round(num(p.price) * 50) / 100) : '') + '</td><td>' + (num(p.price) ? money(num(p.price)) : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div><p class="muted" style="font-size:12px;margin-top:10px">Shop price is half of retail, the usual starting point with stores.</p></div>';
+}
+function rSheet() {
+    if (!D.cols.length) return '<div class="empty">Make a collection first, then its line sheet is here.<button class="btn ghost" type="button" data-act="newCol">New collection</button></div>';
+    var c = D.cols.filter(function (x) { return String(x.id) === String(sheetId); })[0] || D.cols.filter(function (x) { return (x.pieces || []).length; })[0] || D.cols[0]; sheetId = c.id;
+    return '<div class="row" style="margin-bottom:12px;flex-wrap:wrap"><div class="fm" style="flex:1;min-width:200px"><select id="stSheet">' + D.cols.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div><button class="btn acc" type="button" data-act="printSheet">Print or save as PDF</button></div>' + sheetTable(c);
+}
+function rStudio() {
+    var h = head('Design studio', 'Make it, then plan it', 'Draw pieces, build mood boards, write tech packs, pick colours and fabrics, read the trends, and keep every collection, lookbook and line sheet in one place.');
+    h += '<div class="ptabs">' + ST.map(function (s) { return '<button type="button" data-st="' + s[0] + '" class="' + (s[0] === sTab ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    if (demo()) sampleRes();
+    h += TOOLS[sTab] ? rTool(sTab) : sTab === 'cols' ? rCols() : sTab === 'look' ? rLook() : rSheet();
+    h += sampleNote();
+    $('#fh-studio').innerHTML = h;
+    if (D.designs == null && !demo() && (sTab === 'design' || sTab === 'moodboard' || sTab === 'look')) loadDesigns().then(function () { if (tab === 'studio') rStudio(); });
+}
+async function loadDesigns() {
+    D.designs = [];
+    var db = window.db, u = me(); if (!db || !u) return;
+    var r = await db.from('fashion_designs').select('id,kind,title,prompt,image_url,created_at').eq('user_id', u).order('created_at', { ascending: false }).limit(60);
+    if (r.error) { dbErr('fashion_designs', 'select', r.error, 'loadDesigns'); return; }
+    D.designs = r.data || [];
+}
+async function token() { try { var r = await window.db.auth.getSession(); return r && r.data && r.data.session && r.data.session.access_token; } catch (e) { return null; } }
+async function runTool() {
+    var name = sTab, Tl = TOOLS[name]; if (!Tl || sBusy[name]) return;
+    var pe = $('#stPrompt'), prompt = pe ? pe.value.trim() : '';
+    var style = ($('#stStyle') || {}).value, season = ($('#stSeason') || {}).value;
+    if (!prompt) { toast('Say what you want first'); if (pe) pe.focus(); return; }
+    var out = { prompt: prompt };
+    if (demo()) {
+        if (Tl.kind === 'image') { if (name === 'moodboard') out.board = 1; else { var q = PICS[(RES[name] || []).length % PICS.length]; out.pic = [gk(prompt), q[2], q[3]]; } }
+        else out.text = SAMPLE_TXT[name];
+        (RES[name] = RES[name] || []).unshift(out); drafts[name] = ''; rStudio(); toast('Preview: this is a sample, nothing was made'); return;
+    }
+    var tk = await token(); if (!tk) { toast('Sign in to use the studio'); return; }
+    sBusy[name] = true; drafts[name] = prompt; rStudio();
+    try {
+        var key = ''; try { if (typeof SUPABASE_ANON_KEY === 'string') key = SUPABASE_ANON_KEY; } catch (x) {}
+        var r = await fetch(supaUrl() + '/functions/v1/creative-studio', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk, 'apikey': key, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tool: Tl.tool, prompt: prompt, brand: D.name || brand() || undefined, focus: (window.AppState && AppState.artistProfile && AppState.artistProfile.genre) || 'ready-to-wear', style: style || undefined, season: season || undefined }) });
+        var d = await r.json().catch(function () { return {}; });
+        if (r.status === 402) out.err = 'You are out of AIAD credits. You can top up in Settings.';
+        else if (!r.ok || !d.result) out.err = 'That did not work' + (d && d.error ? ': ' + d.error : '. Try again.');
+        else {
+            if (typeof d.remaining === 'number' && typeof window.updateCreditsDisplay === 'function') { try { window.updateCreditsDisplay(d.remaining); } catch (x) {} }
+            if (Tl.kind === 'image' && !/^https:\/\//.test(String(d.result))) out.err = 'That did not work. Try again.';
+            else if (Tl.kind === 'image') {
+                out.url = d.result;
+                var u = me();
+                if (u) { var ins = await window.db.from('fashion_designs').insert({ user_id: u, brand: D.name || brand() || null, title: prompt.slice(0, 80), kind: name === 'moodboard' ? 'moodboard' : 'design', prompt: prompt, image_url: d.result, style: style || null }).select('id,kind,title,prompt,image_url,created_at').single();
+                    if (ins.error) dbErr('fashion_designs', 'insert', ins.error, 'run'); else if (D.designs) D.designs.unshift(ins.data); }
+            } else out.text = String(d.result);
+            drafts[name] = '';
+        }
+    } catch (e) { out.err = 'That did not work. Check your connection and try again.'; }
+    sBusy[name] = false; (RES[name] = RES[name] || []).unshift(out);
+    if (tab === 'studio' && sTab === name) rStudio();
+}
+function askAgent(i) {
+    var Tl = TOOLS[sTab], r = (RES[sTab] || [])[i]; if (!Tl || !r) return;
+    var t = String(r.text || '').slice(0, 1500);
+    pick(Tl.a, piece, (sTab === 'techpack' ? 'Check this tech pack and tell me what my maker will ask about:\n\n' : sTab === 'palette' ? 'Find fabric for this colour and fabric plan, with rough prices and smallest orders:\n\n' : 'Here is a trend report. Which two moves fit my label best?\n\n') + t);
+}
+function readEd() {
+    if (!ed) return;
+    var g = function (id) { var e = $('#' + id); return e ? e.value : null; };
+    if (g('cName') != null) ed.name = g('cName'); if (g('cSeason') != null) ed.season = g('cSeason');
+    if (g('cDrop') != null) ed.drop_at = g('cDrop') || null; if (g('cStory') != null) ed.story = g('cStory');
+}
+function blankPiece() { return { name: '', category: 'Top', fabric: '', colors: '', sizes: 'XS-XL', cost: '', price: '', units: '' }; }
+function openCol(id) {
+    var c = D.cols.filter(function (x) { return String(x.id) === String(id); })[0]; if (!c) return;
+    ed = JSON.parse(JSON.stringify(c)); if (!Array.isArray(ed.pieces)) ed.pieces = [];
+    sTab = 'cols'; tab = 'studio'; render(); try { root.scrollTo(0, 0); window.scrollTo(0, 0); } catch (e) {}
+}
+async function saveCol() {
+    readEd(); var c = ed; if (!c) return;
+    var row = { name: String(c.name || '').trim() || 'Untitled collection', season: c.season || null, drop_at: c.drop_at || null, stage: Math.max(0, Math.min(6, Number(c.stage) || 0)), story: c.story || null,
+        pieces: (c.pieces || []).filter(function (p) { return String(p.name || '').trim() || num(p.price); }), updated_at: new Date().toISOString() };
+    if (demo()) {
+        row.id = c.id || ('s' + Date.now());
+        var j = D.cols.map(function (x) { return String(x.id); }).indexOf(String(c.id));
+        if (j >= 0) D.cols[j] = Object.assign({}, D.cols[j], row); else D.cols.unshift(row);
+        ed = null; rStudio(); toast('Preview only, nothing was saved'); return;
+    }
+    var u = me(); if (!u) { toast('Sign in to save'); return; }
+    var q = c.id ? window.db.from('fashion_collections').update(row).eq('id', c.id).eq('user_id', u) : window.db.from('fashion_collections').insert(Object.assign({ user_id: u }, row));
+    var r = await q.select('id,name,season,drop_at,stage,story,pieces,updated_at').single();
+    if (r.error) { dbErr('fashion_collections', c.id ? 'update' : 'insert', r.error, 'saveCol'); toast('Could not save. Try again.'); return null; }
+    var k = D.cols.map(function (x) { return String(x.id); }).indexOf(String(r.data.id));
+    if (k >= 0) D.cols[k] = r.data; else D.cols.unshift(r.data);
+    ed = null; rStudio(); toast('Collection saved'); return r.data;
+}
+async function toStore() {
+    readEd(); var c = ed; if (!c) return;
+    var todo = (c.pieces || []).filter(function (p) { return String(p.name || '').trim() && num(p.price) > 0 && !p.product_id; });
+    if (!todo.length) { toast('Give each piece a name and a price first'); return; }
+    if (demo()) { toast('Preview only, nothing was added'); return; }
+    var u = me(); if (!u) { toast('Sign in first'); return; }
+    var split = function (v) { return String(v || '').split(/\s*,\s*/).filter(Boolean); }, made = 0;
+    for (var i = 0; i < todo.length; i++) {
+        var p = todo[i];
+        var r = await window.db.from('products').insert({ artist_id: u, name: String(p.name).trim(), price: num(p.price), type: 'merch', product_kind: 'physical', description: [c.name, p.fabric].filter(Boolean).join(' · '), category: p.category || null,
+            inventory: num(p.units) ? Math.round(num(p.units)) : null, sizes: split(p.sizes), colors: split(p.colors), image_url: p.image || null, images: p.image ? [p.image] : [], is_active: false }).select('id').single();
+        if (r.error) { dbErr('products', 'insert', r.error, 'toStore'); toast('Could not add ' + p.name + ' to your store'); break; }
+        p.product_id = r.data.id; made++;
+    }
+    if (made) { var keep = c.id; var saved = await saveCol(); if (saved) openCol(saved.id || keep); toast(made === 1 ? '1 piece is in your store, hidden until you turn it on' : made + ' pieces are in your store, hidden until you turn them on'); }
+}
+async function delCol() {
+    var c = ed; if (!c || !c.id) return;
+    if (!window.confirm('Delete ' + (c.name || 'this collection') + '? Pieces already in your store stay there.')) return;
+    if (!demo()) { var r = await window.db.from('fashion_collections').delete().eq('id', c.id).eq('user_id', me()); if (r.error) { dbErr('fashion_collections', 'delete', r.error, 'delCol'); toast('Could not delete'); return; } }
+    D.cols = D.cols.filter(function (x) { return x.id !== c.id; }); ed = null; rStudio();
+}
+function printSheet() {
+    var c = D.cols.filter(function (x) { return String(x.id) === String(sheetId); })[0]; if (!c) return;
+    var w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups to print the line sheet'); return; }
+    w.document.write('<!DOCTYPE html><html><head><title>' + esc(c.name) + ' line sheet</title><style>body{font-family:Inter,Arial,sans-serif;color:#111;margin:40px}h3{font-family:Georgia,serif;font-size:30px;margin:4px 0}small{color:#666}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:18px}th{text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777;border-bottom:1px solid #111;padding:8px 6px}td{border-bottom:1px solid #ddd;padding:10px 6px;vertical-align:top}button{display:none}</style></head><body>' + sheetTable(c) + '<script>window.onload=function(){window.print()}<\/script></body></html>');
+    w.document.close();
+}
+function studioClick(d) {
+    if (d.st) { sTab = d.st; ls('stab', sTab); if (sTab !== 'cols') ed = null; rStudio(); return true; }
+    if (d.col) { openCol(d.col); return true; }
+    switch (d.act) {
+        case 'run': runTool(); return true;
+        case 'copy': var r = (RES[sTab] || [])[+d.i]; if (r && r.text) { try { navigator.clipboard.writeText(r.text); toast('Copied'); } catch (e) {} } return true;
+        case 'askA': askAgent(+d.i); return true;
+        case 'newCol': sTab = 'cols'; ed = { name: '', season: seasons()[0], drop_at: null, stage: 0, story: '', pieces: [blankPiece()] }; tab = 'studio'; render(); return true;
+        case 'closeCol': ed = null; rStudio(); return true;
+        case 'stage': readEd(); ed.stage = +d.i; rStudio(); return true;
+        case 'addPiece': readEd(); ed.pieces.push(blankPiece()); rStudio(); return true;
+        case 'rmPiece': readEd(); ed.pieces.splice(+d.i, 1); rStudio(); return true;
+        case 'saveCol': saveCol(); return true;
+        case 'toStore': toStore(); return true;
+        case 'delCol': delCol(); return true;
+        case 'sheetOf': readEd(); if (ed && ed.id) sheetId = ed.id; ed = null; sTab = 'sheet'; rStudio(); return true;
+        case 'printSheet': printSheet(); return true;
+    }
+    return false;
+}
+function studioInput(t) {
+    if (t.id === 'stPrompt') { drafts[sTab] = t.value; return true; }
+    if (t.dataset && t.dataset.pk && ed) {
+        var card = t.closest('[data-pi]'), p = card && ed.pieces[+card.getAttribute('data-pi')]; if (!p) return true;
+        p[t.dataset.pk] = t.value;
+        if (/cost|price|units/.test(t.dataset.pk)) {
+            var m = num(p.price) > 0 ? Math.round((num(p.price) - num(p.cost)) / num(p.price) * 100) : null, pm = card.querySelector('.pm');
+            if (pm) pm.textContent = (m == null ? '' : 'You keep ' + m + '%') + (p.product_id ? ' · in your store' : '');
+            var tt = $('.ctot'); if (tt) tt.innerHTML = totHtml();
+        }
+        return true;
+    }
+    return false;
+}
+
+/* ── Events ── */
+function onClick(e) {
+    var t = e.target;
+    var m = t.closest && t.closest('#fhMdl'); if (m && t === m) { closeModal(); return; }
+    var b = t.closest && t.closest('[data-tab],[data-go],[data-k],[data-open],[data-play],[data-hide],[data-p],[data-th],[data-dev],[data-up],[data-dn],[data-act],[data-order],[data-press],[data-st],[data-col]');
+    if (!b) return;
+    if (b.tagName === 'A' || b.type === 'button' || b.tagName === 'BUTTON') { if (!(b.type === 'submit')) e.preventDefault(); }
+    var d = b.dataset;
+    if (d.tab) { tab = d.tab; if (tab === 'team' && !chat.length) history().then(render); render(); try { root.scrollTo(0, 0); } catch (x) {} return; }
+    if (d.go) { goAway(d.go); return; }
+    if (d.k) { pick(d.k); return; }
+    if (d.open) { pick(d.open, d.piece || ''); return; }
+    if (d.play != null) { var p = PLAYS[+d.play]; pick(PLAY_AGENT[+d.play], piece, p.move); return; }
+    if (d.hide != null) { var hid = ls('hidden') || []; hid.push(PLAYS[+d.hide].n); ls('hidden', hid); render(); return; }
+    if (d.p) { pTab = d.p; rPulse(); return; }
+    if (d.th != null) { var keep = { name: S.name, tagline: S.tagline, mto: S.mto, press: S.press }; S = Object.assign(fromTheme(+d.th), keep); rStore(); return; }
+    if (d.dev) { phone = d.dev === 'p'; rStore(); return; }
+    if (d.up != null || d.dn != null) { var i = +(d.up != null ? d.up : d.dn), j = i + (d.up != null ? -1 : 1); if (j >= 0 && j < S.b.length) { var x = S.b[i]; S.b[i] = S.b[j]; S.b[j] = x; rEd(); rFrame(); } return; }
+    if (studioClick(d)) return;
+    if (d.order) { orderForm(d.order); return; }
+    if (d.press) { pressForm(d.press); return; }
+    switch (d.act) {
+        case 'mode': ls('theme', isDark() ? 'light' : 'dark'); paintMode(); break;
+        case 'send': send(); break;
+        case 'pass': pass(); break;
+        case 'unhide': ls('hidden', []); rPulse(); break;
+        case 'save': saveTheme(null); break;
+        case 'pub': saveTheme(!(D.theme && D.theme.published)); break;
+        case 'reset': S = fromTheme(ti); rEd(); rFrame(); break;
+        case 'newOrder': orderForm(null); break;
+        case 'newPress': pressForm(null, d.kind); break;
+        case 'close': closeModal(); break;
+        case 'delOrder': delRow('order'); break;
+        case 'delPress': delRow('press'); break;
+    }
+}
+function onInput(e) {
+    var t = e.target;
+    if (studioInput(t)) return;
+    if (t.id === 'eName') { S.name = t.value; rFrame(); }
+    else if (t.id === 'eTag') { S.tagline = t.value; rFrame(); }
+    else if (t.id === 'ePress') { S.press = t.value.split(',').map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 8); rFrame(); }
+    else if (t.dataset && t.dataset.c != null) { S.c[+t.dataset.c] = t.value; rFrame(); }
+    else if (t.id === 'fhAsk') { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight) + 'px'; }
+}
+function onChange(e) {
+    var t = e.target;
+    if (t.id === 'eFont') { S.f = t.value; rFrame(); }
+    else if (t.id === 'eHero') { S.h = t.value; rFrame(); }
+    else if (t.id === 'eR') { S.r = Number(t.value) || 0; rFrame(); }
+    else if (t.id === 'eMto') { S.mto = t.checked; rFrame(); }
+    else if (t.dataset && t.dataset.on != null) { S.b[+t.dataset.on].on = t.checked; rEd(); rFrame(); }
+    else if (t.dataset && t.dataset.pk) { studioInput(t); }
+    else if (t.id === 'stSheet') { sheetId = t.value; rStudio(); }
+    else if (t.id === 'fhPiece') { var v = t.value.trim(); if (v !== piece) { piece = v; ls('piece', v); history().then(rTeam); } }
+}
+document.addEventListener('submit', function (e) { if (root && e.target.closest && e.target.closest('#' + ID)) { e.preventDefault(); saveForm(e.target); } }, true);
+
+window.AIADHouse = { sync: sync, open: function (t) { if (t) tab = t; away = false; sync(); render(); }, refresh: function () { D.loaded = false; return refresh(); }, state: function () { return { tab: tab, away: away, D: D, S: S }; } };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watch(); sync(); }); else { watch(); sync(); }
+})();
+</script>
 </body>
 
 
