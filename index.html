@@ -32630,7 +32630,13 @@ function toggleAgeRange(btn) {
             // Prefer the SDK so the access token auto-refreshes; raw fetch replays dead tokens -> 401/400.
             try {
                 if (window.db) {
-                    const { data, error } = await window.db.rpc(fn, args || {});
+                    let { data, error } = await window.db.rpc(fn, args || {});
+                    // A phone waking up can fire this before the sign-in refreshes: an expired
+                    // token or a dropped connection. Refresh once and try again before giving up.
+                    if (error && (error.code === 'PGRST303' || /Failed to fetch|JWT expired/i.test(error.message || ''))) {
+                        try { await window.db.auth.refreshSession(); } catch (_) {}
+                        ({ data, error } = await window.db.rpc(fn, args || {}));
+                    }
                     if (error) { try { window.reportError && window.reportError('rpc_failed:' + fn, error.message + ' | ' + (error.code || ''), { fn: fn }); } catch (_) {} return null; }
                     return data;
                 }
@@ -35104,7 +35110,11 @@ Be direct and concrete with real industry insight — never generic filler. When
             if (!force && _wsCache && (Date.now() - _wsCacheAt) < 30000) return _wsCache;
             let rows = null;
             try {
-                const { data, error } = await db.rpc('my_workspaces', {});
+                let { data, error } = await db.rpc('my_workspaces', {});
+                if (error && (error.code === 'PGRST303' || /Failed to fetch|JWT expired/i.test(error.message || ''))) {
+                    try { await db.auth.refreshSession(); } catch (_) {}
+                    ({ data, error } = await db.rpc('my_workspaces', {}));
+                }
                 if (error) { window.reportDbError && window.reportDbError('my_workspaces', 'rpc', error, { where: 'wsList' }); return _wsCache || []; }
                 rows = data;
             } catch (e) { return _wsCache || []; }
