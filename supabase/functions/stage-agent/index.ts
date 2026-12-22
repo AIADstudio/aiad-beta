@@ -10,21 +10,15 @@
 // not reachable until its slug is in it AND this function is redeployed, so adding
 // a stage is always a two-part change: the row, then this deploy.
 // Required env: ANTHROPIC_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
-// Optional env: ANTHROPIC_MODEL
+// The model comes from public.agent_model (see ../_shared/agent-model.ts).
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { agentModel } from "../_shared/agent-model.ts";
 
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 const SUPABASE_URL  = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY   = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-// claude-sonnet-4-5 was retired on 2026-11-30 and started returning 404
-// not_found_error, which this function turns into a 400 — every Stage Agent
-// question failed from that date. Read from a secret so the next retirement is a
-// dashboard change rather than a redeploy of this file; the default is the model
-// actually in use, so an unset secret still works.
-const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-sonnet-5-5";
 
 const CORS = {
     "Access-Control-Allow-Origin":  "*",
@@ -127,8 +121,8 @@ function sanitizeAnswer(s){
     .trim();
 }
 
-// Answer length is unchanged; only the delivery streams (Dec 12 2026).
-function maxTokens(_stage: string) { return 2000; }
+// Thinking counts against max_tokens on Opus 5.5 and later, so the room was raised (Dec 15 2026).
+function maxTokens(_stage: string) { return 8000; }
 
 async function callClaude(system: string, message: string, context: string, stage = "") {
     const user = context ? `[Context]\n${context}\n\n[Question]\n${message}` : message;
@@ -140,7 +134,7 @@ async function callClaude(system: string, message: string, context: string, stag
             "content-type":      "application/json",
         },
         body: JSON.stringify({
-            model:       MODEL,
+            model:       await agentModel(),
             max_tokens:  maxTokens(stage),
             system,
             messages:    [{ role: "user", content: user }],
@@ -172,7 +166,7 @@ async function streamClaude(system: string, message: string, context: string, st
             "content-type":      "application/json",
         },
         body: JSON.stringify({
-            model:      MODEL,
+            model:      await agentModel(),
             max_tokens: maxTokens(stage),
             stream:     true,
             system,

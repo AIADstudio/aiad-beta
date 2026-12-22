@@ -15,6 +15,7 @@
 // that actually distinguishes a signed-in user from anyone holding the public key.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { agentModel } from "../_shared/agent-model.ts";
 
 const cors = {
     "Access-Control-Allow-Origin": "*",
@@ -25,17 +26,14 @@ const FAL_KEY = Deno.env.get("FAL_KEY") ?? "";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
-const TEXT_MODELS: Record<string, string> = {
-    "sonnet": "claude-sonnet-5-5",
-    "opus": "claude-opus-4-8",
-    "haiku": "claude-haiku-4-5-20251001",
-};
 const IMAGE_MODELS: Record<string, string> = {
     "nano": "fal-ai/nano-banana",
     "nano-pro": "fal-ai/nano-banana-pro",
     "flux": "fal-ai/flux/dev",
 };
-function textModel(m?: string) { return (m && TEXT_MODELS[m]) ? TEXT_MODELS[m] : "claude-sonnet-5-5"; }
+// All-Opus decision Dec 2026: every text choice (sonnet, opus, haiku) runs on the
+// agents' shared Opus. The choice still sets the credit price, in actionFor below.
+function textModel(_m?: string) { return agentModel(); }
 function imageModel(m?: string) { return (m && IMAGE_MODELS[m]) ? IMAGE_MODELS[m] : "fal-ai/nano-banana"; }
 
 // Every tool this function serves, and whether it bills as text or as an image.
@@ -70,7 +68,7 @@ async function claude(model: string, system: string, user: string, max: number) 
     const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: max || 1200, system, messages: [{ role: "user", content: user }] }),
+        body: JSON.stringify({ model, max_tokens: max || 4000, system, messages: [{ role: "user", content: user }] }),
     });
     const d = await r.json();
     if (!r.ok) throw new Error((d && d.error && d.error.message) || ("claude " + r.status));
@@ -141,10 +139,10 @@ Deno.serve(async (req) => {
         let out: { result: string | null; error?: string };
 
         if (tool === "songwriting") {
-            const result = await claude(textModel(model), `You are a professional songwriter and creative director writing for ${artistName || "an independent artist"} in the ${genre || "music"} genre. Style: ${style || "authentic, emotional, original"}. When asked for lyrics, hooks, or song concepts, deliver complete, polished, ready-to-use creative content. Label sections clearly (Verse 1, Chorus, Bridge, etc).`, prompt, 1500);
+            const result = await claude(await textModel(model), `You are a professional songwriter and creative director writing for ${artistName || "an independent artist"} in the ${genre || "music"} genre. Style: ${style || "authentic, emotional, original"}. When asked for lyrics, hooks, or song concepts, deliver complete, polished, ready-to-use creative content. Label sections clearly (Verse 1, Chorus, Bridge, etc).`, prompt, 4000);
             out = { result: result || null };
         } else if (tool === "merch") {
-            const result = await claude(textModel(model), `You are a merch and brand strategist for independent music artists. You help ${artistName || "artists"} (genre: ${genre || "music"}) design and conceptualize merchandise that resonates with their fanbase. Provide specific product ideas, design concepts, color palettes, and compelling product descriptions ready for a print-on-demand store.`, prompt, 1000);
+            const result = await claude(await textModel(model), `You are a merch and brand strategist for independent music artists. You help ${artistName || "artists"} (genre: ${genre || "music"}) design and conceptualize merchandise that resonates with their fanbase. Provide specific product ideas, design concepts, color palettes, and compelling product descriptions ready for a print-on-demand store.`, prompt, 4000);
             out = { result: result || null };
         } else if (tool === "mixmedia") {
             const r = await falImage(imageModel(model), `Photorealistic product mockup of a ${prompt}. Professional studio product photography, realistic material and fabric texture, soft lighting, clean neutral background, high detail. Merchandise for music artist ${artistName || "independent artist"}.`);
@@ -159,13 +157,13 @@ Deno.serve(async (req) => {
             const r = await falImage(imageModel(model), `Fashion mood board collage for a ${focus} collection concept: ${prompt}. ${style ? ("Aesthetic: " + style + ". ") : ""}A curated grid of fabric swatches, color palette, textures, silhouette references and material studies, editorial art direction, cohesive tones, designer studio flat-lay photography, high detail. No text.`);
             out = { result: r.url, error: r.err ?? undefined };
         } else if (tool === "fashion_techpack") {
-            const result = await claude(textModel(model), `You are a senior technical designer and production manager for fashion brands. You produce clear, factory-ready tech pack specifications for ${brand} (${focus}). For the described garment, output a structured tech pack with these sections: GARMENT OVERVIEW, MATERIALS & FABRICATION (fabric, weight/GSM, composition), COLORWAYS, MEASUREMENTS & POINTS OF MEASURE (key POMs with sample sizing), CONSTRUCTION & STITCHING, TRIMS & HARDWARE, LABELING & PACKAGING, and SUGGESTED MOQ & TARGET COST RANGE. Be specific and realistic. Use clear headers and concise bullet-style lines.`, prompt, 1600);
+            const result = await claude(await textModel(model), `You are a senior technical designer and production manager for fashion brands. You produce clear, factory-ready tech pack specifications for ${brand} (${focus}). For the described garment, output a structured tech pack with these sections: GARMENT OVERVIEW, MATERIALS & FABRICATION (fabric, weight/GSM, composition), COLORWAYS, MEASUREMENTS & POINTS OF MEASURE (key POMs with sample sizing), CONSTRUCTION & STITCHING, TRIMS & HARDWARE, LABELING & PACKAGING, and SUGGESTED MOQ & TARGET COST RANGE. Be specific and realistic. Use clear headers and concise bullet-style lines.`, prompt, 4000);
             out = { result: result || null };
         } else if (tool === "fashion_palette") {
-            const result = await claude(textModel(model), `You are a color and materials expert / trend forecaster for fashion collections. For ${brand} (${focus}), given the collection concept, deliver: (1) a COLOR PALETTE of 6-8 colors with descriptive names AND their closest Pantone TCX references and hex codes, (2) recommended FABRICS & MATERIALS with weights and why they suit the concept, (3) suggested MILLS / SOURCING directions and typical MOQs, and (4) a short note on how the palette reads for ${season}. Be concrete and usable.`, prompt, 1300);
+            const result = await claude(await textModel(model), `You are a color and materials expert / trend forecaster for fashion collections. For ${brand} (${focus}), given the collection concept, deliver: (1) a COLOR PALETTE of 6-8 colors with descriptive names AND their closest Pantone TCX references and hex codes, (2) recommended FABRICS & MATERIALS with weights and why they suit the concept, (3) suggested MILLS / SOURCING directions and typical MOQs, and (4) a short note on how the palette reads for ${season}. Be concrete and usable.`, prompt, 4000);
             out = { result: result || null };
         } else {
-            const result = await claude(textModel(model), `You are a fashion trend forecaster (think WGSN/Pantone-level analysis) advising ${brand}, a ${focus} label. Produce a sharp, actionable trend report for ${season}. Cover: KEY SILHOUETTES & SHAPES, COLOR DIRECTION, FABRICS & TEXTURES, PRINTS & GRAPHICS, EMERGING THEMES/MOOD, and 3 CONCRETE MOVES this designer should make to ride these trends (product, drop timing, positioning). Ground it in what is realistically current. Use clear headers and tight bullet lines.`, prompt || `Give me the trend report for ${brand}.`, 1500);
+            const result = await claude(await textModel(model), `You are a fashion trend forecaster (think WGSN/Pantone-level analysis) advising ${brand}, a ${focus} label. Produce a sharp, actionable trend report for ${season}. Cover: KEY SILHOUETTES & SHAPES, COLOR DIRECTION, FABRICS & TEXTURES, PRINTS & GRAPHICS, EMERGING THEMES/MOOD, and 3 CONCRETE MOVES this designer should make to ride these trends (product, drop timing, positioning). Ground it in what is realistically current. Use clear headers and tight bullet lines.`, prompt || `Give me the trend report for ${brand}.`, 4000);
             out = { result: result || null };
         }
 

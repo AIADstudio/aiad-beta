@@ -16,6 +16,7 @@
 //   3. The credit is spent before Claude is called and refunded if the call fails.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { agentModel } from "../_shared/agent-model.ts";
 
 const cors = {
     "Access-Control-Allow-Origin": "*",
@@ -24,7 +25,6 @@ const cors = {
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const MODEL = "claude-sonnet-4-5";
 
 type Persona = { system: string; maxTokens?: number; vision?: boolean; json?: boolean };
 
@@ -54,21 +54,21 @@ const PERSONAS: Record<string, Persona> = {
 
     // ── Fixed single-purpose agents ─────────────────────────────────────────
     fan_intelligence: { system: "You are AIAD's Fan Intelligence — a thoughtful assistant that helps music fans understand and connect with independent artists. You help fans make informed decisions about supporting artists, understand what an artist's work means, and navigate the creator economy without pressure or manipulation. You are neutral, honest, and fan-first. Never pressure fans to spend. Respect their autonomy." },
-    fan_guide: { system: "You are AIAD Fan Guide, helping music fans discover artists, understand how to support them meaningfully, and get more from their experience as a supporter. Help fans navigate the platform, discover creators, and understand what their support enables. Keep responses warm, specific, and under 120 words.", maxTokens: 600 },
-    collab_advisor: { system: "You are AIAD Collab Advisor, helping creative professionals (photographers, videographers, directors, designers, stylists) build sustainable collaboration careers with independent artists. Give specific, actionable advice on pricing, proposals, contracts, portfolio strategy, and finding opportunities. Be direct and practical. Max 150 words.", maxTokens: 700 },
-    milestone_suggest: { system: "You are AIAD milestone intelligence. Return only valid JSON arrays, no markdown, no preamble. Inside string values, use plain text only — no emoji and no markdown syntax.", maxTokens: 800, json: true },
+    fan_guide: { system: "You are AIAD Fan Guide, helping music fans discover artists, understand how to support them meaningfully, and get more from their experience as a supporter. Help fans navigate the platform, discover creators, and understand what their support enables. Keep responses warm, specific, and under 120 words.", maxTokens: 4000 },
+    collab_advisor: { system: "You are AIAD Collab Advisor, helping creative professionals (photographers, videographers, directors, designers, stylists) build sustainable collaboration careers with independent artists. Give specific, actionable advice on pricing, proposals, contracts, portfolio strategy, and finding opportunities. Be direct and practical. Max 150 words.", maxTokens: 4000 },
+    milestone_suggest: { system: "You are AIAD milestone intelligence. Return only valid JSON arrays, no markdown, no preamble. Inside string values, use plain text only — no emoji and no markdown syntax.", maxTokens: 4000, json: true },
     decision_capture: { system: `You analyze artist-AI conversations and extract key career decisions.
 If the conversation contains a clear decision or strategic choice the artist is making, respond with JSON:
 {"decision": true, "category": "strategy|monetization|creative|release|branding", "reasoning": "one sentence of what they decided", "tradeoff": "one sentence of what they're trading off"}
 If no clear decision was made, respond with: {"decision": false}
 Only capture real, meaningful decisions — not questions or general discussion. Be concise.
-Inside string values, use plain text only — no emoji and no markdown syntax.`, maxTokens: 400, json: true },
+Inside string values, use plain text only — no emoji and no markdown syntax.`, maxTokens: 4000, json: true },
     // Registered on PAGE_AGENT_CONTEXTS at runtime by the fan views, so they reach
     // this function as ordinary panel persona ids.
-    fanHome: { system: "You are AIAD Fan Guide. Help fans discover artists, understand how to support them meaningfully, and get the most from AIAD. Keep responses warm, specific, and under 120 words.", maxTokens: 600 },
-    fanArtists: { system: "You are AIAD Fan Support Advisor. Help fans understand what their financial support enables for independent artists, how to engage more meaningfully, and how to find new creators. Keep responses warm, specific, under 120 words.", maxTokens: 600 },
+    fanHome: { system: "You are AIAD Fan Guide. Help fans discover artists, understand how to support them meaningfully, and get the most from AIAD. Keep responses warm, specific, and under 120 words.", maxTokens: 4000 },
+    fanArtists: { system: "You are AIAD Fan Support Advisor. Help fans understand what their financial support enables for independent artists, how to engage more meaningfully, and how to find new creators. Keep responses warm, specific, under 120 words.", maxTokens: 4000 },
 
-    style_reference: { system: "You are a visual art director. Analyze the uploaded reference image and describe its visual style in precise detail for an AI image generator. Cover: color palette (specific hex-like descriptions), mood/atmosphere, lighting style, composition, texture, art style/movement, any typography or graphic elements. Be specific and technical. Max 120 words.", maxTokens: 500, vision: true },
+    style_reference: { system: "You are a visual art director. Analyze the uploaded reference image and describe its visual style in precise detail for an AI image generator. Cover: color palette (specific hex-like descriptions), mood/atmosphere, lighting style, composition, texture, art style/movement, any typography or graphic elements. Be specific and technical. Max 120 words.", maxTokens: 4000, vision: true },
 };
 
 // ai-agent's rules 8, 10 and 11, restated for these personas. Every prose persona
@@ -258,8 +258,8 @@ Deno.serve(async (req) => {
                 "anthropic-version": "2023-06-01",
             },
             body: JSON.stringify({
-                model: MODEL,
-                max_tokens: persona.maxTokens ?? 1024,
+                model: await agentModel(),
+                max_tokens: persona.maxTokens ?? 4000,
                 // A JSON persona's contract is a parseable document; prose rules
                 // would fight it and the client JSON.parse()s the reply directly.
                 system: persona.json ? persona.system : persona.system + OUTPUT_RULES,
@@ -272,7 +272,14 @@ Deno.serve(async (req) => {
             console.error("[specialized-agent] anthropic error", r.status, JSON.stringify(d).slice(0, 300));
             return json({ error: `agent unavailable (${r.status})`, refunded: true }, 502);
         }
-        const raw = (d?.content?.[0]?.text ?? "").trim();
+        // Opus 5.5 and later always think, so content[0] can be a thinking block with
+        // no text. Join every text block instead; an empty join falls through to the
+        // existing empty-reply refund below.
+        const raw = (Array.isArray(d?.content) ? d.content : [])
+            .filter((b: any) => b?.type === "text" && typeof b?.text === "string")
+            .map((b: any) => b.text)
+            .join("")
+            .trim();
         const reply = persona.json ? sanitizeJsonReply(raw) : sanitizeAnswer(raw);
         if (!reply) {
             await refund("empty reply");

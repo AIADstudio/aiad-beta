@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { agentModel, DEFAULT_MODEL } from "../_shared/agent-model.ts";
 
 const cors = { 'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type' };
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
@@ -11,11 +12,10 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? SERVICE_KEY;
 
 // Opus, to match the answer quality of the seeded demo rows (which all record
 // claude-opus-4-6). max_tokens was 1000, which truncated real strategy answers
-// mid-thought; 4000 lets a full rollout plan land.
-// Set by the ANTHROPIC_MODEL secret (shared with stage-agent and specialized-agent),
-// so one secret switches every agent together. Falls back to the earlier model.
-const MODEL = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-opus-4-6';
-const MAX_TOKENS = 4000;
+// mid-thought; 4000 let a full rollout plan land, and it is now 8000 because
+// thinking counts against max_tokens on Opus 5.5 and later (Dec 15 2026).
+// The model itself is read per request from public.agent_model.
+const MAX_TOKENS = 8000;
 
 // The credit the client spends before calling us, so a failure can hand it back.
 const CREDIT_ACTION = 'agent_chat';
@@ -202,6 +202,8 @@ Deno.serve(async (req)=>{
   let conversationId = null;
   let convoTitle = null;
   let firstInThread = true;
+  // Set once per request below, so the stored row names the model that answered.
+  let MODEL = DEFAULT_MODEL;
 
   // Write the failure down and hand the credit back. Returning a soft empty
   // state here is what made these disappear: the artist was charged, saw
@@ -237,6 +239,7 @@ Deno.serve(async (req)=>{
       return new Response(JSON.stringify({error:'Sign in to use the agent.'}),
         {status:401,headers:{...cors,'Content-Type':'application/json'}});
     }
+    MODEL = await agentModel();
 
     const body = await req.json();
     const { message, conversationHistory, artistName, genre, location, level, systemContext } = body;
@@ -377,16 +380,21 @@ Deno.serve(async (req)=>{
     if(!wantStream){
       const data = await r.json();
 
+      // Join every text block. On Opus 5.5 and later the first block can be a
+      // thinking block, so content[0] alone is not the answer.
+      const blocks = (data && Array.isArray(data.content)) ? data.content : [];
+      const joined = blocks.filter((b)=>b && b.type === 'text' && typeof b.text === 'string').map((b)=>b.text).join('');
+
       // An HTTP error, a refusal, or a shape we don't recognise are all failures —
       // none of them may be written down as if they were an answer.
-      if(!r.ok || data.error || !(data.content && data.content[0] && data.content[0].text)){
+      if(!r.ok || data.error || !joined.trim()){
         const detail = (data && data.error && data.error.message) ? data.error.message
                      : ('anthropic http ' + r.status);
         throw new Error(detail);
       }
       // Strip before it is saved as well as before it is returned, so history and
       // the live answer are the same text.
-      const answer = sanitizeAnswer(data.content[0].text);
+      const answer = sanitizeAnswer(joined);
       const storeErr = await recordAnswer(answer);
       return new Response(JSON.stringify({answer, question_id: questionId, conversation_id: conversationId, model: MODEL,
         ...(storeErr ? { storage_error: storeErr } : {})}),{headers:{...cors,'Content-Type':'application/json'}});
