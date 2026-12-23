@@ -223,7 +223,20 @@ serve(async (req) => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
 
     try {
-        const { stage, message, user_id, context, stream } = await req.json();
+        // The artist whose numbers go into the answer is the one signed in, never an id
+        // from the body. verify_jwt is not that check: the public anon key passes it.
+        const deny = (status: number, error: string) => new Response(JSON.stringify({ error }), {
+            status, headers: { ...CORS, "Content-Type": "application/json" },
+        });
+        const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+        const { data: auth, error: authErr } = token
+            ? await createClient(SUPABASE_URL, SERVICE_KEY).auth.getUser(token)
+            : { data: null, error: null };
+        const user_id = authErr ? null : auth?.user?.id;
+        if (!user_id) return deny(401, "Sign in to use AIAD agents.");
+
+        const { stage, message, user_id: claimed, context, stream } = await req.json();
+        if (claimed && claimed !== user_id) return deny(403, "forbidden");
         if (!STAGE_SLUGS.includes(stage)) throw new Error(`Unknown stage: ${stage}. Valid: ${STAGE_SLUGS.join(", ")}`);
         if (!message) throw new Error("message required");
         const skill = (await loadSkills())[stage];

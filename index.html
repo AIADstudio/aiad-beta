@@ -21845,13 +21845,11 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             styleInput.value = musicSelectedTags.join(', ');
         }
 
-        function proxyAudioUrl(url) {
-            return `https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production?proxy=${encodeURIComponent(url)}`;
-        }
-
         async function fetchProxiedAudio(url) {
+            const token = await window.aiadAccessToken();
+            if (!token) throw new Error('Sign in to load this audio');
             const res = await fetch(`https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production?proxy=${encodeURIComponent(url)}`, {
-                headers: { 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+                headers: { 'Authorization': `Bearer ${token}` }
             });
             // The proxy answers 502 + a JSON error body when the upstream link is dead
             // (transient CDN URLs expire). Without these guards we wrap that error body
@@ -22446,7 +22444,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             if (!uid) return;
             if (!tempUrl || !AppState.currentUser) return tempUrl;
             try {
-                const res = await fetch('https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production?proxy=' + encodeURIComponent(tempUrl), { headers: { 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` } });
+                const res = await fetch('https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production?proxy=' + encodeURIComponent(tempUrl), { headers: { 'Authorization': `Bearer ${await window.aiadAccessToken()}` } });
                 if (!res.ok) return tempUrl;
                 const blob = await res.blob();
                 if (!blob || blob.size < 1000) return tempUrl;
@@ -22478,6 +22476,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         async function handleMusicGenerate() {
             const prompt = document.getElementById('musicPrompt').value.trim();
             if (!prompt) { showToast('Describe your track first'); return; }
+            // music-production only answers a signed-in user, so check before any credit is spent.
+            if (!await window.aiadAccessToken()) { showToast('Sign in to make music'); return; }
 
             if (!await checkAndConsumeAICredits('musicProduction')) {
                 showAICreditUpsell();
@@ -22522,7 +22522,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             try {
                 const res = await fetch('https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${await window.aiadAccessToken()}` },
                     body: JSON.stringify({ prompt, style, title, instrumental: musicIsInstrumental, lyrics, referenceUrl, model: (document.getElementById('musicModelSelect') || {}).value || 'minimax' })
                 });
                 const data = await res.json();
@@ -22558,7 +22558,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 try {
                     const res = await fetch('https://uapiytquwuhtewqieegx.supabase.co/functions/v1/music-production', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${await window.aiadAccessToken()}` },
                         body: JSON.stringify({ workId, statusUrl: window._falStatusUrl, responseUrl: window._falResponseUrl })
                     });
                     const data = await res.json();

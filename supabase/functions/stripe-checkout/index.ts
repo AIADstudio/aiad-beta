@@ -165,12 +165,24 @@ async function ensureArtistYearlyPrice(plan: string): Promise<string> {
 serve(async (req) => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
     try {
-        const { plan, user_id, email, interval } = await req.json();
+        const supa = createClient(SUPABASE_URL, SERVICE_KEY);
+
+        // Who is paying comes from the sign-in token, never from the body. verify_jwt
+        // is not that check: the public anon key is a valid JWT too.
+        const deny = (status: number, error: string) => new Response(JSON.stringify({ error }), {
+            status, headers: { ...CORS, "Content-Type": "application/json" },
+        });
+        const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+        const { data: auth, error: authErr } = token ? await supa.auth.getUser(token) : { data: null, error: null };
+        const user = authErr ? null : auth?.user;
+        if (!user?.id) return deny(401, "Sign in to check out");
+        const user_id = user.id;
+        const email = user.email;
+
+        const { plan, user_id: claimed, interval } = await req.json();
+        if (claimed && claimed !== user_id) return deny(403, "forbidden");
         const cfg = PLANS[plan];
         if (!cfg) throw new Error(`Unknown plan: ${plan}`);
-        if (!user_id) throw new Error("user_id required");
-
-        const supa = createClient(SUPABASE_URL, SERVICE_KEY);
 
         // Reuse existing Stripe customer if we have one.
         const { data: existing } = await supa
