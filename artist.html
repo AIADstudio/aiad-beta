@@ -53,13 +53,20 @@
         padding:8px 16px;border-radius:999px}
       .section-title{margin:32px 0 16px;font-size:12px;font-weight:600;letter-spacing:.08em;
         text-transform:uppercase;color:var(--text-muted)}
-      .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-      .stat{background:var(--bg-card,rgba(255,255,255,0.03));border:1px solid var(--border-default);
-        border-radius:12px;padding:14px 16px;min-width:0}
-      .stat-value{font-size:20px;font-weight:700;color:var(--text-primary);line-height:1.2}
-      .stat-label{margin-top:2px;font-size:12px;color:var(--text-muted)}
-      /* The first stat is the headline figure, so give it room to breathe. */
-      .stat:first-child .stat-value{font-size:26px}
+      /* Public stats: big numbers over hairlines, the same reading as the app's My Stats. */
+      .stats-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 4px}
+      .stats-head .section-title{margin:0}
+      .stats-src{font-size:12px;color:var(--text-muted)}
+      .stats{display:flex;flex-wrap:wrap;column-gap:28px}
+      .stat{flex:1 1 120px;min-width:0;border-top:1px solid rgba(255,255,255,0.1);padding:16px 0 14px}
+      .stat-value{font-size:28px;font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1;
+        font-variant-numeric:tabular-nums}
+      .stat-label{margin-top:8px;font-size:13px;color:var(--text-secondary)}
+      /* The first stat is the headline figure: its own full-width line. */
+      .stat.lead{flex-basis:100%;border-top:0;padding:10px 0 18px}
+      .stat.lead .stat-value{display:inline-block;font-size:clamp(46px,12vw,68px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;
+        background:linear-gradient(90deg,#ff00ff,#7b2ff7 45%,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+      @media(max-width:520px){.stat:not(.lead){flex:1 1 calc(50% - 14px)}}
       /* Storefront */
       .store-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;
         background:linear-gradient(135deg,rgba(0,180,216,0.12),rgba(217,70,239,0.09));
@@ -253,6 +260,9 @@
       const checkSvg = () => document.getElementById('checkTpl').innerHTML;
 
       let POSTS = [];
+      // Usernames whose stats are switched on for their public page. Everyone else stays
+      // off until they ask for it.
+      const PUBLIC_STATS_FOR = ['gzymullah'];
       let ARTIST_NAME = '';
       let ARTIST_ID = '', FOLLOWER_COUNT = 0;
       function tile(post, idx) {
@@ -342,12 +352,14 @@
           ['youtube_subscribers', 'YouTube subscribers'],
           ['instagram_followers', 'Instagram followers'],
           ['tiktok_followers',    'TikTok followers'],
-        ].filter(([k]) => typeof stats[k] === 'number');
-        const statsHtml = statFields.length
-          ? `<div class="section-title">Stats</div>
+        ].filter(([k]) => typeof stats[k] === 'number' && stats[k] > 0);
+        // Opt-in: see PUBLIC_STATS_FOR.
+        const showStats = PUBLIC_STATS_FOR.includes(String(p.username || '').toLowerCase());
+        const statsHtml = (showStats && statFields.length)
+          ? `<div class="stats-head"><div class="section-title">Stats</div><span class="stats-src">Shared by the artist</span></div>
              <div class="stats">
-               ${statFields.map(([k, label]) => `
-                 <div class="stat">
+               ${statFields.map(([k, label], i) => `
+                 <div class="stat${i === 0 ? ' lead' : ''}">
                    <div class="stat-value">${esc(Number(stats[k]).toLocaleString())}</div>
                    <div class="stat-label">${esc(label)}</div>
                  </div>`).join('')}
@@ -382,6 +394,7 @@
             </div>
             <span id="followerCount" hidden></span>
           </div>
+          ${statsHtml}
           <div id="music"></div>
           <div id="storefront"></div>
           <div class="section-title">Posts</div>
