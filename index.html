@@ -4595,6 +4595,9 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                             #anPfSheet .an-lab{display:block;font-size:0.72rem;color:var(--text-muted);margin:10px 0 4px;}
                             #anPfSheet .an-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:10px;}
                             #anPfSheet .an-status:empty{display:none;}
+                            #anPfSheet .an-song{border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:4px 12px 14px;margin-top:12px;}
+                            #anPfSheet .an-country{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:10px;margin-top:8px;}
+                            #anPfSheet .an-add{margin-top:12px;background:none;border:1px solid var(--border-default);color:var(--text-secondary);border-radius:999px;min-height:40px;padding:0 18px;font:600 0.82rem var(--font-body);cursor:pointer;}
                             #anPfSheet .an-status{margin-top:8px;font-size:0.74rem;line-height:1.45;color:var(--text-muted);}
                             #anPfSheet details.an-more{padding:16px 0 6px;}
                             #anPfSheet details.an-more>summary{cursor:pointer;list-style:none;font-size:0.88rem;font-weight:600;color:var(--text-secondary);}
@@ -4609,7 +4612,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                             <div class="an-sheet-head">
                                 <div>
                                     <h3 class="an-sheet-title" id="anPfSheetTitle">Your platforms</h3>
-                                    <p class="an-sheet-sub">Paste your links. Add a count where a platform doesn’t share one.</p>
+                                    <p class="an-sheet-sub">Paste your links. Add a count where a platform doesn’t share one. Your counts show on your public page.</p>
                                 </div>
                                 <button type="button" class="an-sheet-x" aria-label="Close" onclick="window.aiadClosePlatformSheet()">×</button>
                             </div>
@@ -4645,6 +4648,10 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                                     <div class="an-status" id="myStatsStatus_tiktok"></div>
                                 </div>
 
+                                <!-- Per-song numbers and top countries (music only). Drawn and saved by the
+                                     self-reported stats module; shown on the public artist page. -->
+                                <div id="anMusicNums"></div>
+
                                 <!-- Streaming creators' own-number editor (empty for music). -->
                                 <div id="srEditor" style="margin-top:16px;"></div>
 
@@ -4679,6 +4686,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                             if (!s) return;
                             if (s.parentNode !== document.body) document.body.appendChild(s);
                             lastFocus = document.activeElement;
+                            if (window.aiadEnsureMusicNumbers) window.aiadEnsureMusicNumbers();
                             s.hidden = false;
                             s.setAttribute('aria-hidden', 'false');
                             document.documentElement.style.overflow = 'hidden';
@@ -31583,6 +31591,7 @@ function toggleAgeRange(btn) {
                 let ownErr = null;
                 if (!(window.aiadIsStreaming && window.aiadIsStreaming())) {
                     try { await window.aiadSaveSelfReportedStats('myStats'); } catch (e) { ownErr = e.message; }
+                    try { await window.aiadSaveMusicNumbers(); } catch (e) { ownErr = ownErr || e.message; }
                 }
                 const data = await callFetchStats('fetch', 'mystats');
                 if (!data) return;
@@ -32074,12 +32083,16 @@ function toggleAgeRange(btn) {
         const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        // Artists type "12,500" or "12 500". Strip separators, keep an integer,
-        // and treat anything empty or unparseable as "not provided" (null) so the
-        // RPC's null-stripping leaves any existing value alone.
+        // Artists type "12,500", "12 500", "12.500" or "12.5k". Strip separators, keep an
+        // integer, and treat anything empty or unparseable as "not provided" (null) so the
+        // RPC's null-stripping leaves any existing value alone. "10k" used to save as 10 and
+        // "998.000" as 998, which now matters more: these counts show on the public page.
         function toInt(raw) {
-            const cleaned = String(raw == null ? '' : raw).replace(/[,\s]/g, '');
+            let cleaned = String(raw == null ? '' : raw).replace(/[,\s]/g, '');
             if (!cleaned) return null;
+            if (/^\d{1,3}(\.\d{3})+$/.test(cleaned)) cleaned = cleaned.replace(/\./g, '');
+            const short = cleaned.match(/^(\d+(?:\.\d+)?)([km])\+?$/i);
+            if (short) return Math.round(parseFloat(short[1]) * (short[2].toLowerCase() === 'k' ? 1e3 : 1e6));
             const n = parseInt(cleaned, 10);
             return Number.isFinite(n) && n >= 0 ? n : null;
         }
@@ -32246,15 +32259,102 @@ function toggleAgeRange(btn) {
         }
         window.aiadSaveSelfReportedStats = saveStats;
 
+        // ── Per-song numbers and top countries (music) ────────────────────────
+        // One list, saved whole through record_music_numbers, so clearing a box clears it
+        // on the public page too. Nothing is drawn until the saved list has been read, and
+        // nothing is sent unless the artist changed something, so a failed read can never
+        // blank what is saved.
+        const SONG_NUMS = [
+            ['spotify_streams', 'Spotify streams'], ['apple_plays', 'Apple Music plays'],
+            ['shazams', 'Shazams'], ['video_views', 'Video views'],
+        ];
+        const PERIODS = [['', 'Not stated'], ['7d', 'Last 7 days'], ['28d', 'Last 28 days'], ['12m', 'Last 12 months'], ['all', 'All time']];
+        const MAX_SONGS = 10, COUNTRY_ROWS = 5;
+        const music = { drawn: false, dirty: false, readOk: false, uid: null, drawnFor: null };
+
+        function songRowHtml(i, s) {
+            return `<div class="an-song" data-song>
+                <label style="display:block;"><span class="an-lab">Song ${i + 1}</span>
+                    <input class="an-in" data-k="title" maxlength="80" autocomplete="off" placeholder="Song title" value="${esc(s.title)}"></label>
+                <div class="an-pair">${SONG_NUMS.map(([k, label]) => `
+                    <label style="display:block;"><span class="an-lab">${label}</span>
+                        <input class="an-in" data-k="${k}" inputmode="numeric" autocomplete="off" placeholder="e.g. 12,500" value="${esc(s[k])}"></label>`).join('')}
+                </div></div>`;
+        }
+        function drawMusic(row) {
+            const host = document.getElementById('anMusicNums');
+            if (!host) return;
+            if (isStreaming()) { host.innerHTML = ''; music.drawn = false; return; }
+            if (!music.readOk) {
+                if (!music.drawn) host.innerHTML = '<p class="an-sheet-sub" style="padding:16px 0;">Your song numbers didn’t load. Close this and open it again.</p>';
+                return;
+            }
+            if (music.drawn && music.dirty && music.drawnFor === music.uid) return;   // never redraw over typing
+            const m = (row && row.self_reported && row.self_reported.music_numbers) || {};
+            const songs = Array.isArray(m.songs) ? m.songs : [];
+            const countries = Array.isArray(m.countries) ? m.countries : [];
+            const periodPick = (k, label) => `<label style="display:block;"><span class="an-lab">${label}</span>
+                <select class="an-in" data-period="${k}">${PERIODS.map(([v, t]) => `<option value="${v}"${(m[k] || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+            host.innerHTML = `<div class="an-pf">
+                    <span class="an-pf-name"><i style="background:#ff00ff;"></i>Your songs</span>
+                    <p class="an-sheet-sub" style="margin:0;">Total for each song. A blank box stays hidden on your public page.</p>
+                    <div id="anSongRows">${Array.from({ length: Math.max(3, songs.length) }, (_, i) => songRowHtml(i, songs[i] || {})).join('')}</div>
+                    <button type="button" class="an-add" id="anSongAdd">Add another song</button>
+                    <div class="an-pair">${periodPick('spotify_period', 'Dates for Spotify streams')}${periodPick('apple_period', 'Dates for Apple Music plays')}</div>
+                </div>
+                <div class="an-pf">
+                    <span class="an-pf-name"><i style="background:#00d4ff;"></i>Top countries</span>
+                    <p class="an-sheet-sub" style="margin:0;">Country and Spotify listeners.</p>
+                    ${Array.from({ length: Math.max(COUNTRY_ROWS, countries.length) }, (_, i) => { const c = countries[i] || {}; return `<div class="an-country" data-country>
+                        <input class="an-in" data-k="name" maxlength="60" autocomplete="off" aria-label="Country ${i + 1}" placeholder="Country ${i + 1}" value="${esc(c.name)}">
+                        <input class="an-in" data-k="listeners" inputmode="numeric" autocomplete="off" aria-label="Listeners in country ${i + 1}" placeholder="Listeners" value="${esc(c.listeners)}"></div>`; }).join('')}
+                </div>`;
+            music.drawn = true; music.dirty = false; music.drawnFor = music.uid;
+            const add = document.getElementById('anSongAdd');
+            const rows = document.getElementById('anSongRows');
+            const cap = () => { add.style.display = rows.children.length >= MAX_SONGS ? 'none' : ''; };
+            add.addEventListener('click', () => { rows.insertAdjacentHTML('beforeend', songRowHtml(rows.children.length, {})); cap(); rows.lastElementChild.querySelector('input').focus(); });
+            cap();
+            host.oninput = host.onchange = () => { music.dirty = true; };
+        }
+        window.aiadSaveMusicNumbers = async function () {
+            const host = document.getElementById('anMusicNums');
+            if (!host || !music.drawn || !music.dirty || isStreaming()) return null;
+            const val = (el, k) => { const i = el.querySelector(`[data-k="${k}"]`); return i ? i.value.trim() : ''; };
+            const songs = [...host.querySelectorAll('[data-song]')].map((el) => {
+                const s = { title: val(el, 'title') };
+                SONG_NUMS.forEach(([k]) => { s[k] = toInt(val(el, k)); });
+                return s;
+            });
+            const untitled = songs.findIndex((s) => !s.title && SONG_NUMS.some(([k]) => s[k] !== null));
+            if (untitled !== -1) throw new Error('Song ' + (untitled + 1) + ' needs a title.');
+            const countries = [...host.querySelectorAll('[data-country]')].map((el) => ({ name: val(el, 'name'), listeners: toInt(val(el, 'listeners')) }));
+            const numbers = { songs: songs.filter((s) => s.title), countries: countries.filter((c) => c.name && c.listeners !== null) };
+            host.querySelectorAll('[data-period]').forEach((el) => { if (el.value) numbers[el.dataset.period] = el.value; });
+            if (!window.db) throw new Error('Not signed in yet');
+            // Someone who switched accounts without a reload must not save one artist's
+            // numbers onto another's page.
+            const { data: { session } = {} } = await window.db.auth.getSession();
+            if (!session || session.user.id !== music.drawnFor) throw new Error('You switched accounts. Reload the page, then type them again.');
+            const { data, error } = await window.db.rpc('record_music_numbers', { p_numbers: numbers });
+            if (error) throw new Error(error.message || 'Could not save your song numbers');
+            music.dirty = false;
+            return data;
+        };
+        window.aiadEnsureMusicNumbers = function () { if (!music.drawn || !music.dirty) refresh(); };
+
         async function loadStats() {
+            music.readOk = false;
             if (!window.db) return null;
             const { data: { session } = {} } = await window.db.auth.getSession();
             if (!session) return null;
+            music.uid = session.user.id;
             const { data, error } = await window.db
                 .from('artist_stats')
                 .select('self_reported,spotify_id,youtube_handle,instagram_handle,tiktok_handle,spotify_stats,youtube_stats,last_fetched_at')
                 .eq('user_id', session.user.id)
                 .maybeSingle();
+            music.readOk = !error;
             return error ? null : data;
         }
 
@@ -32483,6 +32583,7 @@ function toggleAgeRange(btn) {
             const row = await loadStats();
             if (host) host.innerHTML = headlineHtml(row);
             renderEditor(row);
+            drawMusic(row);
         }
         window.aiadRefreshSelfReportedStats = refresh;
 

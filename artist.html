@@ -66,7 +66,22 @@
       .stat.lead{flex-basis:100%;border-top:0;padding:10px 0 18px}
       .stat.lead .stat-value{display:inline-block;font-size:clamp(46px,12vw,68px);font-weight:700;letter-spacing:-0.035em;line-height:1.02;
         background:linear-gradient(90deg,#ff00ff,#7b2ff7 45%,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .stat-note{margin-top:3px;font-size:12px;color:var(--text-muted)}
       @media(max-width:520px){.stat:not(.lead){flex:1 1 calc(50% - 14px)}}
+      /* Per-song numbers and top countries, under the totals. */
+      .stats-sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.1);
+        padding:16px 0 4px;font-size:13px;color:var(--text-secondary)}
+      .stats-sub span{font-size:12px;color:var(--text-muted)}
+      .song-nums{padding:10px 0}
+      .song-nums b{display:block;font-size:15px;font-weight:600;color:var(--text-primary);overflow-wrap:anywhere}
+      .song-nums p{margin-top:4px;font-size:13px;line-height:1.5;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+      .song-nums p i{font-style:normal;white-space:nowrap}
+      .song-nums p i:not(:last-child)::after{content:'\00b7';margin:0 7px;color:var(--text-muted)}
+      .country{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0 11px;font-size:14px}
+      .country span{min-width:0;overflow-wrap:anywhere}
+      .country b{font-weight:600;font-variant-numeric:tabular-nums}
+      .country::before,.country::after{content:'';position:absolute;left:0;bottom:2px;height:3px;border-radius:2px;width:100%;background:rgba(255,255,255,0.07)}
+      .country::after{width:var(--w);background:linear-gradient(90deg,#ff00ff,#00d4ff)}
       /* Storefront */
       .store-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;
         background:linear-gradient(135deg,rgba(0,180,216,0.12),rgba(217,70,239,0.09));
@@ -260,9 +275,39 @@
       const checkSvg = () => document.getElementById('checkTpl').innerHTML;
 
       let POSTS = [];
-      // Usernames whose stats are switched on for their public page. Everyone else stays
-      // off until they ask for it.
-      const PUBLIC_STATS_FOR = ['gzymullah'];
+      // Per-song numbers and top countries, as the artist typed them on Analytics
+      // (stats.music). One template for every artist: totals first, then each song, then
+      // countries. Anything blank is left out, and with nothing saved it all stays hidden.
+      const musicCount = (v) => (typeof v === 'number' && isFinite(v) && v > 0) ? Math.floor(v) : 0;
+      // Video counts come off YouTube already rounded ("47K"), so whole thousands stay short.
+      const videoCount = (n) => (n >= 1000 && n < 1e6 && n % 1000 === 0) ? (n / 1000) + 'K' : n.toLocaleString();
+      const MUSIC_PERIODS = { '7d': 'Last 7 days', '28d': 'Last 28 days', '12m': 'Last 12 months', 'all': 'All time' };
+      function musicNumbersHtml(m, lead) {
+        if (!m || typeof m !== 'object') return '';
+        const list = (v) => (Array.isArray(v) ? v : []).filter((x) => x && typeof x === 'object').slice(0, 10);
+        const KINDS = [
+          ['spotify_streams', 'Spotify streams', (n) => n.toLocaleString(), MUSIC_PERIODS[m.spotify_period]],
+          ['apple_plays',     'Apple Music plays', (n) => n.toLocaleString(), MUSIC_PERIODS[m.apple_period]],
+          ['shazams',         'Shazams', (n) => n.toLocaleString()],
+          ['video_views',     'Video views', videoCount],
+        ];
+        const songs = list(m.songs).filter((s) => String(s.title || '').trim() && KINDS.some(([k]) => musicCount(s[k])));
+        const totals = KINDS.map(([k, label, fmt, note]) => [songs.reduce((t, s) => t + musicCount(s[k]), 0), label, fmt, note]).filter(([n]) => n);
+        const countries = list(m.countries).map((c) => [String(c.name || '').trim(), musicCount(c.listeners)])
+          .filter(([name, n]) => name && n).sort((a, b) => b[1] - a[1]);
+        const top = countries.length ? countries[0][1] : 0;
+        return (totals.length ? `<div class="stats">${totals.map(([n, label, fmt, note], i) => `
+              <div class="stat${lead && i === 0 ? ' lead' : ''}">
+                <div class="stat-value">${esc(fmt(n))}</div>
+                <div class="stat-label">${esc(label)}</div>
+                ${note ? `<div class="stat-note">${esc(note)}</div>` : ''}
+              </div>`).join('')}</div>` : '')
+          + (songs.length ? `<div class="stats-sub">By song</div>${songs.map((s) => `
+              <div class="song-nums"><b>${esc(String(s.title).trim())}</b><p>${KINDS.filter(([k]) => musicCount(s[k]))
+                .map(([k, label, fmt]) => `<i>${esc(fmt(musicCount(s[k])))} ${esc(k === 'shazams' && musicCount(s[k]) === 1 ? 'Shazam' : k === 'video_views' ? 'video views' : label)}</i>`).join(' ')}</p></div>`).join('')}` : '')
+          + (countries.length ? `<div class="stats-sub">Top countries<span>Spotify listeners</span></div>${countries.map(([name, n]) => `
+              <div class="country" style="--w:${Math.max(1, Math.round(n / top * 100))}%"><span>${esc(name)}</span><b>${n.toLocaleString()}</b></div>`).join('')}` : '');
+      }
       let ARTIST_NAME = '';
       let ARTIST_ID = '', FOLLOWER_COUNT = 0;
       function tile(post, idx) {
@@ -353,17 +398,17 @@
           ['instagram_followers', 'Instagram followers'],
           ['tiktok_followers',    'TikTok followers'],
         ].filter(([k]) => typeof stats[k] === 'number' && stats[k] > 0);
-        // Opt-in: see PUBLIC_STATS_FOR.
-        const showStats = PUBLIC_STATS_FOR.includes(String(p.username || '').toLowerCase());
-        const statsHtml = (showStats && statFields.length)
+        const musicHtml = musicNumbersHtml(stats.music, !statFields.length);
+        const statsHtml = (statFields.length || musicHtml)
           ? `<div class="stats-head"><div class="section-title">Stats</div><span class="stats-src">Shared by the artist</span></div>
-             <div class="stats">
+             ${statFields.length ? `<div class="stats">
                ${statFields.map(([k, label], i) => `
                  <div class="stat${i === 0 ? ' lead' : ''}">
                    <div class="stat-value">${esc(Number(stats[k]).toLocaleString())}</div>
                    <div class="stat-label">${esc(label)}</div>
                  </div>`).join('')}
-             </div>`
+             </div>` : ''}
+             ${musicHtml}`
           : '';
 
         document.title = `${name} — AIAD`;
