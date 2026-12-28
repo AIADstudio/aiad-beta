@@ -1099,7 +1099,7 @@ html, body {
 }
 /* Right sidebar stays as-is */
 /* Studio views fit screen */
-#artistSongwritingView,#artistMixMediaView,#artistMerchView{max-width:100%;overflow-x:hidden;box-sizing:border-box;}
+#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView{max-width:100%;overflow-x:hidden;box-sizing:border-box;}
 .control-grid{grid-template-columns:repeat(2,1fr) !important;}
 @media(min-width:1100px){.control-grid{grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)) !important;}}
 /* Dark scrollbars */
@@ -4116,6 +4116,7 @@ html, body {
                         <div class="dash-nav-subitem" data-view="beatvault" onclick="showArtistView('beatvault');"><svg class="dash-nav-subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1.5"/></svg> Beat Vault</div>
                         <div class="dash-nav-subitem" data-view="songwriting" onclick="showArtistView('songwriting');"><svg class="dash-nav-subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg> Songwriting</div>
                         <div class="dash-nav-subitem" data-view="mixmedia" onclick="showArtistView('mixmedia');"><svg class="dash-nav-subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg> Mix-Media</div>
+                        <div class="dash-nav-subitem" data-view="videomaker" onclick="showArtistView('videomaker');"><svg class="dash-nav-subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Video Maker</div>
                         <div class="dash-nav-subitem" data-view="clips" onclick="window.location.href='/clips';"><svg class="dash-nav-subicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> Clip Studio</div>
                                             </div>
                 </nav>
@@ -5612,6 +5613,48 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 </div>
             </div>
                     </div>  <!-- /studio-layout -->
+                </div>
+
+                <div class="dash-view" id="artistVideoView">
+                    <div class="studio-page-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+                        <div>
+                        <h1 class="studio-page-title">Video Maker</h1>
+                        <p class="studio-page-subtitle">Turn an idea or a picture into a clip.</p>
+                        </div>
+                        <div class="studio-credits-badge" style="display:flex;align-items:center;gap:8px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <span class="studio-credits-text" style="color:var(--text-secondary);">— credits</span>
+                        </div>
+                    </div>
+                    <div class="vm-grid">
+                        <div class="vm-controls">
+                            <textarea id="vmPrompt" maxlength="1500" aria-label="Describe your clip" placeholder="Describe the clip: who or what is in it, what moves, the light, the mood…"></textarea>
+                            <input type="file" id="vmFile" accept="image/*" hidden>
+                            <button type="button" class="vm-pic" id="vmPic">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                <span id="vmPicText">Start from a picture (optional)</span>
+                            </button>
+                            <div class="vm-label" id="vmKindL">Quality</div>
+                            <div class="vm-tiles vm-two" id="vmKind" role="radiogroup" aria-labelledby="vmKindL"></div>
+                            <div class="vm-pair">
+                                <div><div class="vm-label" id="vmShapeL">Shape</div>
+                                <div class="vm-tiles vm-three" id="vmShape" role="radiogroup" aria-labelledby="vmShapeL"></div></div>
+                                <div><div class="vm-label" id="vmLenL">Length</div>
+                                <div class="vm-tiles vm-three" id="vmLen" role="radiogroup" aria-labelledby="vmLenL"></div></div>
+                            </div>
+                            <button type="button" class="pv3-go vm-go" id="vmGo"></button>
+                            <p class="vm-note" id="vmNote" role="status" aria-live="polite"></p>
+                        </div>
+                        <div class="vm-stage" id="vmStage">
+                            <div class="vm-frame" id="vmFrame"></div>
+                            <div class="vm-under" id="vmUnder"></div>
+                        </div>
+                    </div>
+                    <div class="vm-history">
+                        <div class="pv3-histhead"><span>Your clips</span></div>
+                        <div id="videoHistoryList" class="vm-list"></div>
+                        <div id="videoHistoryEmpty" class="vm-empty">Clips you make are saved here.</div>
+                    </div>
                 </div>
 
                 <div class="dash-view" id="artistStoreHubView" data-tabhost>
@@ -15725,7 +15768,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 try { window.aiadLoadAgentConvos && window.aiadLoadAgentConvos(); } catch (e) {}
             }, 0);
 
-            const allViews = ['artistCatalogView', 'artistPlanView', 'artistHomeView', 'artistPostsView', 'artistSupportersView', 'artistProjectsView', 'artistMoneyView', 'artistAnalyticsHubView', 'artistScheduleView', 'artistCollaboratorsView', 'artistMusicView', 'artistSongwritingView', 'artistMixMediaView', 'artistStoreHubView', 'artistMilestonesView', 'artistAgentsView', 'artistInboxView', 'artistSettingsView', 'episodesView', 'publishView', 'liveView', 'podcastStudioView', 'beatMarketView', 'beatVaultView'];
+            const allViews = ['artistCatalogView', 'artistPlanView', 'artistHomeView', 'artistPostsView', 'artistSupportersView', 'artistProjectsView', 'artistMoneyView', 'artistAnalyticsHubView', 'artistScheduleView', 'artistCollaboratorsView', 'artistMusicView', 'artistSongwritingView', 'artistMixMediaView', 'artistVideoView', 'artistStoreHubView', 'artistMilestonesView', 'artistAgentsView', 'artistInboxView', 'artistSettingsView', 'episodesView', 'publishView', 'liveView', 'podcastStudioView', 'beatMarketView', 'beatVaultView'];
             allViews.forEach(v => {
                 const el = document.getElementById(v);
                 if (el) el.classList.remove('active');
@@ -15779,6 +15822,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 'music': 'artistMusicView',
                 'songwriting': 'artistSongwritingView',
                 'mixmedia': 'artistMixMediaView',
+                'videomaker': 'artistVideoView',
                 // Merch Studio and the store manager are the Design and Selling tabs
                 // of one Store view. Both old keys still resolve and pick their tab.
                 'store': 'artistStoreHubView',
@@ -15883,6 +15927,12 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 if (submenu) submenu.classList.add('open');
                 markSub('mixmedia');
                 // history rendered by generation callback
+            } else if (view === 'videomaker') {
+                viewEl.classList.add('active');
+                if (dropdown) dropdown.classList.add('open');
+                if (submenu) submenu.classList.add('open');
+                markSub('videomaker');
+                try { window.AIADVideo && AIADVideo.open(); } catch (e) { console.warn('[AIAD] video maker:', e); }
             } else if (view === 'beatmarket') {
                 viewEl.classList.add('active');
                 if (dropdown) dropdown.classList.add('open');
@@ -23202,6 +23252,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 return { id, date, genre: meta.genre || '', mood: meta.mood || '',
                          preview: (row.content || '').slice(0, 200), lyrics: row.content || '' };
             }
+            if (key === 'video') return { id, date, label: row.title || '', url: row.url || '', shape: meta.shape || '' };
             return { id, date, label: row.title || '', url: row.url || '' };
         }
 
@@ -23275,6 +23326,8 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
             var empty = document.getElementById(key + 'HistoryEmpty');
             if (!list) { console.warn('[AIAD] renderStudioHistory: no list element for key:', key); return; }
             var items = _shGet(key);
+            // Clips draw themselves: they play, and ones still being made sit in the same list.
+            if (key === 'video') { if (window.AIADVideo) AIADVideo.renderList(items); return; }
             console.log('[AIAD] renderStudioHistory', key, '- items:', items.length);
             if (!items.length) {
                 list.innerHTML = '';
@@ -23388,7 +23441,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
         }
 
         function initStudioHistory() {
-            ['songwriting','mixmedia','merch'].forEach(function(k) {
+            ['songwriting','mixmedia','merch','video'].forEach(function(k) {
                 // Warm memory from localStorage (http:// URLs survive refresh)
                 try {
                     var ls = localStorage.getItem('aiad_sh_' + k);
@@ -23403,6 +23456,7 @@ document.addEventListener("click",function(e){var w=document.getElementById("acc
                 // Then pull the durable rows; they win over the local cache.
                 _shLoadFromDb(k);
             });
+            if (window.AIADVideo) AIADVideo.resume();
         }
 
         async function handleSongwriting() {
@@ -50229,7 +50283,7 @@ body.streaming-theme .rw-fab {
    changes what any button does. */
 body:not(.streaming-theme) #artistDashboard .dash-main{background-repeat:no-repeat;background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,0,255,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
 body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistPostsView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistHomeView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,0,255,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
-body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMusicView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSongwritingView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMixMediaView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatMarketView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatVaultView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistReviewView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
+body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMusicView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSongwritingView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMixMediaView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistVideoView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatMarketView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#beatVaultView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistReviewView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(123,47,247,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
 body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistStoreHubView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistCatalogView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,107,53,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,60,172,0.26),transparent 70%);}
 body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistMoneyView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(0,245,160,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(0,180,216,0.26),transparent 70%);}
 body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistSupportersView.active),body:not(.streaming-theme) #artistDashboard .dash-main:has(#artistCollaboratorsView.active){background-image:radial-gradient(90% 420px at 20% 0%,rgba(255,60,172,0.30),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(255,0,255,0.26),transparent 70%);}
@@ -50313,7 +50367,7 @@ body:not(.streaming-theme) #artistDashboard .dash-nav-subitem.active{color:#FF7A
   // Any page change from elsewhere (a link, a notification) closes the You page.
   var orig = window.showArtistView;
   if (typeof orig === 'function' && !orig.__aiadYouWrapped) {
-    var TAB = { posts: 'Home', home: 'Home', music: 'Studio', songwriting: 'Studio', mixmedia: 'Studio', beatmarket: 'Studio',
+    var TAB = { posts: 'Home', home: 'Home', music: 'Studio', songwriting: 'Studio', mixmedia: 'Studio', videomaker: 'Studio', beatmarket: 'Studio',
       beatvault: 'Studio', catalog: 'Studio', episodes: 'Studio', live: 'Studio', podcaststudio: 'Studio', agent: 'Ask', agents: 'Ask',
       supporters: 'Fans', analytics: 'You', money: 'You', store: 'You', inbox: 'You', plan: 'You', projects: 'You', schedule: 'You',
       milestones: 'You', collaborators: 'You', settings: 'You', mystats: 'You' };
@@ -51176,83 +51230,83 @@ body:not(.streaming-theme) #artistDashboard :is(#artistSupportersView,#artistCol
 </script>
 <style id="aiad-pages-v3">
 /* Page redesign v3 (Dec 11 2026): Store design, Music, Songwriting, Mix-Media, same look as round 1. */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView){font-family:var(--font-body)}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView){font-family:var(--font-body)}
 /* header: small label on top, big white line under it */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.studio-page-header,.pv3-head){display:flex !important;flex-wrap:wrap;align-items:flex-end !important;justify-content:space-between !important;gap:14px 20px;margin:0 0 22px !important;padding:0 !important;border:0 !important;background:none !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.studio-page-header,.pv3-head) > div:first-child{min-width:0;flex:1 1 300px}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.studio-page-title,.pv3-head .view-title){font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important;-webkit-text-fill-color:currentColor !important;background:none !important;margin:0 0 8px !important;line-height:1.2 !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .studio-page-subtitle{-webkit-text-fill-color:#fff !important;background:none !important;font-size:clamp(1.35rem,3.2vw,1.7rem) !important;font-weight:600 !important;letter-spacing:-.025em !important;line-height:1.2 !important;color:#fff !important;margin:0 !important;max-width:640px}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .studio-credits-badge{border-radius:999px !important;padding:7px 13px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.1) !important;font-size:.78rem !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.studio-page-header,.pv3-head){display:flex !important;flex-wrap:wrap;align-items:flex-end !important;justify-content:space-between !important;gap:14px 20px;margin:0 0 22px !important;padding:0 !important;border:0 !important;background:none !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.studio-page-header,.pv3-head) > div:first-child{min-width:0;flex:1 1 300px}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.studio-page-title,.pv3-head .view-title){font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important;-webkit-text-fill-color:currentColor !important;background:none !important;margin:0 0 8px !important;line-height:1.2 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .studio-page-subtitle{-webkit-text-fill-color:#fff !important;background:none !important;font-size:clamp(1.35rem,3.2vw,1.7rem) !important;font-weight:600 !important;letter-spacing:-.025em !important;line-height:1.2 !important;color:#fff !important;margin:0 !important;max-width:640px}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .studio-credits-badge{border-radius:999px !important;padding:7px 13px !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.1) !important;font-size:.78rem !important}
 /* pill tabs */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.pv3-tabs),html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs{display:inline-flex !important;flex-wrap:nowrap;gap:4px;padding:4px !important;margin:0 0 20px !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:999px !important;background:rgba(255,255,255,.03) !important;width:auto !important;max-width:100%;overflow-x:auto;scrollbar-width:none}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-tabs > button,html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs > .agent-tab{border:0 !important;border-radius:999px !important;padding:8px 16px !important;margin:0 !important;font-family:inherit;font-size:.82rem !important;font-weight:600 !important;color:rgba(255,255,255,.6) !important;background:none !important;white-space:nowrap;flex:0 0 auto;cursor:pointer;box-shadow:none}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.pv3-tabs),html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs{display:inline-flex !important;flex-wrap:nowrap;gap:4px;padding:4px !important;margin:0 0 20px !important;border:1px solid rgba(255,255,255,.09) !important;border-radius:999px !important;background:rgba(255,255,255,.03) !important;width:auto !important;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-tabs > button,html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs > .agent-tab{border:0 !important;border-radius:999px !important;padding:8px 16px !important;margin:0 !important;font-family:inherit;font-size:.82rem !important;font-weight:600 !important;color:rgba(255,255,255,.6) !important;background:none !important;white-space:nowrap;flex:0 0 auto;cursor:pointer;box-shadow:none}
 html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs > .agent-tab::after{display:none !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-tabs > button:is(.pv3-on,.merch-tab-active),html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs > .agent-tab.active{color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.35) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-tabs > button:is(.pv3-on,.merch-tab-active),html.pv3 body:not(.streaming-theme) #artistDashboard #artistStoreHubView > .agent-tabs > .agent-tab.active{color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.35) !important}
 /* the main idea box: a glowing card */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt){display:block;width:100% !important;box-sizing:border-box;min-height:150px !important;height:150px !important;resize:vertical;padding:20px 22px !important;border-radius:22px !important;border:1px solid rgba(255,255,255,.1) !important;color:#fff !important;font-family:inherit;font-size:1rem !important;line-height:1.55 !important;outline:none;background:radial-gradient(70% 120% at 0% 0%,rgba(255,0,255,.16),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(0,212,255,.13),transparent 60%),#0c0c14 !important;box-shadow:none !important;margin:0 0 14px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt):focus{border-color:rgba(255,0,255,.45) !important;box-shadow:0 0 0 4px rgba(255,0,255,.10) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .writing-canvas{background:none !important;border:0 !important;padding:0 !important;margin:0 0 4px !important;box-shadow:none !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt){display:block;width:100% !important;box-sizing:border-box;min-height:150px !important;height:150px !important;resize:vertical;padding:20px 22px !important;border-radius:22px !important;border:1px solid rgba(255,255,255,.1) !important;color:#fff !important;font-family:inherit;font-size:1rem !important;line-height:1.55 !important;outline:none;background:radial-gradient(70% 120% at 0% 0%,rgba(255,0,255,.16),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(0,212,255,.13),transparent 60%),#0c0c14 !important;box-shadow:none !important;margin:0 0 14px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt):focus{border-color:rgba(255,0,255,.45) !important;box-shadow:0 0 0 4px rgba(255,0,255,.10) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .writing-canvas{background:none !important;border:0 !important;padding:0 !important;margin:0 0 4px !important;box-shadow:none !important}
 /* setting boxes */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin:0 0 10px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .control-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:10px !important;margin:0 0 18px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.pv3-field,.control-item){background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:18px !important;padding:12px 14px !important;margin:0 !important;box-shadow:none !important;min-width:0;box-sizing:border-box}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field + .pv3-field{margin-top:0 !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) > .studio-layout .pv3-field.pv3-wide{margin:0 0 10px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.pv3-label,.control-label){font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field :is(input[type=text],select,textarea),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .control-item select{width:100% !important;box-sizing:border-box;background:transparent !important;border:0 !important;outline:none;color:#fff !important;font-family:inherit;font-size:.92rem !important;padding:2px 0 !important;border-radius:0 !important;box-shadow:none !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field #musicStyle{border-top:1px solid rgba(255,255,255,.08) !important;padding-top:10px !important;margin-top:4px}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field select option{background:#14141c}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #musicTempo{accent-color:#FF00FF;width:100%}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #musicTempoDisplay{color:#fff !important;font-weight:600;font-variant-numeric:tabular-nums}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #musicLyrics{min-height:70px;resize:vertical}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #musicRefLabel{display:inline-flex !important;align-items:center;gap:8px;border-radius:999px !important;border:1px dashed rgba(255,255,255,.2) !important;background:rgba(255,255,255,.03) !important;padding:9px 16px !important;color:rgba(255,255,255,.8) !important;font-size:.84rem !important;width:auto !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin:0 0 10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .control-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:10px !important;margin:0 0 18px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.pv3-field,.control-item){background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:18px !important;padding:12px 14px !important;margin:0 !important;box-shadow:none !important;min-width:0;box-sizing:border-box}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field + .pv3-field{margin-top:0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) > .studio-layout .pv3-field.pv3-wide{margin:0 0 10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.pv3-label,.control-label){font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field :is(input[type=text],select,textarea),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .control-item select{width:100% !important;box-sizing:border-box;background:transparent !important;border:0 !important;outline:none;color:#fff !important;font-family:inherit;font-size:.92rem !important;padding:2px 0 !important;border-radius:0 !important;box-shadow:none !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field #musicStyle{border-top:1px solid rgba(255,255,255,.08) !important;padding-top:10px !important;margin-top:4px}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field select option{background:#14141c}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #musicTempo{accent-color:#FF00FF;width:100%}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #musicTempoDisplay{color:#fff !important;font-weight:600;font-variant-numeric:tabular-nums}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #musicLyrics{min-height:70px;resize:vertical}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #musicRefLabel{display:inline-flex !important;align-items:center;gap:8px;border-radius:999px !important;border:1px dashed rgba(255,255,255,.2) !important;background:rgba(255,255,255,.03) !important;padding:9px 16px !important;color:rgba(255,255,255,.8) !important;font-size:.84rem !important;width:auto !important}
 /* choice tiles: glow when picked */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#typeVocal,#typeInstrumental),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn){border-radius:18px !important;border:1px solid rgba(255,255,255,.08) !important;background:rgba(255,255,255,.03) !important;box-shadow:none !important;transition:border-color .15s,background .15s;cursor:pointer}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#typeVocal,#typeInstrumental).pv3-on,html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn).active{border-color:rgba(255,0,255,.55) !important;background:radial-gradient(90% 120% at 0% 0%,rgba(255,0,255,.22),transparent 65%),radial-gradient(90% 120% at 100% 100%,rgba(0,212,255,.18),transparent 65%),#0c0c14 !important;box-shadow:0 8px 24px rgba(123,47,247,.25) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#typeVocal,#typeInstrumental) > div:last-child{color:rgba(255,255,255,.65) !important;font-weight:600}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#typeVocal,#typeInstrumental).pv3-on > div:last-child,html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn).active :is(.asset-type-label,span){color:#fff !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#typeVocal,#typeInstrumental) > div:first-child{font-size:.62rem !important;letter-spacing:.12em !important;text-transform:uppercase;color:var(--text-muted) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .asset-type-btn{padding:16px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .asset-type-label{font-weight:600 !important;color:rgba(255,255,255,.85) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #merchProductGrid{gap:10px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .merch-product-btn{padding:14px 10px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .merch-product-btn span{color:rgba(255,255,255,.75) !important;font-weight:600 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#typeVocal,#typeInstrumental),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn){border-radius:18px !important;border:1px solid rgba(255,255,255,.08) !important;background:rgba(255,255,255,.03) !important;box-shadow:none !important;transition:border-color .15s,background .15s;cursor:pointer}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#typeVocal,#typeInstrumental).pv3-on,html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn).active{border-color:rgba(255,0,255,.55) !important;background:radial-gradient(90% 120% at 0% 0%,rgba(255,0,255,.22),transparent 65%),radial-gradient(90% 120% at 100% 100%,rgba(0,212,255,.18),transparent 65%),#0c0c14 !important;box-shadow:0 8px 24px rgba(123,47,247,.25) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#typeVocal,#typeInstrumental) > div:last-child{color:rgba(255,255,255,.65) !important;font-weight:600}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#typeVocal,#typeInstrumental).pv3-on > div:last-child,html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.asset-type-btn,.merch-product-btn).active :is(.asset-type-label,span){color:#fff !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#typeVocal,#typeInstrumental) > div:first-child{font-size:.62rem !important;letter-spacing:.12em !important;text-transform:uppercase;color:var(--text-muted) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .asset-type-btn{padding:16px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .asset-type-label{font-weight:600 !important;color:rgba(255,255,255,.85) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #merchProductGrid{gap:10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .merch-product-btn{padding:14px 10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .merch-product-btn span{color:rgba(255,255,255,.75) !important;font-weight:600 !important}
 /* pill tags */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.merch-cat-btn,.style-tag-chip){border-radius:999px !important;border:1px solid rgba(255,255,255,.12) !important;background:rgba(255,255,255,.03) !important;color:rgba(255,255,255,.7) !important;padding:7px 14px !important;font-family:inherit;font-size:.8rem !important;font-weight:600 !important;cursor:pointer}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.merch-cat-btn.active,.style-tag-chip.selected){color:#fff !important;border-color:transparent !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.3)}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .merch-step{margin-top:30px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .merch-step-label{font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 12px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.merch-cat-btn,.style-tag-chip){border-radius:999px !important;border:1px solid rgba(255,255,255,.12) !important;background:rgba(255,255,255,.03) !important;color:rgba(255,255,255,.7) !important;padding:7px 14px !important;font-family:inherit;font-size:.8rem !important;font-weight:600 !important;cursor:pointer}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.merch-cat-btn.active,.style-tag-chip.selected){color:#fff !important;border-color:transparent !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 6px 18px rgba(123,47,247,.3)}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .merch-step{margin-top:30px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .merch-step-label{font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 12px !important}
 /* buttons */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicGenerateBtn,.pv3-go,.creation-btn.primary){display:inline-flex !important;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px !important;border-radius:999px !important;border:0 !important;font-family:inherit;font-size:.9rem !important;font-weight:600 !important;color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 8px 22px rgba(123,47,247,.35) !important;cursor:pointer}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(.pv3-ghost,.creation-btn.secondary){display:inline-flex !important;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px !important;border-radius:999px !important;border:1px solid rgba(255,255,255,.14) !important;background:rgba(255,255,255,.04) !important;color:rgba(255,255,255,.85) !important;font-family:inherit;font-size:.86rem !important;font-weight:600 !important;box-shadow:none !important;text-decoration:none}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#musicGenerateBtn,.pv3-go,.creation-btn.primary){display:inline-flex !important;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px !important;border-radius:999px !important;border:0 !important;font-family:inherit;font-size:.9rem !important;font-weight:600 !important;color:#fff !important;background:linear-gradient(90deg,#FF00FF,#7B2FF7 55%,#00D4FF) !important;box-shadow:0 8px 22px rgba(123,47,247,.35) !important;cursor:pointer}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(.pv3-ghost,.creation-btn.secondary){display:inline-flex !important;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px !important;border-radius:999px !important;border:1px solid rgba(255,255,255,.14) !important;background:rgba(255,255,255,.04) !important;color:rgba(255,255,255,.85) !important;font-family:inherit;font-size:.86rem !important;font-weight:600 !important;box-shadow:none !important;text-decoration:none}
 /* history: label like the header */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-histhead{display:flex !important;align-items:center;justify-content:space-between;margin:0 0 10px !important;padding:0 !important;border:0 !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-histhead > span{font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-histhead > button{border-radius:999px !important;border:1px solid rgba(255,255,255,.12) !important;background:none !important;color:rgba(255,255,255,.6) !important;padding:5px 12px !important;font-size:.74rem !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#songwritingHistoryEmpty,#mixmediaHistoryEmpty,#merchHistoryEmpty){border:1px dashed rgba(255,255,255,.12) !important;border-radius:18px !important;padding:22px !important;text-align:center;background:none !important;color:var(--text-muted) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-histhead{display:flex !important;align-items:center;justify-content:space-between;margin:0 0 10px !important;padding:0 !important;border:0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-histhead > span{font-size:.68rem !important;font-weight:600 !important;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--text-muted) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-histhead > button{border-radius:999px !important;border:1px solid rgba(255,255,255,.12) !important;background:none !important;color:rgba(255,255,255,.6) !important;padding:5px 12px !important;font-size:.74rem !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#songwritingHistoryEmpty,#mixmediaHistoryEmpty,#merchHistoryEmpty){border:1px dashed rgba(255,255,255,.12) !important;border-radius:18px !important;padding:22px !important;text-align:center;background:none !important;color:var(--text-muted) !important}
 /* advisor: tips and 4 prompts that wrap */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .crew-adv .pv3-tips{padding:11px 13px;border-bottom:1px solid var(--border-default)}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .crew-adv .studio-agent-chip{white-space:normal !important;max-width:100%;text-align:left;line-height:1.35}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .crew-adv :is(#musicProdPromptList,#mixMediaPromptList,#merchPromptList) > :nth-child(n+5),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) #songwritingAgent .studio-agent-chips > .studio-agent-chip:nth-of-type(n+5){display:none !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .crew-adv [id$="PromptRefresh"]{display:none !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .crew-adv .pv3-tips{padding:11px 13px;border-bottom:1px solid var(--border-default)}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .crew-adv .studio-agent-chip{white-space:normal !important;max-width:100%;text-align:left;line-height:1.35}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .crew-adv :is(#musicProdPromptList,#mixMediaPromptList,#merchPromptList) > :nth-child(n+5),html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) #songwritingAgent .studio-agent-chips > .studio-agent-chip:nth-of-type(n+5){display:none !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .crew-adv [id$="PromptRefresh"]{display:none !important}
 @media (max-width:1000px){
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .studio-agent-col.crew-adv{position:static !important;margin-top:34px;order:1 !important;max-height:none !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .studio-agent-col.crew-adv{position:static !important;margin-top:34px;order:1 !important;max-height:none !important}
 }
 @media (max-width:600px){
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field{padding:10px 12px !important}
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .control-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt){min-height:130px !important;height:130px !important;padding:16px 18px !important}
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#musicGenerateBtn,.pv3-go){width:100%}
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow{flex-direction:column-reverse !important;align-items:stretch !important}
-  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-btnrow > *{width:100% !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field{padding:10px 12px !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .control-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#musicPrompt,#songwritingInput,#mixmediaInput,#merchAIPrompt){min-height:130px !important;height:130px !important;padding:16px 18px !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#musicGenerateBtn,.pv3-go){width:100%}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-btnrow{flex-direction:column-reverse !important;align-items:stretch !important}
+  html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-btnrow > *{width:100% !important}
 }
 /* AI model picker and history cards */
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick{background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:18px !important;padding:12px 14px !important;margin:0 0 10px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-field .aiad-model-pick{background:none !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;padding:10px 0 0 !important;margin:10px 0 0 !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick label{font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .aiad-model-pick select{background:transparent !important;border:0 !important;padding:2px 0 !important;font-size:.92rem !important;border-radius:0 !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) :is(#songwritingHistoryList,#mixmediaHistoryList,#merchHistoryList) > div{border-radius:18px !important;background:rgba(255,255,255,.03) !important;border-color:rgba(255,255,255,.08) !important}
-html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistMerchView) .pv3-tabs:has(> #musicTabCreate){margin-bottom:4px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .aiad-model-pick{background:rgba(255,255,255,.03) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:18px !important;padding:12px 14px !important;margin:0 0 10px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-field .aiad-model-pick{background:none !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;padding:10px 0 0 !important;margin:10px 0 0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .aiad-model-pick label{font-size:.62rem !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;color:var(--text-muted) !important;margin:0 0 6px !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .aiad-model-pick select{background:transparent !important;border:0 !important;padding:2px 0 !important;font-size:.92rem !important;border-radius:0 !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) :is(#songwritingHistoryList,#mixmediaHistoryList,#merchHistoryList) > div{border-radius:18px !important;background:rgba(255,255,255,.03) !important;border-color:rgba(255,255,255,.08) !important}
+html.pv3 body:not(.streaming-theme) #artistDashboard :is(#artistMusicView,#artistSongwritingView,#artistMixMediaView,#artistVideoView,#artistMerchView) .pv3-tabs:has(> #musicTabCreate){margin-bottom:4px !important}
 /* collapsed side menu: keep the Creative Studio list closed until the menu opens */
 @media (hover:hover) and (pointer:fine){
   html.pv3 .dash-sidebar-left:not(:hover) .dash-nav-submenu.open{max-height:0 !important}
@@ -53817,6 +53871,303 @@ body:not(.streaming-theme) #artistDashboard #artistMoneyView .mny-count .studio-
     })();
   }
   window.aiadObGuideStart = start;
+})();
+</script>
+
+<!-- ══════════════ VIDEO MAKER (Creative Studio) ══════════════
+     The page sends an idea and the choices to the video-maker edge function. Credits, limits
+     and refunds are all decided there; the prices below are only what the button shows, and
+     the server refuses to charge a number that differs from it. -->
+<style id="aiad-video-maker">
+#artistVideoView .vm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+#artistVideoView .vm-controls{min-width:0}
+#artistVideoView #vmPrompt{display:block;width:100%;box-sizing:border-box;min-height:130px;resize:vertical;padding:18px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:1rem;line-height:1.55;outline:none;margin:0 0 10px;background:radial-gradient(70% 120% at 0% 0%,rgba(255,0,255,.16),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(0,212,255,.13),transparent 60%),#0c0c14}
+#artistVideoView #vmPrompt:focus{border-color:rgba(255,0,255,.45);box-shadow:0 0 0 4px rgba(255,0,255,.1)}
+#artistVideoView .vm-pic{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;padding:0 16px;border-radius:999px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:rgba(255,255,255,.8);font:600 .86rem/1.2 var(--font-body);cursor:pointer}
+#artistVideoView .vm-pic svg{width:16px;height:16px;flex:none}
+#artistVideoView .vm-label{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin:20px 0 9px}
+#artistVideoView .vm-tiles{display:grid;gap:8px}
+#artistVideoView .vm-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#artistVideoView .vm-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#artistVideoView .vm-tile{min-height:48px;padding:10px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.75);font:600 .84rem/1.25 var(--font-body);cursor:pointer;text-align:center}
+#artistVideoView .vm-two .vm-tile{padding:14px;text-align:left}
+#artistVideoView .vm-tile small{display:block;margin-top:4px;font-size:.74rem;font-weight:400;color:rgba(255,255,255,.6)}
+#artistVideoView .vm-tile i{display:block;margin:0 auto 7px;height:20px;border:1.5px solid currentColor;border-radius:3px}
+#artistVideoView .vm-tile[aria-checked=true]{color:#fff;border-color:rgba(255,0,255,.55);background:radial-gradient(90% 120% at 0% 0%,rgba(255,0,255,.22),transparent 65%),radial-gradient(90% 120% at 100% 100%,rgba(0,212,255,.18),transparent 65%),#0c0c14;box-shadow:0 8px 24px rgba(123,47,247,.25)}
+#artistVideoView .vm-tile:disabled{opacity:.35;cursor:not-allowed}
+#artistVideoView :is(.vm-tile,.vm-pic,.vm-go,.vm-card,.vm-link):focus-visible{outline:2px solid #00D4FF;outline-offset:2px}
+#artistVideoView .vm-go{width:100%;margin-top:22px}
+#artistVideoView .vm-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none !important}
+#artistVideoView .vm-note{margin:10px 2px 0;min-height:1.4em;font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.65);text-align:center}
+#artistVideoView .vm-note.bad{color:#FFB4A8}
+#artistVideoView .vm-stage{min-width:0;display:flex;flex-direction:column;align-items:center;scroll-margin:90px}
+#artistVideoView .vm-frame{position:relative;overflow:hidden;width:100%;border-radius:22px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(80% 60% at 15% 0%,rgba(255,0,255,.14),transparent 70%),radial-gradient(80% 60% at 100% 100%,rgba(0,212,255,.12),transparent 70%),#0c0c14;display:flex;align-items:center;justify-content:center}
+#artistVideoView .vm-frame :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#artistVideoView .vm-frame video{background:#000;object-fit:contain}
+#artistVideoView .vm-frame img.vm-move{cursor:grab;touch-action:none}
+#artistVideoView .vm-hint{padding:20px;text-align:center;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.5)}
+#artistVideoView .vm-busy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;padding:18px;box-sizing:border-box;text-align:center;background:rgba(6,6,12,.62);color:#fff;font-size:.92rem;font-weight:600;line-height:1.4}
+#artistVideoView .vm-busy small{font-size:.78rem;font-weight:400;color:rgba(255,255,255,.7);max-width:24ch}
+#artistVideoView .vm-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#FF00FF;border-right-color:#00D4FF;animation:vmspin 1s linear infinite}
+@keyframes vmspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#artistVideoView .vm-spin{animation-duration:4s}}
+#artistVideoView .vm-under{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px;min-height:20px;font-size:.8rem;color:rgba(255,255,255,.55)}
+#artistVideoView .vm-link{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:600 .84rem/1 var(--font-body);text-decoration:none;cursor:pointer}
+#artistVideoView .vm-history{margin-top:34px}
+#artistVideoView .vm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+#artistVideoView .vm-card{position:relative;overflow:hidden;padding:0;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:inherit;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+#artistVideoView .vm-card .vm-thumb{position:relative;aspect-ratio:1/1;background:#000;display:flex;align-items:center;justify-content:center}
+#artistVideoView .vm-card video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#artistVideoView .vm-card .vm-meta{display:block;padding:8px 11px 10px;font-size:.74rem;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#artistVideoView .vm-item{position:relative;min-width:0}
+#artistVideoView .vm-x{position:absolute;top:0;right:0;z-index:2;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
+#artistVideoView .vm-x span{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.2);font:400 1rem/24px var(--font-body);text-align:center}
+#artistVideoView .vm-empty{border:1px dashed rgba(255,255,255,.12);border-radius:18px;padding:22px;text-align:center;font-size:.82rem;color:var(--text-muted)}
+/* An open folding phone and up: the clip sits beside the choices. */
+@media (min-width:600px){
+  #artistVideoView .vm-grid{grid-template-columns:minmax(0,1fr) minmax(200px,34%);gap:22px;align-items:start}
+  #artistVideoView .vm-stage{position:sticky;top:20px}
+}
+@media (min-width:1100px){#artistVideoView .vm-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+</style>
+<script id="aiad-video-maker-js">
+(function () {
+  var FN = 'https://uapiytquwuhtewqieegx.supabase.co/functions/v1/video-maker';
+  var KINDS = {
+    standard: { name: 'Standard', line: 'HD, with sound', rate: 6, lengths: [5, 10, 15] },
+    premium:  { name: 'Top quality', line: 'Full HD, 5 sec only', rate: 18, lengths: [5] }
+  };
+  var SHAPES = { '9:16': ['Tall', 9 / 16], '1:1': ['Square', 1], '16:9': ['Wide', 16 / 9] };
+  var S = { kind: 'standard', shape: '9:16', secs: 5, pic: null, show: null, jobs: {}, busy: false, cr: null, err: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var client = function () { return (typeof db !== 'undefined' && db) || window.db; };
+  var cost = function () { return KINDS[S.kind].rate * S.secs; };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  async function session() {
+    var s = null;
+    try { s = (await client().auth.getSession()).data.session; } catch (e) {}
+    return (s && s.access_token) ? s : (window.__aiadSession ? window.__aiadSession() : null);
+  }
+  async function call(body) {
+    var s = await session();
+    if (!s || !s.access_token) return { http: 401, error: 'Sign in to use the video maker.' };
+    try {
+      var r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.access_token }, body: JSON.stringify(body) });
+      var d = await r.json().catch(function () { return {}; });
+      d.http = r.status;
+      if (!r.ok && !d.error) d.error = 'Something went wrong. Try again in a moment.';
+      return d;
+    } catch (e) { return { http: 0, error: 'You look offline. Check your connection and try again.' }; }
+  }
+
+  // The balance the server would find, including a month that has just rolled over.
+  async function credits() {
+    try {
+      var s = await session(); if (!s) return;
+      var q = await client().from('ai_credits').select('balance,purchased_balance,allowance,period_start').eq('user_id', s.user.id);
+      var row = q.data && q.data[0]; if (!row) return;
+      var refill = new Date(new Date(row.period_start).getTime() + 30 * 864e5);
+      S.cr = { unlimited: row.allowance >= 999999, left: (refill < new Date() ? row.allowance : row.balance) + (row.purchased_balance || 0), refill: refill };
+      paint();
+    } catch (e) {}
+  }
+  function refreshCredits() { credits(); try { window.loadAiCredits && loadAiCredits(); } catch (e) {} }
+
+  /* ── choices ── */
+  function tiles(id, opts, chosen, pick) {
+    var box = $(id); box.textContent = '';
+    opts.forEach(function (o, i) {
+      var b = el('button', 'vm-tile'); b.type = 'button'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(o.v === chosen)); b.disabled = !!o.off;
+      b.tabIndex = o.v === chosen ? 0 : -1;
+      if (o.ratio) { var ic = el('i'); ic.style.width = Math.round(20 * o.ratio) + 'px'; b.appendChild(ic); }
+      b.appendChild(document.createTextNode(o.t)); if (o.s) b.appendChild(el('small', '', o.s)); if (o.c) b.appendChild(el('small', '', o.c));
+      b.onclick = function () { pick(o.v); S.err = ''; paint(); };
+      b.onkeydown = function (e) {
+        var d = /^Arrow(Right|Down)$/.test(e.key) ? 1 : /^Arrow(Left|Up)$/.test(e.key) ? -1 : 0; if (!d) return;
+        e.preventDefault(); var on = opts.filter(function (x) { return !x.off; });
+        var n = on[(on.indexOf(o) + d + on.length) % on.length];
+        pick(n.v); S.err = ''; paint(); var f = box.querySelector('[aria-checked=true]'); if (f) f.focus();
+      };
+      box.appendChild(b);
+    });
+  }
+  function running() { return Object.keys(S.jobs).length; }
+  function paint() {
+    if (!$('vmGo')) return;
+    tiles('vmKind', Object.keys(KINDS).map(function (k) { return { v: k, t: KINDS[k].name, s: KINDS[k].line, c: KINDS[k].rate * 5 + ' credits for 5 sec' }; }), S.kind,
+      function (v) { S.kind = v; if (KINDS[v].lengths.indexOf(S.secs) < 0) S.secs = KINDS[v].lengths[0]; });
+    tiles('vmShape', Object.keys(SHAPES).map(function (k) { return { v: k, t: SHAPES[k][0], ratio: SHAPES[k][1] }; }), S.shape, function (v) { S.shape = v; if (S.pic) S.show = { pic: true }; });
+    tiles('vmLen', [5, 10, 15].map(function (n) { return { v: n, t: n + ' sec', off: KINDS[S.kind].lengths.indexOf(n) < 0 }; }), S.secs, function (v) { S.secs = v; });
+    $('vmPicText').textContent = S.pic ? 'Remove the picture' : 'Start from a picture (optional)';
+    var c = S.cr, short = c && !c.unlimited && c.left < cost(), full = running() >= 2, note = S.err;
+    var go = $('vmGo');
+    go.disabled = S.busy || short || full;
+    go.textContent = S.busy ? 'Starting…' : 'Make my clip · ' + cost() + ' credits';
+    if (!note && short) note = 'This clip needs ' + cost() + ' credits and you have ' + c.left + '. They refill on ' + c.refill.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '.';
+    else if (!note && full) note = 'Two clips are being made. Start another when one finishes.';
+    else if (!note) note = 'If a clip fails, you get the credits back.';
+    var n = $('vmNote'); if (n.textContent !== note) n.textContent = note; n.classList.toggle('bad', !!S.err || !!short);
+    stage();
+  }
+
+  /* ── the frame: a hint, the start picture, a clip being made, or the finished clip ── */
+  function stage() {
+    var f = $('vmFrame'), u = $('vmUnder'), v = S.show || (S.pic ? { pic: true } : {}), job = v.job && S.jobs[v.job];
+    var shape = (job && job.shape) || v.shape || S.shape, r = (SHAPES[shape] || SHAPES[S.shape])[1];
+    f.style.aspectRatio = String(r);
+    f.style.maxWidth = 'calc(min(62vh, 560px) * ' + r.toFixed(4) + ')';
+    var key = JSON.stringify([v, shape, job && job.queued, S.pic && S.pic.id]);
+    if (f.dataset.key === key) return;            // repainting would restart a playing clip
+    f.dataset.key = key; f.textContent = ''; u.textContent = '';
+    if (v.url) {
+      var vid = el('video'); vid.controls = true; vid.playsInline = true; vid.preload = 'metadata'; vid.src = v.url + '#t=0.1'; f.appendChild(vid);
+      vid.onerror = function () { u.textContent = 'This clip would not open.'; };
+      var a = el('a', 'vm-link', 'Download'); a.href = v.url + (v.url.indexOf('?') < 0 ? '?' : '&') + 'download=aiad-clip.mp4'; u.appendChild(a);
+    } else if (v.job) {
+      var pic = job && job.thumb; if (pic) { var im = el('img'); im.src = pic; im.alt = ''; f.appendChild(im); }
+      var b = el('div', 'vm-busy'); b.appendChild(el('div', 'vm-spin')); b.appendChild(el('div', '', job && job.queued ? 'Waiting in line…' : 'Making your clip…'));
+      b.appendChild(el('small', '', 'This can take a few minutes. You can leave, it will be saved here.')); f.appendChild(b);
+    } else if (v.pic && S.pic) {
+      var img = el('img', 'vm-move'); img.src = S.pic.url; img.alt = 'Your start picture'; img.draggable = false;
+      img.style.objectPosition = pos(); f.appendChild(img); drag(img); u.textContent = 'Your clip starts here. Drag to move the picture.';
+    } else f.appendChild(el('div', 'vm-hint', 'Your clip shows up here.'));
+  }
+  function pos() { return (S.pic.x * 100).toFixed(1) + '% ' + (S.pic.y * 100).toFixed(1) + '%'; }
+  function drag(img) {
+    img.onpointerdown = function (e) {
+      var p = S.pic, box = img.getBoundingClientRect(), k = Math.max(box.width / p.w, box.height / p.h);
+      var ox = p.w * k - box.width, oy = p.h * k - box.height, sx = e.clientX, sy = e.clientY, x0 = p.x, y0 = p.y;
+      try { img.setPointerCapture(e.pointerId); } catch (er) {}
+      img.onpointermove = function (m) {
+        if (ox > 1) p.x = Math.min(1, Math.max(0, x0 - (m.clientX - sx) / ox));
+        if (oy > 1) p.y = Math.min(1, Math.max(0, y0 - (m.clientY - sy) / oy));
+        img.style.objectPosition = pos();
+      };
+      img.onpointerup = img.onpointercancel = function () { img.onpointermove = null; };
+    };
+  }
+
+  /* ── start picture: cropped here to what the frame shows, so no surprises ── */
+  function dropPic() { if (S.pic) URL.revokeObjectURL(S.pic.url); S.pic = null; if (S.show && S.show.pic) S.show = null; }
+  function takePic(file) {
+    if (!file) return;
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      if (Math.min(im.naturalWidth, im.naturalHeight) < 300) { URL.revokeObjectURL(url); S.err = 'That picture is too small. Try a bigger one.'; return paint(); }
+      dropPic(); S.pic = { id: Date.now(), url: url, im: im, w: im.naturalWidth, h: im.naturalHeight, x: .5, y: .5 };
+      S.show = { pic: true }; S.err = ''; paint();
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); S.err = 'That picture would not open. Try a JPG or PNG.'; paint(); };
+    im.src = url;
+  }
+  function cropped() {
+    var p = S.pic, r = SHAPES[S.shape][1], W = r >= 1 ? Math.round(1080 * r) : 1080, H = Math.round(W / r);
+    var sw = Math.min(p.w, p.h * r), sh = sw / r, c = el('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').drawImage(p.im, (p.w - sw) * p.x, (p.h - sh) * p.y, sw, sh, 0, 0, W, H);
+    return c;
+  }
+  function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || Date.now() + '-' + Math.random().toString(36).slice(2); }
+
+  /* ── make ── */
+  async function make() {
+    if (S.busy) return;
+    var prompt = $('vmPrompt').value.trim();
+    if (prompt.length < 3) { S.err = S.pic ? 'Say what should happen in the picture.' : 'Describe the clip first.'; paint(); $('vmPrompt').focus(); return; }
+    var ask = { action: 'start', model: S.kind, seconds: S.secs, shape: S.shape, prompt: prompt, credits: cost(), imagePath: null }, thumb = null;
+    S.busy = true; S.err = ''; paint();
+    try {
+      if (S.pic) {
+        var s = await session(); if (!s) throw new Error('Sign in to use the video maker.');
+        var c = cropped(); thumb = c.toDataURL('image/jpeg', .6);
+        var blob = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', .92); });
+        ask.imagePath = s.user.id + '/video-start/' + uuid() + '.jpg';
+        var up = await window.aiadStorageUpload('artist-media', ask.imagePath, blob, 'image/jpeg');
+        if (!up.ok) throw new Error('Your picture didn’t upload. Try again.');
+      }
+      var d = await call(ask);
+      if (d.jobId) {
+        S.jobs[d.jobId] = { shape: ask.shape, label: prompt, thumb: thumb };
+        S.show = { job: d.jobId }; watch(d.jobId, 4000);
+        if (window.innerWidth < 600) setTimeout(function () { $('vmStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      } else {
+        S.err = d.error || 'Something went wrong. Try again in a moment.';
+        if (!d.http) resume();                    // the answer got lost; the clip may be under way
+      }
+    } catch (e) { S.err = e.message || 'Something went wrong. Try again in a moment.'; }
+    S.busy = false; paint(); list(); refreshCredits();
+  }
+  function watch(id, wait) {
+    setTimeout(async function () {
+      if (!S.jobs[id]) return;
+      var d = await call({ action: 'check', jobId: id }), job = S.jobs[id]; if (!job) return;
+      if (d.status === 'done') {
+        delete S.jobs[id];
+        if (S.show && S.show.job === id) S.show = { url: d.url, shape: job.shape };
+        try { await _shLoadFromDb('video'); } catch (e) {}
+        if (window.showToast) showToast('Your clip is ready');
+      } else if (d.status === 'failed' || d.http === 404) {
+        delete S.jobs[id]; S.err = d.error || 'That clip didn’t come out. Your credits are back.';
+        if (S.show && S.show.job === id) S.show = null;
+        if (!$('artistVideoView').classList.contains('active') && window.showToast) showToast(S.err);
+        refreshCredits();
+      } else { job.queued = !!d.queued; watch(id, Math.min(wait * 1.15, 15000)); }
+      paint(); list();
+    }, wait);
+  }
+  // Pick up clips started earlier, on this device or another one.
+  async function resume() {
+    try {
+      if (!(await session())) return;
+      var q = await client().from('video_jobs').select('id,shape,prompt,created_at').in('status', ['reserved', 'submitted']).order('created_at', { ascending: false }).limit(5);
+      (q.data || []).forEach(function (j) {
+        if (S.jobs[j.id]) return;
+        S.jobs[j.id] = { shape: j.shape, label: j.prompt || '' }; if (!S.show) S.show = { job: j.id };
+        watch(j.id, 400);
+      });
+      if (running()) { paint(); list(); }
+    } catch (e) {}
+  }
+
+  /* ── your clips ── */
+  function list() { renderList(_shGet('video')); }
+  function renderList(items) {
+    var box = $('videoHistoryList'); if (!box) return;
+    box.textContent = '';
+    Object.keys(S.jobs).forEach(function (id) {
+      var c = el('button', 'vm-card'); c.type = 'button';
+      var t = el('span', 'vm-thumb'); t.appendChild(el('span', 'vm-spin')); c.appendChild(t); c.appendChild(el('span', 'vm-meta', 'Being made…'));
+      c.onclick = function () { S.show = { job: id }; paint(); $('vmStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+      box.appendChild(c);
+    });
+    items.forEach(function (it, i) {
+      var w = el('div', 'vm-item'), c = el('button', 'vm-card'); c.type = 'button'; c.setAttribute('aria-label', 'Play ' + (it.label || 'clip'));
+      var t = el('span', 'vm-thumb'), v = el('video'); v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.url + '#t=0.1';
+      t.appendChild(v); c.appendChild(t); c.appendChild(el('span', 'vm-meta', it.label || it.date));
+      c.onclick = function () { S.show = { url: it.url, shape: it.shape }; paint(); $('vmStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+      var x = el('button', 'vm-x'); x.type = 'button'; x.setAttribute('aria-label', 'Delete this clip'); x.appendChild(el('span', '', '×'));
+      x.onclick = function () {
+        if (!confirm('Delete this clip? This cannot be undone.')) return;
+        if (S.show && S.show.url === it.url) S.show = null;
+        deleteStudioHistoryItem('video', i); paint();
+      };
+      w.appendChild(c); w.appendChild(x); box.appendChild(w);
+    });
+    $('videoHistoryEmpty').style.display = box.children.length ? 'none' : 'block';
+  }
+
+  function open() { paint(); list(); credits(); _shLoadFromDb('video'); resume(); }
+  function wire() {
+    if (!$('vmGo')) return;
+    $('vmGo').onclick = make;
+    $('vmPic').onclick = function () { if (S.pic) { dropPic(); paint(); } else $('vmFile').click(); };
+    $('vmFile').onchange = function () { takePic(this.files[0]); this.value = ''; };
+    $('vmPrompt').oninput = function () { if (S.err) { S.err = ''; paint(); } };
+    paint();
+  }
+  window.AIADVideo = { open: open, resume: resume, renderList: renderList };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
 </script>
 
